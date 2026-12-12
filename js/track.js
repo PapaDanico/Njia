@@ -36,6 +36,26 @@ function renderTrackPage() {
   const doneApplications = AppState.applications.filter((a) => applicationStatus(a) === 'complete').length;
   const doneOkrs = AppState.okrs.filter((o) => okrStatus(o) === 'done').length;
 
+  /* Nothing to track yet: say so in plain words and point at the one action
+   * that creates something here, instead of an empty stats row, two tabs and
+   * the word "OKRs". Setting a goal stays one tap away. */
+  if (AppState.okrs.length === 0 && AppState.applications.length === 0) {
+    el.innerHTML = `
+      <div class="module-rail">
+      <div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p>
+      <h1 class="mb-1">Track</h1>
+      <p class="text-secondary mb-2">Plans mean nothing without follow-through.</p></div>
+      </div>
+      <div class="empty-state track-empty">
+        <div class="icon-disc" aria-hidden="true">${icon('clipboard')}</div>
+        <h2>Nothing tracked yet</h2>
+        <p>Save a course in Decide to start an application checklist.</p>
+        <button type="button" class="btn btn-primary" onclick="navigateTo('decide')">Find a course in Decide</button>
+        <p class="text-muted text-sm mt-2"><button type="button" class="link-btn" onclick="openOkrModal()">Or set yourself a goal with steps to tick off</button></p>
+      </div>`;
+    return;
+  }
+
   el.innerHTML = `
     <div class="module-rail">
     <div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p>
@@ -137,7 +157,7 @@ function renderOkrsTab(container) {
          a sentence explaining what an OKR is for. -->
     ${filtered.length === 0 ? '' : '<button type="button" class="btn btn-primary mb-2" onclick="openOkrModal()">+ New OKR</button>'}
     ${filtered.length === 0
-      ? emptyState('target', 'No OKRs yet', 'Turn your Odyssey Plan into a quarterly objective with 2–3 measurable key results.', '+ New OKR', 'openOkrModal()')
+      ? emptyState('target', 'No goals set yet', 'An OKR is a goal for the next few months plus two or three steps that show you are getting there — for example, “Get into a diploma course” with “Shortlist 5 colleges”.', '+ New OKR', 'openOkrModal()')
       : filtered.map((okr) => renderOkrItem(okr)).join('')
     }
   `;

@@ -138,6 +138,7 @@ jobs:
           node tools/build-open-data.mjs
           node tools/build-provision-analysis.mjs
           node tools/build-insights.mjs
+          node tools/build-after-kcse.mjs
           node tools/build-static-pages.mjs
           node tools/build-structured-data.mjs
 
@@ -157,6 +158,7 @@ jobs:
             echo "  node tools/build-open-data.mjs"
             echo "  node tools/build-provision-analysis.mjs"
             echo "  node tools/build-insights.mjs"
+            echo "  node tools/build-after-kcse.mjs"
             echo "  node tools/build-static-pages.mjs"
             echo "  node tools/build-structured-data.mjs   # last — it injects into the others"
             exit 1

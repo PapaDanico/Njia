@@ -1156,6 +1156,7 @@ function renderHomePage() {
           <h1 class="landing-h1">Career clarity shouldn't cost <span class="hl-gold">what consultants charge.</span></h1>
           <p class="landing-sub">Free for Kenyan school-leavers: find the courses you can enter with your KCSE grade, what they cost, and who can help pay.</p>
           <p class="landing-proverb">Whatever your grade or your budget, there is a route. This is where you find the first step.</p>
+          <p class="landing-results-link"><a href="./after-kcse/" style="color:var(--primary-dark);font-weight:600;text-decoration:underline">Got your KCSE results? What to do next →</a></p>
           <div class="landing-cta-row">
             <button type="button" class="btn btn-gold" onclick="navigateTo('discover')">${completed ? 'Revisit Your Discovery' : 'Start Your Discovery'} →</button>
             <button type="button" class="btn btn-outline-dark" onclick="scrollToLanding('landing-process')">See how it works</button>
@@ -1312,6 +1313,7 @@ function renderHomePage() {
           </div>
           <div class="landing-footer-col">
             <p class="footer-col-label">Explore</p>
+            <a href="./after-kcse/">After KCSE results</a>
             <a href="./grades/">Courses by grade</a>
             <a href="./counties/">Courses by county</a>
             <a href="./careers/">Careers by direction</a>

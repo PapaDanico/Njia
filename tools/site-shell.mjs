@@ -48,6 +48,7 @@ export const COUNSELLOR_LINK = { href: '/counsellors/', label: 'Counsellors' };
 /* Footer: four columns. */
 export const FOOTER_COLUMNS = [
   { title: 'Explore', links: [
+    { href: '/after-kcse/', label: 'After KCSE results' },
     { href: '/grades/', label: 'Courses by grade' },
     { href: '/counties/', label: 'Courses by county' },
     { href: '/careers/', label: 'Careers by direction' },

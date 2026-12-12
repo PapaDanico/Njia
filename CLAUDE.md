@@ -4580,6 +4580,7 @@ node tools/build-landing-stats.mjs # data/landing-stats.js — the landing page'
 node tools/build-open-data.mjs    # CSV + JSON + /open-data/
 node tools/build-provision-analysis.mjs  # county CSV + /analysis/
 node tools/build-insights.mjs     # /insights/ from data/insights.js (national figures)
+node tools/build-after-kcse.mjs   # /after-kcse/ from data/after-kcse.js + the catalogue's grade counts
 node tools/build-static-pages.mjs # 54 pages + sitemap + /docs/; reads the others
 node tools/build-structured-data.mjs # JSON-LD + llms.txt; run LAST, it INJECTS into the pages above
 ```

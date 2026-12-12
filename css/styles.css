@@ -1717,16 +1717,65 @@ h3 > .icon { color: var(--primary); margin-right: 0.2rem; }
  * brand column above it already said. The text moved into that column and the
  * region went with it. */
 
-.course-tagline { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0 0.2rem; }
-.mini-tag {
-  font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.4px;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem; border-radius: var(--radius-sm);
+/* ---------- Course card: summary face, details behind one disclosure ----------
+ * The face is what a reader scans to choose between courses; the evidence,
+ * guidance and provenance sit in .course-more, opened for print. */
+.course-card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2); }
+.course-card-badges .match-badge { margin-bottom: 0; padding-inline: 0.45rem; }
+.course-card > h2 { margin-bottom: var(--space-1); line-height: 1.3; }
+@media (max-width: 47.99rem) { .course-card { padding: var(--space-4); } }
+.course-card > .institution-name { margin: 0 0 var(--space-2); }
+.course-facts { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.course-facts li {
+  font-size: var(--fs-sm); padding: 0.15rem 0.5rem; border-radius: var(--radius-sm);
   background: var(--ink-veil); color: var(--text-secondary);
 }
+.course-facts strong { color: var(--text-primary); }
 .mini-public { background: var(--success-soft); color: var(--success-ink); }
 .mini-private { background: var(--primary-soft); color: var(--primary-dark); }
 .mini-online { background: var(--warn-soft); color: var(--warn-ink); }
+.course-fee { margin: 0 0 var(--space-2); font-size: var(--fs-lg); line-height: 1.45; }
+.course-fee .verified-badge { margin: 0 0 0 var(--space-1); vertical-align: 0.1em; }
+.course-fee .text-muted { font-size: var(--fs-md); }
+.course-flag { margin: 0 0 var(--space-2); font-size: var(--fs-md); color: var(--danger-ink); }
+.course-card > .btn-row { margin-bottom: var(--space-2); }
+.course-more { border-top: 1px solid var(--border); }
+.course-more > summary {
+  min-height: 44px; display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-md); font-weight: 600; color: var(--primary-dark); cursor: pointer;
+}
+.course-more[open] > summary { margin-bottom: var(--space-1); }
+.course-more details > summary { min-height: 32px; display: flex; align-items: center; }
+@media print { .course-more > summary { display: none; } }
+
+/* ---------- Decide filter bar ----------
+ * Sort stays out on a phone; the five selects, the budget and the grade fold
+ * behind one 44px "Filters" row. At rail width the summary is hidden and the
+ * disclosure is rendered open, so the desktop rail is unchanged. */
+.decide-rail > .decide-rail-title { display: none; }
+.decide-sortbar { flex-wrap: nowrap; margin-bottom: var(--space-2); }
+.decide-sortbar .caption { margin: 0; font-weight: 500; flex: none; }
+.decide-sortbar .form-control { flex: 1 1 auto; max-width: none; }
+.decide-filters { margin-bottom: var(--space-3); }
+.decide-filters-toggle {
+  min-height: 44px; display: flex; align-items: center; gap: var(--space-2);
+  padding: 0 var(--space-3); cursor: pointer;
+  background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-xs);
+  font-size: var(--fs-lg); font-weight: 600; color: var(--text-primary);
+}
+.decide-filters[open] > .decide-filters-toggle { margin-bottom: var(--space-2); }
+.decide-filters-count { font-weight: 500; color: var(--text-muted); }
+.decide-filters .decide-filters-extra { margin-bottom: 0; }
+.decide-rail input[type="range"] { width: 100%; min-height: 32px; }
+.decide-notes { margin-bottom: var(--space-3); }
+details.prov-block > .prov-lede { padding-block: var(--space-1); }
+.link-btn { display: inline-block; padding-block: 0.25rem; }
+@media (min-width: 1100px) {
+  .decide-filters > .decide-filters-toggle { display: none; }
+  .decide-filters { margin-bottom: 0; }
+  .decide-rail > .decide-rail-title { display: block; }
+  .decide-sortbar { flex-wrap: wrap; }
+}
 
 /* ---------- Suggestion menus ----------
  * A filler control, not a state control: it drops a starting phrase into

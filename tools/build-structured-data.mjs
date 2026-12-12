@@ -293,6 +293,7 @@ available in the county" — the difference is the whole point.
 - [Questions and answers](${SITE}/help/): ${faqCount} plain answers on grades, fees, funding and applications — the same text the app shows, at its own URL.
 - [Open data](${SITE}/open-data/): the whole catalogue as CSV and JSON, including the fee-provenance column.
 - [County provision analysis](${SITE}/analysis/): which counties are closed to a low-grade learner, and why.
+- [Insights](${SITE}/insights/): five short briefs on KCSE results, placement, HELB loans, jobs and the first TVET census, built from national figures (KNEC, KUCCPS, KNBS, Ministry of Education), each with its source. Njia's own catalogue figures are on /analysis/.
 - [Education and career pathways](${SITE}/pathways/): the KCSE and CBE routes, what is reported about senior school pathways and university placement from 2029, and the qualification ladder in the catalogue.
 - [Careers by direction](${SITE}/careers/): the roles the most courses lead to in each of seven directions, with levels and how many are open to an E.
 - [Official sources](${SITE}/research/sources/): the primary Kenyan bodies Njia points to for placement, accreditation and funding, and the limits of what each establishes.

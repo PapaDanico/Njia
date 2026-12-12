@@ -40,7 +40,8 @@ export const EVIDENCE_LINKS = [
   { href: '/methodology/', label: 'Methodology' },
   { href: '/research/sources/', label: 'Official sources' },
   { href: '/open-data/', label: 'Open data' },
-  { href: '/analysis/', label: 'County analysis' }
+  { href: '/analysis/', label: 'County analysis' },
+  { href: '/insights/', label: 'Insights' }
 ];
 export const COUNSELLOR_LINK = { href: '/counsellors/', label: 'Counsellors' };
 

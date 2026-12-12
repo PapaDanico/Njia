@@ -2248,6 +2248,7 @@ const urls = [
      audience for it — a county education officer, a bursary committee — arrives
      by search rather than through the app. */
   { loc: `${SITE}/analysis/`, priority: '0.6', changefreq: 'monthly' },
+  { loc: `${SITE}/insights/`, priority: '0.6', changefreq: 'monthly' },
   /* The partnership proposal's landing page. Low changefreq because the deck is
      dated and will be replaced rather than edited, and low priority because its
      audience is small — but it has to be in here at all, which it was not: the

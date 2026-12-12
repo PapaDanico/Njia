@@ -1324,6 +1324,7 @@ function renderHomePage() {
             <a href="./research/sources/">Official sources</a>
             <a href="./open-data/">Open data</a>
             <a href="./analysis/">County analysis</a>
+            <a href="./insights/">Insights</a>
           </div>
           <div class="landing-footer-col">
             <p class="footer-col-label">Counsellors</p>

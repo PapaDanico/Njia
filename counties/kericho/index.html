@@ -172,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -274,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -391,273 +409,270 @@ Caring and health, Technical trades, Business, Working with people, Technology, 
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for Kericho County">
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in Kericho County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+
+<details class="grp" id="i-bureti-tti" open>
+<summary><h3>Bureti Technical Training Institute</h3>
+<span class="grp-meta">Public &middot; Artisan &middot; 1 course &middot; lowest entry E</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Bureti Technical Training Institute">
 <table class="stack">
-  <caption>Every course Njia lists in Kericho County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
   <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-        <tr>
-          <th scope="row">Artisan in Electrical and Electronics</th>
-          <td>Bureti Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Apiculture Management</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Forestry</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Community Health Assistant</th>
-          <td>Kenya Medical Training College (KMTC) — Kapkatet Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Orthopaedic Plaster Technology</th>
-          <td>Kenya Medical Training College (KMTC) — Sigowet Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Bamboo Technology</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Environmental Management</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Forestry</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Wood Science and Technology</th>
-          <td>Kenya Forestry College (KFC) — Londiani</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Kapkatet Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Kapkatet Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Medical Imaging Sciences</th>
-          <td>Kenya Medical Training College (KMTC) — Kapkatet Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 238,200</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Counselling Psychology</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Procurement and Supply Chain Management</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Public Administration and Policy Development</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Management</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Library and Information Science</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural Economics and Resource Management</th>
-          <td>University of Kabianga</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural Education and Extension</th>
-          <td>University of Kabianga</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agriculture</th>
-          <td>University of Kabianga</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Forestry</th>
-          <td>University of Kabianga</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Horticulture</th>
-          <td>University of Kabianga</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Records Management and Information Technology</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Theology</th>
-          <td>Kenya Highlands University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
+    <tr>
+      <th scope="row">Artisan in Electrical and Electronics</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
-
-<h2>Institutions in Kericho</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in Kericho County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
+</details>
+<details class="grp" id="i-kfc-londiani" open>
+<summary><h3>Kenya Forestry College (KFC) — Londiani</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 6 courses &middot; lowest entry D</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Forestry College (KFC) — Londiani">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Bureti Technical Training Institute</th>
-    <td class="tok">Public</td>
-    <td>Artisan</td>
-    <td class="tok">1</td>
-    <td class="tok">E</td></tr>
-    <tr><th scope="row">Kenya Forestry College (KFC) — Londiani</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">6</td>
-    <td class="tok">D</td></tr>
-    <tr><th scope="row">Kenya Highlands University</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">10</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Kapkatet Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">4</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Sigowet Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate</td>
-    <td class="tok">1</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">University of Kabianga</th>
-    <td class="tok">Public</td>
-    <td>Degree</td>
-    <td class="tok">5</td>
-    <td class="tok">C+</td></tr>
+    <tr>
+      <th scope="row">Certificate in Apiculture Management</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Forestry</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Bamboo Technology</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Environmental Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Forestry</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Wood Science and Technology</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
   </tbody>
 </table>
 </div>
+</details>
+<details class="grp" id="i-kmtc-kericho" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Kapkatet Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 4 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Kapkatet Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Community Health Assistant</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Medical Imaging Sciences</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 238,200</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kmtc-sigowet" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Sigowet Campus</h3>
+<span class="grp-meta">Public &middot; Certificate &middot; 1 course &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Sigowet Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Orthopaedic Plaster Technology</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-khu">
+<summary><h3>Kenya Highlands University</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 10 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Highlands University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Counselling Psychology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Procurement and Supply Chain Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Public Administration and Policy Development</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Library and Information Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Records Management and Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Theology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kabianga">
+<summary><h3>University of Kabianga</h3>
+<span class="grp-meta">Public &middot; Degree &middot; 5 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at University of Kabianga">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural Economics and Resource Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural Education and Extension</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agriculture</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Forestry</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Horticulture</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the

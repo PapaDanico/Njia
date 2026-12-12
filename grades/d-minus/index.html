@@ -172,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -274,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -295,7 +313,7 @@
   table { margin: .6rem 0 1.4rem; font-size: .92rem; }
   th, td { padding: .38rem .45rem; }
   thead th { font-size: .76rem; }
-  h3 { margin-top: 1.8rem; scroll-margin-top: 1.5rem; }
+  .grp { scroll-margin-top: 1.5rem; }
   .count { font-size: .8rem; font-weight: 400; opacity: .7; }
   .rail h2 { font-size: 1rem; margin: 1.6rem 0 .4rem; }
   /* One county to a line is right in the rail and wrong on a phone, where the
@@ -388,8 +406,12 @@ single annual window, so a closed university deadline is not the end of the cycl
 </aside>
 
 <main class="main" id="main">
+<h2>Courses by county</h2>
+<p class="grp-note">Tap a county to show or hide its courses, or use the jump list.</p>
 
-  <h3 id="c-baringo">Baringo <span class="count">6</span></h3>
+  <details class="grp" id="c-baringo" open>
+  <summary><h3>Baringo</h3>
+  <span class="grp-meta">6 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Baringo"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -419,8 +441,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-bomet">Bomet <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-bomet" open>
+  <summary><h3>Bomet</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Bomet"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -434,8 +459,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-bungoma">Bungoma <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-bungoma">
+  <summary><h3>Bungoma</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Bungoma"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -453,8 +481,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-busia">Busia <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-busia">
+  <summary><h3>Busia</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Busia"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -472,8 +503,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-elgeyo-marakwet">Elgeyo-Marakwet <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-elgeyo-marakwet">
+  <summary><h3>Elgeyo-Marakwet</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Elgeyo-Marakwet"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -483,8 +517,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-embu">Embu <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-embu">
+  <summary><h3>Embu</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Embu"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -498,8 +535,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-garissa">Garissa <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-garissa">
+  <summary><h3>Garissa</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Garissa"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -513,8 +553,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-homa-bay">Homa Bay <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-homa-bay">
+  <summary><h3>Homa Bay</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Homa Bay"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -528,8 +571,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-isiolo">Isiolo <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-isiolo">
+  <summary><h3>Isiolo</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Isiolo"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -539,8 +585,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kajiado">Kajiado <span class="count">5</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kajiado">
+  <summary><h3>Kajiado</h3>
+  <span class="grp-meta">5 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kajiado"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -566,8 +615,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kakamega">Kakamega <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kakamega">
+  <summary><h3>Kakamega</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kakamega"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -585,8 +637,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kericho">Kericho <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kericho">
+  <summary><h3>Kericho</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kericho"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -596,8 +651,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kiambu">Kiambu <span class="count">7</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kiambu">
+  <summary><h3>Kiambu</h3>
+  <span class="grp-meta">7 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kiambu"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -631,8 +689,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kilifi">Kilifi <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kilifi">
+  <summary><h3>Kilifi</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kilifi"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -646,8 +707,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kirinyaga">Kirinyaga <span class="count">5</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kirinyaga">
+  <summary><h3>Kirinyaga</h3>
+  <span class="grp-meta">5 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kirinyaga"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -673,8 +737,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kisii">Kisii <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kisii">
+  <summary><h3>Kisii</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kisii"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -688,8 +755,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kisumu">Kisumu <span class="count">10</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kisumu">
+  <summary><h3>Kisumu</h3>
+  <span class="grp-meta">10 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kisumu"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -735,8 +805,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">D-</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kitui">Kitui <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kitui">
+  <summary><h3>Kitui</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kitui"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -746,8 +819,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-kwale">Kwale <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-kwale">
+  <summary><h3>Kwale</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Kwale"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -757,8 +833,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-laikipia">Laikipia <span class="count">4</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-laikipia">
+  <summary><h3>Laikipia</h3>
+  <span class="grp-meta">4 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Laikipia"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -780,8 +859,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-machakos">Machakos <span class="count">5</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-machakos">
+  <summary><h3>Machakos</h3>
+  <span class="grp-meta">5 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Machakos"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -807,8 +889,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 10,000</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-makueni">Makueni <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-makueni">
+  <summary><h3>Makueni</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Makueni"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -822,8 +907,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-mandera">Mandera <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-mandera">
+  <summary><h3>Mandera</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Mandera"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -837,8 +925,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-marsabit">Marsabit <span class="count">4</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-marsabit">
+  <summary><h3>Marsabit</h3>
+  <span class="grp-meta">4 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Marsabit"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -860,8 +951,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-meru">Meru <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-meru">
+  <summary><h3>Meru</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Meru"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -879,8 +973,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-migori">Migori <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-migori">
+  <summary><h3>Migori</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Migori"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -898,8 +995,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-mombasa">Mombasa <span class="count">7</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-mombasa">
+  <summary><h3>Mombasa</h3>
+  <span class="grp-meta">7 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Mombasa"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -933,8 +1033,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-murang-a">Murang'a <span class="count">5</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-murang-a">
+  <summary><h3>Murang'a</h3>
+  <span class="grp-meta">5 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Murang'a"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -960,8 +1063,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nairobi">Nairobi <span class="count">29</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nairobi">
+  <summary><h3>Nairobi</h3>
+  <span class="grp-meta">29 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nairobi"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1083,8 +1189,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nakuru">Nakuru <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nakuru">
+  <summary><h3>Nakuru</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nakuru"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1098,8 +1207,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 47,800</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nandi">Nandi <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nandi">
+  <summary><h3>Nandi</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nandi"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1109,8 +1221,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-narok">Narok <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-narok">
+  <summary><h3>Narok</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Narok"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1120,8 +1235,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nyamira">Nyamira <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nyamira">
+  <summary><h3>Nyamira</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nyamira"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1131,8 +1249,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nyandarua">Nyandarua <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nyandarua">
+  <summary><h3>Nyandarua</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nyandarua"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1142,8 +1263,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-nyeri">Nyeri <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-nyeri">
+  <summary><h3>Nyeri</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Nyeri"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1161,8 +1285,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-samburu">Samburu <span class="count">7</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-samburu">
+  <summary><h3>Samburu</h3>
+  <span class="grp-meta">7 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Samburu"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1196,8 +1323,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-siaya">Siaya <span class="count">4</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-siaya">
+  <summary><h3>Siaya</h3>
+  <span class="grp-meta">4 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Siaya"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1219,8 +1349,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-taita-taveta">Taita-Taveta <span class="count">5</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-taita-taveta">
+  <summary><h3>Taita-Taveta</h3>
+  <span class="grp-meta">5 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Taita-Taveta"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1246,8 +1379,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-tana-river">Tana River <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-tana-river">
+  <summary><h3>Tana River</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Tana River"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1261,8 +1397,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-tharaka-nithi">Tharaka-Nithi <span class="count">3</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-tharaka-nithi">
+  <summary><h3>Tharaka-Nithi</h3>
+  <span class="grp-meta">3 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Tharaka-Nithi"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1280,8 +1419,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-trans-nzoia">Trans Nzoia <span class="count">7</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-trans-nzoia">
+  <summary><h3>Trans Nzoia</h3>
+  <span class="grp-meta">7 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Trans Nzoia"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1315,8 +1457,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-turkana">Turkana <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-turkana">
+  <summary><h3>Turkana</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Turkana"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1330,8 +1475,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-uasin-gishu">Uasin Gishu <span class="count">8</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-uasin-gishu">
+  <summary><h3>Uasin Gishu</h3>
+  <span class="grp-meta">8 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Uasin Gishu"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1369,8 +1517,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-vihiga">Vihiga <span class="count">2</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-vihiga">
+  <summary><h3>Vihiga</h3>
+  <span class="grp-meta">2 courses open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Vihiga"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1384,8 +1535,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition">Ksh 134,378</td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-wajir">Wajir <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-wajir">
+  <summary><h3>Wajir</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in Wajir"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1395,8 +1549,11 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
       <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td></tr>
     </tbody>
-  </table></div>
-  <h3 id="c-west-pokot">West Pokot <span class="count">1</span></h3>
+  </table></div
+  </details>
+  <details class="grp" id="c-west-pokot">
+  <summary><h3>West Pokot</h3>
+  <span class="grp-meta">1 course open to a D-</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in West Pokot"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -1406,7 +1563,8 @@ single annual window, so a closed university deadline is not the end of the cycl
       <td class="tok" data-label="Entry">E</td>
       <td class="tok" data-label="Tuition">Ksh 67,189</td></tr>
     </tbody>
-  </table></div>
+  </table></div
+  </details>
 
 <h2>About these figures</h2>
 <p>Entry grades are what the institution publishes, and published requirements sometimes

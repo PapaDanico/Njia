@@ -172,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -274,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -391,223 +409,211 @@ Caring and health, Creative and making, Technical trades, Working with people, B
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for Bomet County">
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in Bomet County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+
+<details class="grp" id="i-konoin-tti" open>
+<summary><h3>Konoin Technical Training Institute</h3>
+<span class="grp-meta">Public &middot; Artisan, Certificate, Diploma &middot; 6 courses &middot; lowest entry Open entry</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Konoin Technical Training Institute">
 <table class="stack">
-  <caption>Every course Njia lists in Bomet County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
   <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-        <tr>
-          <th scope="row">Artisan Certificate in Electrical Installation</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Fashion Design and Garment Making</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Electrical Installation</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Community Health Assistant</th>
-          <td>Kenya Medical Training College (KMTC) — Bomet Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Medical Engineering</th>
-          <td>Kenya Medical Training College (KMTC) — Bomet Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Community Development and Social Work</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Electrical and Electronics Engineering</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Fashion and Design</th>
-          <td>Konoin Technical Training Institute</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Tenwek Hospital College of Health Sciences</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Bomet Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Bomet Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Tenwek Hospital College of Health Sciences</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">42 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Management</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts) with Guidance and Counselling</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts) with Special Needs Education</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Business Studies)</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural Economics and Resource Management</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural Extension and Education</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Human Resource Management</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Project Planning and Management</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science with Education</th>
-          <td>Bomet University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
+    <tr>
+      <th scope="row">Artisan Certificate in Electrical Installation</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Fashion Design and Garment Making</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Electrical Installation</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Community Development and Social Work</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Electrical and Electronics Engineering</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Fashion and Design</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
-
-<h2>Institutions in Bomet</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in Bomet County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
+</details>
+<details class="grp" id="i-kmtc-bomet" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Bomet Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 4 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Bomet Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Bomet University</th>
-    <td class="tok">Public</td>
-    <td>Degree</td>
-    <td class="tok">10</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Bomet Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">4</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Konoin Technical Training Institute</th>
-    <td class="tok">Public</td>
-    <td>Artisan, Certificate, Diploma</td>
-    <td class="tok">6</td>
-    <td class="tok">Open entry</td></tr>
-    <tr><th scope="row">Tenwek Hospital College of Health Sciences</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C</td></tr>
+    <tr>
+      <th scope="row">Certificate in Community Health Assistant</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Medical Engineering</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
+</details>
+<details class="grp" id="i-tenwek-chs" open>
+<summary><h3>Tenwek Hospital College of Health Sciences</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 2 courses &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Tenwek Hospital College of Health Sciences">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">42 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-bomet-university">
+<summary><h3>Bomet University</h3>
+<span class="grp-meta">Public &middot; Degree &middot; 10 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Bomet University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Business Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts) with Guidance and Counselling</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts) with Special Needs Education</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Business Studies)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural Economics and Resource Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural Extension and Education</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Human Resource Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Project Planning and Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science with Education</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the

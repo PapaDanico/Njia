@@ -231,6 +231,16 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -333,6 +343,14 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -525,15 +543,51 @@ function coursePage(county, rows) {
   const desc = `${rows.length} courses at ${institutions.length} institution${institutions.length === 1 ? '' : 's'} in `
     + `${county} County, Kenya, with entry grades and fees. ${levels.map((l) => LEVEL_LABEL[l]).join(', ')}.`;
 
-  const rowsHtml = sorted.map(({ course: c, inst: i }) => `
-        <tr>
-          <th scope="row">${esc(c.name)}</th>
-          <td>${esc(i.name)}</td>
-          <td class="tok">${esc(LEVEL_LABEL[c.level] || c.level)}</td>
-          <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
-          <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td>
-          <td class="tok">${c.duration_months == null ? 'Not published' : c.duration_months + ' mo'}</td>
-        </tr>`).join('');
+  /* GROUPED BY INSTITUTION, because the flat table repeated the full
+     institution name on every row: at 390px Nairobi was 42,796px for 370 rows,
+     129px each, with USIU-Africa printed twelve times. The name now appears
+     once, in a disclosure summary that also carries what the old separate
+     institutions table did (ownership, levels, count, lowest door), so that
+     table is gone rather than duplicated. Groups keep the page's order:
+     lowest entry first, then name. Closed groups stay in the DOM, so crawlers,
+     Ctrl-F (which opens a matching <details>) and print all still see every
+     course. Open by default: the first three, and any group of three or fewer,
+     where collapsing saves less than the click costs. */
+  const groupList = [];
+  const groupByInst = new Map();
+  for (const r of sorted) {
+    if (!groupByInst.has(r.inst.id)) {
+      const g = { inst: r.inst, rows: [] };
+      groupByInst.set(r.inst.id, g);
+      groupList.push(g);
+    }
+    groupByInst.get(r.inst.id).rows.push(r);
+  }
+  const instMeta = new Map(instRows.map((i) => [i.inst.id, i]));
+  const rowsHtml = groupList.map(({ inst: i, rows: gRows }, n) => {
+    const m = instMeta.get(i.id);
+    const open = n < 3 || gRows.length <= 3;
+    return `
+<details class="grp" id="i-${slug(i.id)}"${open ? ' open' : ''}>
+<summary><h3>${esc(i.name)}</h3>
+<span class="grp-meta">${esc(i.ownership === 'public' ? 'Public' : 'Private')} &middot; ${m.levels.map(esc).join(', ')} &middot; ${plural(m.n, 'course', 'courses')} &middot; lowest entry ${esc(String(m.lowest))}</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at ${esc(i.name)}">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>${gRows.map(({ course: c }) => `
+    <tr>
+      <th scope="row">${esc(c.name)}</th>
+      <td class="tok">${esc(LEVEL_LABEL[c.level] || c.level)}</td>
+      <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
+      <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td>
+      <td class="tok" data-label="Duration">${c.duration_months == null ? 'Not published' : c.duration_months + ' mo'}</td>
+    </tr>`).join('')}
+  </tbody>
+</table>
+</div>
+</details>`;
+  }).join('');
 
   /* ItemList of Course, which is what this page actually is. Only fields that
      are true of every entry are emitted — no invented ratings, no fake
@@ -621,32 +675,9 @@ ${clusters.map((c) => esc(CLUSTER_LABEL[c] || c)).join(', ')}.</p>
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for ${esc(county)} County">
-<table class="stack">
-  <caption>Every course Njia lists in ${esc(county)} County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
-  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
-  <tbody>${rowsHtml}
-  </tbody>
-</table>
-</div>
-
-<h2>Institutions in ${esc(county)}</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in ${esc(county)} County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
-  <tbody>${instRows.map((i) => `
-    <tr><th scope="row">${esc(i.inst.name)}</th>
-    <td class="tok">${esc(i.inst.ownership === 'public' ? 'Public' : 'Private')}</td>
-    <td>${i.levels.map(esc).join(', ')}</td>
-    <td class="tok">${i.n}</td>
-    <td class="tok">${esc(String(i.lowest))}</td></tr>`).join('')}
-  </tbody>
-</table>
-</div>
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in ${esc(county)} County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+${rowsHtml}
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the
@@ -781,11 +812,18 @@ function gradePage(grade, rows) {
 
   /* Grouped by county so the reader can find the ones near them, which is the
      second question after "what can I do at all". */
-  const groups = counties.map((county) => {
+  /* Each county is a <details>, closed except the first two. Open, C plain was
+     77,395px at 390px: 47 tables, 757 rows, KRCHN 52 times, and the reader's
+     own county could sit 40,000px down. Closed, the page is a list of counties
+     with counts, and the jump links and Ctrl-F both open the one wanted. Every
+     row stays in the served HTML for crawlers and for print. */
+  const groups = counties.map((county, n) => {
     const inCounty = rows.filter((r) => r.inst.county === county)
       .sort((a, b) => a.course.name.localeCompare(b.course.name));
     return `
-  <h3 id="c-${slug(county)}">${esc(county)} <span class="count">${inCounty.length}</span></h3>
+  <details class="grp" id="c-${slug(county)}"${n < 2 ? ' open' : ''}>
+  <summary><h3>${esc(county)}</h3>
+  <span class="grp-meta">${plural(inCounty.length, 'course', 'courses')} open to ${GRADE_ARTICLE(grade)} ${esc(phrase)}</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in ${esc(county)}"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -795,7 +833,8 @@ function gradePage(grade, rows) {
       <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
       <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td></tr>`).join('')}
     </tbody>
-  </table></div>`;
+  </table></div
+  </details>`;
   }).join('');
 
   /* THE RAIL EARNS ITS SPACE HERE.
@@ -846,7 +885,7 @@ function gradePage(grade, rows) {
   table { margin: .6rem 0 1.4rem; font-size: .92rem; }
   th, td { padding: .38rem .45rem; }
   thead th { font-size: .76rem; }
-  h3 { margin-top: 1.8rem; scroll-margin-top: 1.5rem; }
+  .grp { scroll-margin-top: 1.5rem; }
   .count { font-size: .8rem; font-weight: 400; opacity: .7; }
   .rail h2 { font-size: 1rem; margin: 1.6rem 0 .4rem; }
   /* One county to a line is right in the rail and wrong on a phone, where the
@@ -884,6 +923,8 @@ single annual window, so a closed university deadline is not the end of the cycl
 </aside>
 
 <main class="main" id="main">
+<h2>Courses by county</h2>
+<p class="grp-note">Tap a county to show or hide its courses, or use the jump list.</p>
 ${groups}
 
 <h2>About these figures</h2>

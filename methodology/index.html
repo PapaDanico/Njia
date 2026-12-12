@@ -111,6 +111,10 @@
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -290,7 +294,7 @@
   section { margin: 0 0 var(--space-10, 2.5rem); }
   section h2 { margin: 0 0 var(--space-3, .75rem); }
   section p { margin: 0 0 var(--space-4, 1rem); }
-  section p, section li { max-width: var(--prose-max); }
+  section p, section li, main > p, .page > p, article p { max-width: var(--prose-max); }
   section ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 var(--space-4, 1rem); }
   section li { margin: 0 0 var(--space-3, .75rem); line-height: 1.6; }
   .lede { margin: var(--space-3, .75rem) 0 var(--space-8, 2rem); max-width: var(--prose-max); }

@@ -1293,7 +1293,9 @@ function renderCourseCard(course, match) {
   return `
     <div class="card course-card">
       <div class="flex items-center gap-1" style="flex-wrap:wrap">
-        <span class="match-badge"><span class="num">${match.score}%</span> Match${!course.min_grade ? ' · Entry grade unlisted' : match.gradeUnconfirmed ? ' · Set your grade to confirm' : !match.eligible ? ' · Grade below requirement' : ''}</span>
+        ${/* No percentage before Discover: with no answers the score is a
+             default, and a number on a card reads as a measurement. */ ''}
+        <span class="match-badge">${AppState.questionnaire.results ? `<span class="num">${match.score}%</span> Match` : 'Take Discover for a fit score'}${!course.min_grade ? ' · Entry grade unlisted' : match.gradeUnconfirmed ? ' · Set your grade to confirm' : !match.eligible ? ' · Grade below requirement' : ''}</span>
         ${(() => {
           const feas = feasibilitySignal(course, AppState.decideFilters.budgetMax);
           if (!feas) return '';

@@ -265,6 +265,9 @@ const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'u
    joined with "and" for the short one, where it is a sentence. "Kakamega, Siaya
    do list artisan courses" is not English, and this page is read aloud in
    meetings. */
+// "1 county lists" / "2 counties list": a generated sentence must read right
+// at every count, including the ones this catalogue is driving towards.
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const nameList = (list) => {
   const links = list.map((c) => c.county).sort()
     .map((n) => `<a href="/counties/${slug(n)}/">${esc(n)}</a>`);
@@ -434,11 +437,16 @@ that better filtering would solve. It is one missing tier.</p>
 
 <h2>Finding 1 — a county can be open and still be nearly empty</h2>
 
-<p><strong>${singleProvider.length} counties have their entire listed provision from a single
-institution</strong>${kmtcOnly.length === singleProvider.length ? ', and in every one of them that institution is a KMTC campus' : `, and in ${kmtcOnly.length} of them that institution is a KMTC campus`}:
-${nameList(singleProvider)}.</p>
+${singleProvider.length === 0
+  ? `<p><strong>No county now has its entire listed provision from a single
+institution.</strong> When this finding was first published, six did, and in
+every one that institution was a KMTC campus. Each was closed by listing a
+second provider in the county, usually a technical college or a university.</p>`
+  : `<p><strong>${plural(singleProvider.length, 'county has', 'counties have')} its entire listed provision from a single
+institution</strong>${kmtcOnly.length === singleProvider.length ? `, and ${singleProvider.length === 1 ? 'that institution is' : 'in every one of them that institution is'} a KMTC campus` : `, and in ${kmtcOnly.length} of them that institution is a KMTC campus`}:
+${nameList(singleProvider)}.</p>`}
 
-<p>This is a different failure from the closed counties below, and until this
+${singleProvider.length === 0 ? '' : `<p>This is a different failure from the closed counties below, and until this
 edition nothing here measured it. Every other figure on this page asks whether
 the <em>lowest</em> door in a county is open. None of them asks how many doors
 there are. A learner in one of these counties is not shown a short list — they
@@ -449,7 +457,7 @@ neighbours in the next county see.</p>
 <p class="caveat-inline">As everywhere on this page, a small number describes
 <strong>Njia's catalogue</strong> and not the county. These counties run
 technical and vocational provision that this catalogue has not yet listed;
-the worklist is Njia's.</p>
+the worklist is Njia's.</p>`}
 
 <h2>Finding 2 — the blindness is a missing tier, not a high bar</h2>
 
@@ -458,13 +466,13 @@ KUCCPS places at E for artisan; craft certificate generally opens at D and
 diploma at C-. So a county with no artisan provision listed is a county closed
 to the reader with the fewest alternatives, however many diplomas it runs.</p>
 
-<p>${noArtisan.length} counties list no artisan course:
+<p>${plural(noArtisan.length, 'county lists', 'counties list')} no artisan course:
 ${nameList(noArtisan)}.</p>
 
-<p>${blindNoTier.length} of those ${noArtisan.length} are among the
-${blindE.length} counties showing zero courses reachable at E — so the missing
+<p>${blindNoTier.length} of those ${noArtisan.length} ${blindNoTier.length === 1 ? 'is' : 'are'} among the
+counties showing zero courses reachable at E (${blindE.length} in all) — so the missing
 tier and the closed county are very nearly the same list.
-<strong>The fix in those ${blindNoTier.length} is an institution, not a
+<strong>The fix in ${blindNoTier.length === 1 ? 'that county' : `those ${blindNoTier.length}`} is an institution, not a
 filter.</strong> Eight counties were closed in a single
 earlier pass by searching for the county's technical college and finding one that
 had never been listed — every one of them already had a KMTC campus and a

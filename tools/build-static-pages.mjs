@@ -1013,7 +1013,7 @@ ${siteFooter(BUILD_DATE_LABEL)}
  * The size is read off the file rather than written down, because a figure
  * typed into prose beside a file that changes is a figure that goes wrong
  * quietly. */
-const DECK_FILE = 'njia-pitch-deck-aug-2026.pdf';
+const DECK_FILE = 'njia-partnership-deck-dec-2026.pdf';
 
 /* THE PROPOSAL HAD NO WAY TO REPLY TO IT.
  *
@@ -1245,7 +1245,7 @@ entry grades, fees and — unusually — a column saying where each fee figure c
 <p>This proposal sets out the case for partnership: what the platform does, the evidence
 behind it, what it deliberately refuses to claim, and where support would go.</p>
 <p><a class="cta dl" href="/docs/${DECK_FILE}">Download the proposal (PDF, ${mb}&nbsp;MB)</a></p>
-<p class="meta">August 2026 &middot; ${mb}&nbsp;MB PDF</p>
+<p class="meta">December 2026 &middot; 9 slides &middot; ${mb}&nbsp;MB PDF &middot; figures counted from the catalogue on 8 December 2026</p>
 <h2>What partnership looks like</h2>
 <p>Njia is free to every learner who uses it and intends to stay that way, so it is
 funded from the institutional side rather than the student side. Four routes, in the

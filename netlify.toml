@@ -101,3 +101,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
+
+# The August 2026 deck quoted figures a year out of date (463 places, 142
+# institutions). It was replaced by the December 2026 deck; links already
+# shared to the old file land on the new one rather than on a 404.
+[[redirects]]
+  from = "/docs/njia-pitch-deck-aug-2026.pdf"
+  to = "/docs/njia-partnership-deck-dec-2026.pdf"
+  status = 301

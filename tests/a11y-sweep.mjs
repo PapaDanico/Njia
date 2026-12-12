@@ -88,6 +88,7 @@ const GENERATED = [
      table this wide needs its headers to survive being scrolled past. */
   '/analysis/',
   '/insights/',
+  '/after-kcse/',
   /* Added with the page itself rather than after someone notices. Four of the
      five "the app is not the whole site" defects in this repository were found
      late precisely because a new surface shipped without being added to the

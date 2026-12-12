@@ -241,7 +241,7 @@ test('the OKR empty state does not offer the same action twice', () => {
      with a sentence explaining what an OKR is for, so the toolbar button is the
      one that stands down — but only while the list is empty. */
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'track.js'), 'utf8');
-  const at = src.indexOf('emptyState(\'target\', \'No OKRs yet\'');
+  const at = src.indexOf('emptyState(\'target\', \'No goals set yet\'');
   assert.notEqual(at, -1, 'the OKR empty state has moved');
 
   /* The toolbar button must be conditional on there being something to list. */

@@ -44,6 +44,7 @@ available in the county" — the difference is the whole point.
 
 - [Home](https://njiacareerpathways.work/): the guidance app — questionnaire, course matcher, funding, planning tools.
 - [Courses by county](https://njiacareerpathways.work/counties/): a page per county with its real course table, entry grades and fees.
+- [After KCSE results](https://njiacareerpathways.work/after-kcse/): what to do in the weeks after KCSE results: checking a result, what each grade opens (counted from the catalogue), the KUCCPS steps with last year's dates marked as last year's, HEF funding, routes if not placed, and scams. Every fact names its source.
 - [Courses by grade](https://njiacareerpathways.work/grades/): what is open at C plain and below, down to E.
 - [Questions and answers](https://njiacareerpathways.work/help/): 58 plain answers on grades, fees, funding and applications — the same text the app shows, at its own URL.
 - [Open data](https://njiacareerpathways.work/open-data/): the whole catalogue as CSV and JSON, including the fee-provenance column.

@@ -745,14 +745,6 @@ const LANDING_EVIDENCE = [
   }
 ];
 
-const LANDING_PROCESS = [
-  { page: 'discover', title: 'Discover your cluster', body: 'An adaptive diagnostic across Identity, Community, Necessity and Horizon. It is an exploration aid, not a validated psychological test.' },
-  { page: 'design', title: 'Design three futures', body: "A structured life-design technique: sketch the path you're already on, the one you'd choose if it disappeared, and the one you'd choose if money were no object." },
-  { page: 'decide', title: 'Decide with evidence', body: 'Match your profile against real course fees, grade requirements, and funding sources — filtered by your actual budget and timeline, not a wish list.' },
-  { page: 'connect', title: 'Connect with real people', body: "No algorithm replaces a conversation. Generate an outreach message and go talk to someone already doing the work." },
-  { page: 'track', title: 'Track your follow-through', body: 'Turn the plan into quarterly OKRs and a step-by-step application tracker, so the diagnostic becomes a decision, not just an insight.' }
-];
-
 // Computed live from the bundled data files, not hardcoded — so this
 // can't drift out of sync as courses/institutions/funding sources are
 // added or removed. Mirrors the same verified-count logic Decide shows.
@@ -837,13 +829,12 @@ function renderNjiaNumbersCard() {
    * itself instead of continuing to advertise a number someone once typed. */
 
   return `
-    <div class="landing-numbers-card">
-      <span class="landing-numbers-eyebrow">Njia in numbers</span>
-      <h2 class="landing-numbers-title">What's actually in the app right now</h2>
+    <section class="landing-numbers-card" aria-labelledby="landing-numbers-title">
+      <h2 class="landing-numbers-title" id="landing-numbers-title">What Njia holds today</h2>
       <div class="landing-numbers-grid">
         <div class="landing-numbers-item">
           <span class="landing-numbers-figure">${LANDING_STATS.distinctProgrammes}</span>
-          <span class="landing-numbers-label">distinct programmes across ${clusterCount} career clusters, offered at ${LANDING_STATS.courses} places you could apply</span>
+          <span class="landing-numbers-label">programmes in ${clusterCount} career clusters, at ${LANDING_STATS.courses} places you could apply</span>
         </div>
         <div class="landing-numbers-item">
           <span class="landing-numbers-figure">${listedInstitutions}</span>
@@ -854,16 +845,19 @@ function renderNjiaNumbersCard() {
           <span class="landing-numbers-label">funding sources tracked</span>
         </div>
         <div class="landing-numbers-item">
-          <span class="landing-numbers-figure">${LANDING_STATS.withNote}/${totalRecords}</span>
-          <span class="landing-numbers-label">records that state where their fee figure came from &mdash; or that there isn't one, and which kind of absence it is (${LANDING_STATS.feeAbsentStated}/${LANDING_STATS.feeAbsent}). That is the completeness Njia can promise: not every number filled in, but every number accounted for.</span>
+          <span class="landing-numbers-figure">${sourcedFeeCount}/${totalRecords}</span>
+          <span class="landing-numbers-label">courses with a fee traceable to a published source</span>
         </div>
         <div class="landing-numbers-item">
-          <span class="landing-numbers-figure">${sourcedFeeCount}/${totalRecords}</span>
-          <span class="landing-numbers-label">courses carrying a fee traceable to a published source &mdash; ${publishedCount} read off the institution’s own schedule for that exact course, ${derivedCount} worked out by applying a rate the institution publishes. Decide names all five provenance groups and what each one is worth.</span>
+          <span class="landing-numbers-figure">${LANDING_STATS.withNote}/${totalRecords}</span>
+          <span class="landing-numbers-label">records that say where their fee came from, or why there is none</span>
         </div>
       </div>
-      <p class="landing-numbers-note">Computed from the dataset this app actually ships — not marketing copy. See Methodology for what "verified" means. <a href="./counties/">Browse courses by county →</a></p>
-    </div>
+      <details class="landing-numbers-note">
+        <summary>How these are counted</summary>
+        <p>Of the ${sourcedFeeCount} fees, ${publishedCount} were read off the institution’s own schedule for that exact course and ${derivedCount} were worked out by applying a rate the institution publishes. Records with no fee that say which kind of absence it is: ${LANDING_STATS.feeAbsentStated}/${LANDING_STATS.feeAbsent}. Not every number is filled in, but every number is accounted for. Computed from the dataset this app ships; Decide names all five fee groups. <a href="./counties/">Browse courses by county</a>.</p>
+      </details>
+    </section>
   `;
 }
 
@@ -949,9 +943,8 @@ function renderEconomySection() {
   return `
       <section class="landing-block" id="landing-economy">
         <div class="landing-block-head">
-          <span class="landing-eyebrow">THE ECONOMY YOU'RE CHOOSING INTO</span>
-          <h2 class="landing-h2">A course is a position in an economy. <span class="hl-gold">Here is the economy.</span></h2>
-          <p class="landing-h2-sub">Kenya grew ${ECONOMY.gdpGrowth}% in ${ECONOMY.year}, down from ${ECONOMY.prevGdpGrowth}% the year before. Sector growth is measured against that — and set beside how many training routes Njia actually lists, because the second number is about us, not about the country.</p>
+          <h2 class="landing-h2">A course is a position in an economy</h2>
+          <p class="landing-h2-sub">Kenya grew ${ECONOMY.gdpGrowth}% in ${ECONOMY.year}, down from ${ECONOMY.prevGdpGrowth}% the year before.</p>
           <p class="landing-h2-sub econ-latest"><strong>Since then:</strong> ${ECONOMY.latestQuarter.period} growth <strong class="num">${ECONOMY.latestQuarter.gdpGrowth}%</strong>, led by ${ECONOMY.latestQuarter.leaders[0].label} (${ECONOMY.latestQuarter.leaders[0].growth}%). Inflation <strong class="num">${ECONOMY.inflation.rate}%</strong> to ${ECONOMY.inflation.month} (food ${ECONOMY.inflation.food}%, transport ${ECONOMY.inflation.transport}%): last year's fees buy less. <span class="econ-src">KNBS quarterly GDP and CPI, cross-reported.</span></p>
         </div>
 
@@ -973,6 +966,8 @@ function renderEconomySection() {
           </div>
         </div>
 
+        <details class="econ-more">
+          <summary>Sector growth against Njia's routes</summary>
         ${/* tabindex and a name on the scroll container, not just overflow-x.
              A region that scrolls but cannot be focused is unreachable to
              anyone driving the page from the keyboard — they can see a table
@@ -992,6 +987,7 @@ function renderEconomySection() {
         <ul class="econ-unsourced-list">${unpacedItems}</ul>
 
         <p class="econ-note"><strong>Read this carefully, because a true number can still mislead.</strong> Growth is not vacancies. Mining leads the table on a rebound from a contraction, on a small base, and most quarrying work is informal and unwaged. And the route count is a fact about Njia's sourcing, not about demand — health is over-represented because KMTC runs some forty campuses and we list every one. ${unpaced.length ? `The ${unpaced.length} sectors under &ldquo;No sourced growth figure&rdquo; are ones where KNBS publishes a relevant series that Njia has not obtained; they carry no figure here rather than a borrowed one.` : ''} Source: ${escapeHtml(ECONOMY.source)}</p>
+        </details>
       </section>`;
 }
 
@@ -1151,21 +1147,16 @@ function renderHomePage() {
 
       <section class="landing-hero">
         <div class="landing-hero-main">
-          <svg class="landing-hero-logo" viewBox="0 0 64 96" width="43" height="64" role="img" aria-label="Njia"><use href="#i-njia"/></svg>
-          <p class="landing-hero-eyebrow">Career pathway intelligence · Kenya</p>
-          <h1 class="landing-h1">Career clarity shouldn't cost <span class="hl-gold">what consultants charge.</span></h1>
-          <p class="landing-sub">Free for Kenyan school-leavers: find the courses you can enter with your KCSE grade, what they cost, and who can help pay.</p>
-          <p class="landing-proverb">Whatever your grade or your budget, there is a route. This is where you find the first step.</p>
-          <div class="landing-cta-row">
-            <button type="button" class="btn btn-gold" onclick="navigateTo('discover')">${completed ? 'Revisit Your Discovery' : 'Start Your Discovery'} →</button>
-            <button type="button" class="btn btn-outline-dark" onclick="scrollToLanding('landing-process')">See how it works</button>
-          </div>
-          <div class="landing-trust-row">
-            <span class="landing-trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h8V8a4 4 0 0 0-8 0v2Zm4 5a1.6 1.6 0 0 0-.8 3v1.4a.8.8 0 0 0 1.6 0V18a1.6 1.6 0 0 0-.8-3Z"/></svg> Stays on your device</span>
-            <span class="landing-trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2c1.9 0 3.6.65 4.95 1.75L5.75 16.95A7.95 7.95 0 0 1 12 4Zm0 16a7.9 7.9 0 0 1-4.95-1.75L18.25 7.05A7.95 7.95 0 0 1 12 20Z"/></svg> Free, no signup</span>
-            <span class="landing-trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> About 20 minutes</span>
-          </div>
-          ${completed ? `<p class="text-sm mt-2" style="color:var(--landing-ink-muted)">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong style="color:var(--landing-ink)">${escapeHtml(resultNames())}</strong>. <a href="#" onclick="navigateTo('discover');return false" style="color:var(--primary-dark);font-weight:600">Jump back into Discover →</a></p>` : ''}
+          <p class="landing-hero-eyebrow">For Kenyan school-leavers</p>
+          <h1 class="landing-h1">What to study after KCSE, what it costs, <span class="hl-gold">and who helps pay.</span></h1>
+          <p class="landing-sub">Find the courses your grade opens, the fees each institution publishes, and the funding you can apply for. Free, no sign-up, and your answers stay on this device.</p>
+          <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${completed ? 'Revisit Discover' : 'Start Discover'} <span class="landing-cta-note">about 20 minutes</span> →</button>
+          <ul class="landing-secondary" aria-label="Other ways in">
+            <li><a href="./#decide" onclick="navigateTo('decide');return false">Browse courses and fees</a></li>
+            <li><a href="./after-kcse/">Got your KCSE results? What to do next</a></li>
+            <li><a href="./help/">Questions and answers</a></li>
+          </ul>
+          ${completed ? `<p class="landing-result">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong>${escapeHtml(resultNames())}</strong>.</p>` : ''}
         </div>
         <div class="landing-hero-aside">
           ${renderApplicationClock()}
@@ -1193,19 +1184,53 @@ function renderHomePage() {
         </section>`;
       })() : ''}
 
+      <div class="landing-band">${renderNjiaNumbersCard()}</div>
+
+      <section class="landing-block" id="landing-process">
+        <div class="landing-block-head">
+          <h2 class="landing-h2">How Njia works</h2>
+          <p class="landing-h2-sub">Five tools, all free, all working offline on your device. Start wherever your question is.</p>
+        </div>
+        <div class="landing-tool-grid">
+          <p class="landing-tool-group">Find your direction</p>
+          ${LANDING_TOOLS.find.map((t) => `
+              <button type="button" class="landing-tool-card" onclick="navigateTo('${t.page}')">
+                <span class="icon-disc" aria-hidden="true">${icon(t.icon)}</span>
+                <span><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.body)}</p></span>
+              </button>
+            `).join('')}
+          <p class="landing-tool-group">Make it happen</p>
+          ${LANDING_TOOLS.make.map((t) => `
+              <button type="button" class="landing-tool-card" onclick="navigateTo('${t.page}')">
+                <span class="icon-disc" aria-hidden="true">${icon(t.icon)}</span>
+                <span><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.body)}</p></span>
+              </button>
+            `).join('')}
+        </div>
+        <details class="landing-example">
+          <summary>A worked example: what a complete pathway looks like</summary>
+          <p class="landing-example-tag">Hypothetical &middot; not a real user or testimonial</p>
+          <ol>
+            <li>"Shakinah" completes the diagnostic in 20 minutes on her phone; her strongest results are <strong>People Leader</strong> and <strong>Carer</strong>.</li>
+            <li>The Odyssey Plan sketches three futures: a Counselling Psychology diploma, a Community Health certificate that ladders into nursing, and, if money were no object, a psychology degree abroad.</li>
+            <li>The Course Matcher shows diplomas she qualifies for within her budget, each with its fee and grade requirement, and says where a fee is not published.</li>
+            <li>The Funding Finder shows HELB and county bursary options that match her eligibility.</li>
+            <li>She writes two informational-interview messages and tracks her application as quarterly goals.</li>
+          </ol>
+        </details>
+      </section>
 
       <section class="landing-block" id="landing-evidence">
         <div class="landing-block-head">
-          <span class="landing-eyebrow">THE GAP NJIA CLOSES</span>
-          <h2 class="landing-h2">What the data actually says about Kenyan youth and career choice</h2>
-          <p class="landing-h2-sub">Every number below is cited — not a vibe. This is the evidence base the questionnaire and course matcher are built on.</p>
+          <h2 class="landing-h2">Why Njia exists</h2>
+          <p class="landing-h2-sub">The places are not the scarce thing. A way to find them, price them and pay for them is. Every figure is cited.</p>
         </div>
         <div class="landing-evidence-grid">
           ${LANDING_EVIDENCE.map((s) => `
             <div class="landing-evidence-card">
               <div class="landing-evidence-num">${s.num}</div>
               <h3>${escapeHtml(s.label)}</h3>
-              <p>${escapeHtml(s.body)}</p>
+              <details><summary>What this means</summary><p>${escapeHtml(s.body)}</p></details>
               <div class="landing-source">${escapeHtml(s.source)}</div>
             </div>
           `).join('')}
@@ -1214,93 +1239,17 @@ function renderHomePage() {
 
       ${renderEconomySection()}
 
-      <section class="landing-quote-section">
-        <p class="landing-quote">Most Kenyan youth aren't uninformed — they're <span class="hl-gold">unmatched.</span> The data exists. The pathway was never personalised.</p>
-        <p class="landing-quote-caption">That gap — between available data and personal decisions — is what every module in Njia is built to close.</p>
-      </section>
-
-      <section class="landing-block" id="landing-process">
-        <div class="landing-block-head">
-          <span class="landing-eyebrow">TWO TRACKS</span>
-          <h2 class="landing-h2">Which side of the decision are you on?</h2>
-          <p class="landing-h2-sub">Every tool is free, works offline, and computes on your device. Start wherever your question is.</p>
-        </div>
-        <div class="landing-track-grid">
-          <div class="landing-track-card">
-            <span class="landing-track-eyebrow">Find your path</span>
-            <h3>Still deciding what you're for</h3>
-            <p>A career-exploration questionnaire built on established career-development ideas (not a validated test) and a life-design canvas — for when the question is "which direction?", not "which college?".</p>
-            <span class="landing-track-count">2 tools →</span>
-          </div>
-          <div class="landing-track-card track-make">
-            <span class="landing-track-eyebrow">Make it happen</span>
-            <h3>Direction chosen, now execute</h3>
-            <p>Courses, fees and funding matched to your grades and budget, outreach to real people, and follow-through tracking.</p>
-            <span class="landing-track-count">3 tools →</span>
-          </div>
-        </div>
-
-        <div class="landing-tool-section">
-          <span class="landing-eyebrow" style="color:var(--primary-dark)">FIND YOUR PATH</span>
-          <div class="landing-tool-grid">
-            ${LANDING_TOOLS.find.map((t) => `
-              <button type="button" class="landing-tool-card" onclick="navigateTo('${t.page}')">
-                <span class="icon-disc" aria-hidden="true">${icon(t.icon)}</span>
-                <span><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.body)}</p></span>
-                <span class="landing-tool-arrow" aria-hidden="true">→</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="landing-tool-section">
-          <span class="landing-eyebrow" style="color:var(--success-ink)">MAKE IT HAPPEN</span>
-          <div class="landing-tool-grid">
-            ${LANDING_TOOLS.make.map((t) => `
-              <button type="button" class="landing-tool-card" onclick="navigateTo('${t.page}')">
-                <span class="icon-disc" aria-hidden="true">${icon(t.icon)}</span>
-                <span><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.body)}</p></span>
-                <span class="landing-tool-arrow" aria-hidden="true">→</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-block">
-        <div class="landing-block-head">
-          <span class="landing-eyebrow">A WORKED EXAMPLE</span>
-          <h2 class="landing-h2">What a complete pathway looks like</h2>
-          <p class="landing-h2-sub">This is an illustrative walkthrough, not a real user or testimonial — Njia is newly built and has no user outcomes to report yet.</p>
-        </div>
-        <div class="landing-example-card">
-          <span class="landing-example-tag">Hypothetical · "Shakinah"</span>
-          <ol>
-            <li>Completes the diagnostic in 20 minutes on her phone; scores as a primary <strong>People Leader</strong> with strong <strong>Carer</strong> signals.</li>
-            <li>The Odyssey Plan Builder sketches three futures: a Counselling Psychology diploma, a Community Health certificate that ladders into nursing, and — if money were no object — a psychology degree abroad.</li>
-            <li>The Course Matcher surfaces diplomas she qualifies for within her stated budget, each showing fees, grade requirements and illustrative employment outcomes.</li>
-            <li>The Funding Finder surfaces HELB and county bursary options matching her eligibility.</li>
-            <li>She generates two informational-interview messages and tracks her application as quarterly OKRs.</li>
-          </ol>
-        </div>
-      </section>
-
       <section class="landing-block" id="landing-privacy">
         <div class="landing-block-head">
-          <span class="landing-eyebrow">PRIVACY BY ARCHITECTURE</span>
-          <h2 class="landing-h2">We cannot see your answers, because there is nowhere for them to go.</h2>
-          <p class="landing-h2-sub">No accounts and no tracking. Everything you enter — questionnaire answers, plans, saved courses — lives in this browser's local storage and is computed on your device. The only exception: the optional Feedback and Partner forms below, sent to us only if you submit them. Njia does count how many people reach a milestone — a finished questionnaire, a saved course — by requesting a plain marker file, with no identifier attached and nothing linking two requests. Use "Clear My Data" (the header lock) any time, especially on a shared phone.</p>
+          <h2 class="landing-h2">We cannot see your answers</h2>
         </div>
-        <div class="btn-row" style="max-width:420px">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Privacy &amp; your data</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openMethodologyModal()">Method &amp; sources</button>
+        <div>
+          <p class="landing-privacy-text">No accounts and no tracking. Everything you enter — questionnaire answers, plans, saved courses — lives in this browser's local storage and is computed on your device. The only exception: the optional Feedback and Partner forms, sent to us only if you submit them. Njia does count how many people reach a milestone — a finished questionnaire, a saved course — by requesting a plain marker file, with no identifier attached and nothing linking two requests. Use "Clear My Data" (the header lock) any time, especially on a shared phone.</p>
+          <div class="landing-privacy-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Privacy &amp; your data</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openMethodologyModal()">Method &amp; sources</button>
+          </div>
         </div>
-        <div class="mt-3">${renderNjiaNumbersCard()}</div>
-      </section>
-
-      <section class="landing-dark landing-final-cta">
-        <h2 class="landing-h2">Start with clarity.</h2>
-        <button type="button" class="btn btn-gold" style="width:auto;display:inline-flex;margin-top:0.5rem" onclick="navigateTo('discover')">${completed ? 'Revisit Your Discovery' : 'Start Your Discovery'} →</button>
       </section>
 
       <div class="brand-rule" aria-hidden="true"></div>
@@ -1312,6 +1261,7 @@ function renderHomePage() {
           </div>
           <div class="landing-footer-col">
             <p class="footer-col-label">Explore</p>
+            <a href="./after-kcse/">After KCSE results</a>
             <a href="./grades/">Courses by grade</a>
             <a href="./counties/">Courses by county</a>
             <a href="./careers/">Careers by direction</a>
@@ -1346,6 +1296,7 @@ function renderHomePage() {
           <div class="landing-footer-bottom">
             <span>© 2026 Njia</span>
             <a class="landing-footer-credit" href="./terms/#operator"><img src="./icons/danico-ventures-mark.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Published by Danico Ventures Ltd</span></a>
+            <span class="built-ke">&middot; Built in Kenya <svg viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="Flag of Kenya" focusable="false"><rect width="30" height="20" fill="#006600"/><rect width="30" height="6.67" fill="#000"/><rect y="6" width="30" height="8" fill="#fff"/><rect y="7.33" width="30" height="5.34" fill="#BB0000"/><path d="M9.5 3.5 20.5 16.5M20.5 3.5 9.5 16.5" stroke="#fff" stroke-width="1"/><ellipse cx="15" cy="10" rx="3.2" ry="6" fill="#000"/><ellipse cx="15" cy="10" rx="2.1" ry="5" fill="#BB0000"/><ellipse cx="15" cy="10" rx=".7" ry="1.8" fill="#fff"/></svg></span>
           </div>
         </div>
       </footer>

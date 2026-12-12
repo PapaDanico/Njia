@@ -81,10 +81,10 @@ const W = 1200, H = 630;
  * Kept here as one string rather than scraped from index.html: the hero markup
  * carries spans and entities, and a card that silently changed wording because
  * a class name moved would be worse than one that is stated. */
-const HEAD_A = "Career clarity shouldn't";
-const HEAD_B = 'cost ';
-const HEAD_C = 'what consultants charge.';
-const SUB = 'A free, evidence-based career diagnostic — matched against real Kenyan courses, fees and funding.';
+const HEAD_A = 'What to study after KCSE,';
+const HEAD_B = 'what it costs, and ';
+const HEAD_C = 'who helps pay.';
+const SUB = 'Free and on your phone: a career questionnaire matched against real Kenyan courses, fees and funding.';
 
 const page = `<!doctype html><meta charset="utf-8">
 <style>

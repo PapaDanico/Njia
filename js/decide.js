@@ -262,10 +262,12 @@ function countyThinnessNotice() {
     </div>`;
 }
 
-function renderDecidePage() {
-  const el = document.getElementById('page-decide');
-  if (!el) return;
-
+/* The three standing notes that used to sit between the Decide heading and the
+ * filters: where each fee comes from, the "any KCSE grade, any year" TVET rule,
+ * and the free-online comparison. Unchanged in wording; moved below the filter
+ * bar so the control a reader came for starts on the first screen of a phone
+ * (it began at y=803 at 390x800 when these sat above it). */
+function decideNotesHtml() {
   /* Split by what was actually checked rather than by the confidence flag. The
    * old single "verified" total was accurate arithmetic on a field, and a
    * considerable overstatement of the evidence — see feeBasis above. */
@@ -291,20 +293,8 @@ function renderDecidePage() {
   const totalCount = COURSES.length;
   const fundingVerified = FUNDING_SOURCES.filter((f) => f.data_confidence === 'verified').length;
 
-  const counties = new Set(INSTITUTIONS.filter((i) => COURSE_INSTITUTION_IDS.has(i.id)).map((i) => i.county));
-  const levels = new Set(COURSES.map((c) => c.level));
-  // Only over published fees: Math.min(x, null) is 0, which would have
-  // advertised the catalogue's cheapest course as free.
-  const cheapest = COURSES.reduce((min, c) => (c.total_fees_kes == null ? min : Math.min(min, c.total_fees_kes)), Infinity);
-
-  el.innerHTML = `
-    <div class="module-header">
-      <div class="module-header-main">
-        <div class="module-hero">
-        <p class="page-eyebrow">Module 03 · Decide</p>
-        <h1 class="mb-1">Decide</h1>
-        <p class="text-secondary mb-2">Every recommendation answers three questions: Do I qualify? Can I afford it? Will it lead to work I care about?</p>
-        </div>
+  return `
+      <div class="decide-notes">
         <div class="data-disclaimer">
           ${icon('alert')}
           <!-- This sentence used to end "no figure marked est. has been
@@ -385,6 +375,28 @@ function renderDecidePage() {
           <p class="text-sm mb-1"><strong>How to use this.</strong> ${escapeHtml(ONLINE_LEARNING.howToUseThis)}</p>
           <p class="text-muted text-sm">${escapeHtml(ONLINE_LEARNING.source)}</p>
         </details>` : ''}
+      </div>
+  `;
+}
+
+function renderDecidePage() {
+  const el = document.getElementById('page-decide');
+  if (!el) return;
+
+  const counties = new Set(INSTITUTIONS.filter((i) => COURSE_INSTITUTION_IDS.has(i.id)).map((i) => i.county));
+  const levels = new Set(COURSES.map((c) => c.level));
+  // Only over published fees: Math.min(x, null) is 0, which would have
+  // advertised the catalogue's cheapest course as free.
+  const cheapest = COURSES.reduce((min, c) => (c.total_fees_kes == null ? min : Math.min(min, c.total_fees_kes)), Infinity);
+
+  el.innerHTML = `
+    <div class="module-header">
+      <div class="module-header-main">
+        <div class="module-hero">
+        <p class="page-eyebrow">Module 03 · Decide</p>
+        <h1 class="mb-1">Decide</h1>
+        <p class="text-secondary mb-2">Every recommendation answers three questions: Do I qualify? Can I afford it? Will it lead to work I care about?</p>
+        </div>
       </div>
       <aside class="module-header-aside">
         <p class="decide-rail-title">Catalogue coverage</p>
@@ -1004,6 +1016,16 @@ function computeCourseMatch(course) {
   });
 }
 
+/* Open by default only where the filters have room to stay open: the
+ * 1100px rail. On a phone they start folded behind one "Filters" row, and
+ * whatever the reader last chose is kept until the page is reloaded. */
+let decideFiltersOpenState = null;
+function decideFiltersOpen() {
+  if (typeof matchMedia === 'function' && matchMedia('(min-width: 1100px)').matches) return true;
+  return decideFiltersOpenState === true;
+}
+function rememberDecideFiltersOpen(open) { decideFiltersOpenState = !!open; }
+
 function renderCourseMatcher(container) {
   const ownership = AppState.decideFilters.ownership || 'all';
   const clusterOptions = ['all', ...Object.keys(CLUSTERS)];
@@ -1046,6 +1068,10 @@ function renderCourseMatcher(container) {
   const gradeOpenPct = grade
     ? Math.round((COURSES.filter((c) => meetsGradeRequirement(grade, c.min_grade)).length / COURSES.length) * 100)
     : null;
+
+  const f = AppState.decideFilters;
+  const activeFilterCount = [f.cluster !== 'all', f.level !== 'all', f.mode !== 'any', ownership !== 'all',
+    f.county !== 'all', f.budgetMax != null, !!grade].filter(Boolean).length;
 
   const sortOptions = { match: 'Best Match', fees_low: 'Lowest Fees', fees_high: 'Highest Fees', duration: 'Shortest Duration' };
   // Anyone who had 'employment' selected when it was removed still carries it
@@ -1104,6 +1130,25 @@ function renderCourseMatcher(container) {
       </button>
     </div>
 
+    <div class="filter-toolbar decide-sortbar" aria-label="Sort courses">
+      <label class="caption" for="course-sort-select">Sort</label>
+      <select id="course-sort-select" class="form-control" onchange="setDecideSortBy(this.value)">
+        ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
+      </select>
+      <span class="filter-spacer" data-compare-spacer ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}></span>
+      <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
+    </div>
+
+    ${/* ONE ROW ON A PHONE. The five selects, the budget slider and the grade
+         select used to stack above the results, 435px of controls before the
+         first course. They now sit behind one native disclosure that names
+         how many are set; at rail width (1100px and up) it renders open and
+         its summary is hidden, so the desktop rail is unchanged. The open
+         state survives re-renders, because every filter change re-renders
+         this tab and closing the panel under the reader's thumb would be a
+         trap. */''}
+    <details class="decide-filters" ${decideFiltersOpen() ? 'open' : ''} ontoggle="rememberDecideFiltersOpen(this.open)">
+      <summary class="decide-filters-toggle">Filters${activeFilterCount ? ` <span class="decide-filters-count">(${activeFilterCount} set)</span>` : ''}</summary>
     <div class="filter-toolbar" aria-label="Course filters">
       <select class="form-control" aria-label="Filter by career cluster" onchange="setDecideClusterFilter(this.value)">
         ${clusterOptions.map((c) => `<option value="${c}" ${AppState.decideFilters.cluster === c ? 'selected' : ''}>${c === 'all' ? 'All Clusters' : CLUSTERS[c].short}</option>`).join('')}
@@ -1125,16 +1170,7 @@ function renderCourseMatcher(container) {
       </select>
     </div>
 
-    <div class="filter-toolbar" aria-label="Sort courses">
-      <label class="caption" style="margin:0;font-weight:500;flex:none" for="course-sort-select">Sort:</label>
-      <select id="course-sort-select" class="form-control" onchange="setDecideSortBy(this.value)">
-        ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
-      </select>
-      <span class="filter-spacer" data-compare-spacer ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}></span>
-      <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
-    </div>
-
-    <div class="card">
+    <div class="card decide-filters-extra">
       <div class="flex justify-between items-center mb-1">
         <span class="caption">Max budget (2 yrs, Ksh)</span>
         <span class="text-sm num">${AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit'}</span>
@@ -1149,10 +1185,12 @@ function renderCourseMatcher(container) {
         ${GRADE_ORDER.slice().reverse().map((g) => `<option value="${g}" ${grade === g ? 'selected' : ''}>${g}</option>`).join('')}
       </select>
     </div>
+    </details>
 
     </aside>
 
     <div class="decide-results">
+      ${decideNotesHtml()}
       <p class="decide-count"><strong class="num">${filtered.length}</strong> of <span class="num">${COURSES.length}</span> places to apply match your filters${gradeOpenPct != null ? ` · your grade opens <strong class="num">${gradeOpenPct}%</strong> of them` : ''}</p>
       ${/* WHEN A COUNTY LOOKS EMPTY, SAY WHOSE FAULT THAT IS.
            *
@@ -1290,15 +1328,31 @@ function renderCourseCard(course, match) {
       ? (!durationKnown ? null : course.total_fees_kes + accomRate * course.duration_months)
       : course.total_fees_kes;
 
+  /* THE CARD FACE IS A SUMMARY; EVERYTHING ELSE IS ONE TAP AWAY.
+   * At 390px a card ran 1,247px - one and a half screens - because every
+   * caveat, evidence row and explainer rendered open. The face now carries
+   * what a reader scans to choose: name, place, level, length, entry grade,
+   * the fee or the one-line reason there is none, and the fit. The evidence
+   * panel, the fee guidance, the provenance note, the regulatory line and the
+   * economy context follow inside one native <details>, unchanged in wording,
+   * keyboard- and screen-reader-operable, and opened for print. The fee's own
+   * basis badge stays beside the figure: a caveat that qualifies a number has
+   * to sit where the number is. */
+  const countyNote = inst && inst.county && !String(inst.location || '').includes(inst.county) ? ` · ${inst.county} County` : '';
+  const regSt = regulatoryStatus(inst);
+  const regFlag = regSt && (regSt.kind === 'dispute'
+    || (regSt.kind === 'licence' && regSt.licence && regSt.licence.expires < (typeof NJIA_TODAY === 'string' ? NJIA_TODAY : new Date().toISOString().slice(0, 10))));
+
   return `
     <div class="card course-card">
-      <div class="flex items-center gap-1" style="flex-wrap:wrap">
+      <div class="course-card-badges">
         ${/* No percentage before Discover: with no answers the score is a
              default, and a number on a card reads as a measurement. */ ''}
         <span class="match-badge">${AppState.questionnaire.results ? `<span class="num">${match.score}%</span> Match` : 'Take Discover for a fit score'}${!course.min_grade ? ' · Entry grade unlisted' : match.gradeUnconfirmed ? ' · Set your grade to confirm' : !match.eligible ? ' · Grade below requirement' : ''}</span>
         ${(() => {
           const feas = feasibilitySignal(course, AppState.decideFilters.budgetMax);
-          if (!feas) return '';
+          /* 'unknown' is said once, by the fee line below. */
+          if (!feas || feas.level === 'unknown') return '';
           const copy = {
             unknown: 'Fee not published',
             within: 'Within budget',
@@ -1307,9 +1361,27 @@ function renderCourseCard(course, match) {
           }[feas.level];
           return `<span class="feas-chip feas-${feas.level}" title="Tuition compared with your maximum budget filter">${copy}</span>`;
         })()}
-        ${FEE_BASIS_BADGE[basis] || ''}
       </div>
       <h2>${escapeHtml(course.name)}</h2>
+      <p class="institution-name">${escapeHtml(inst ? inst.name : 'Unknown institution')} · ${escapeHtml(inst ? inst.location : '')}${escapeHtml(countyNote)}</p>
+      <ul class="course-facts" aria-label="Course facts">
+        <li>${escapeHtml(LEVEL_LABELS[course.level] || course.level)}</li>
+        <li>Length <strong class="num">${durationLabel(course)}</strong></li>
+        <li>Min grade <strong class="num">${escapeHtml(course.min_grade || 'Not listed — confirm')}</strong></li>
+        ${inst ? `<li class="mini-${inst.ownership}">${inst.ownership === 'public' ? 'Public' : 'Private'}</li>` : ''}
+        ${course.mode === 'online' ? '<li class="mini-online">Online</li>' : ''}
+        ${inst?.has_hostel ? '<li>Hostel</li>' : ''}
+      </ul>
+      <p class="course-fee">${feePublished
+        ? `Tuition <strong class="num">${formatKes(course.total_fees_kes)}</strong> ${FEE_BASIS_BADGE[basis] || ''}`
+        : `Tuition: <strong>Not shown</strong> <span class="text-muted">— ${escapeHtml(absencePhrase(course))}</span>`}</p>
+      ${regFlag ? '<p class="course-flag"><strong>Check the licence before you pay</strong> — see details below.</p>' : ''}
+      <div class="btn-row">
+        <button type="button" data-save-btn="${course.id}" aria-pressed="${saved}" class="btn ${saved ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="toggleSavedCourse('${course.id}')">${saved ? '★ Saved' : '☆ Save'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="startApplicationForCourse('${course.id}')">Start Application</button>
+      </div>
+      <details class="course-more">
+        <summary>Fees, sources and details</summary>
       <div class="njia-course-evidence" aria-label="Course decision evidence">
         <div class="njia-course-evidence__heading"><span>Decision evidence</span><a href="./research/sources/" title="How Njia checks placement, accreditation and funding">How to verify ↗</a></div>
         <dl class="njia-course-evidence__grid">
@@ -1318,19 +1390,6 @@ function renderCourseCard(course, match) {
           <div><dt>Placement</dt><dd>Current intake unverified</dd></div>
           <div><dt>Accreditation</dt><dd>Check programme approval</dd></div>
         </dl>
-      </div>
-
-      <div class="institution-name">${escapeHtml(inst ? inst.name : 'Unknown institution')} · ${escapeHtml(inst ? inst.location : '')}</div>
-      <div class="course-tagline">
-        ${inst ? `<span class="mini-tag mini-${inst.ownership}">${inst.ownership === 'public' ? 'Public' : 'Private'}</span>` : ''}
-        ${course.mode === 'online' ? '<span class="mini-tag mini-online">Online</span>' : ''}
-        ${inst?.has_hostel ? '<span class="mini-tag">Hostel</span>' : ''}
-      </div>
-      <div class="meta-grid">
-        <div class="meta-item"><div class="meta-label">Level</div><div class="meta-value">${escapeHtml(LEVEL_LABELS[course.level] || course.level)}</div></div>
-        <div class="meta-item"><div class="meta-label">Duration</div><div class="meta-value num">${durationLabel(course)}</div></div>
-        <div class="meta-item"><div class="meta-label">Tuition</div><div class="meta-value${feePublished ? ' num' : ''}">${feePublished ? formatKes(course.total_fees_kes) : 'Not shown'}</div></div>
-        <div class="meta-item"><div class="meta-label">Min Grade</div><div class="meta-value num">${escapeHtml(course.min_grade || 'Not listed — confirm')}</div></div>
       </div>
       <p class="text-secondary text-sm mb-1">${escapeHtml(course.description)}</p>
       <div class="career-tags">${course.career_paths.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</div>
@@ -1484,10 +1543,7 @@ function renderCourseCard(course, match) {
           ${match.breakdown.map((b) => `<li class="match-why-${b.effect}"><strong>${escapeHtml(b.factor)}:</strong> ${escapeHtml(b.detail)}</li>`).join('')}
         </ul>
       </details>
-      <div class="btn-row">
-        <button type="button" data-save-btn="${course.id}" aria-pressed="${saved}" class="btn ${saved ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="toggleSavedCourse('${course.id}')">${saved ? '★ Saved' : '☆ Save'}</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="startApplicationForCourse('${course.id}')">Start Application</button>
-      </div>
+      </details>
     </div>
   `;
 }
@@ -1742,6 +1798,7 @@ function renderFundingFinder(container) {
   const transition = typeof UNIVERSITY_FUNDING_TRANSITION !== 'undefined' ? UNIVERSITY_FUNDING_TRANSITION : null;
 
   container.innerHTML = `
+    ${decideNotesHtml()}
     ${transition ? `
     <div class="data-disclaimer data-disclaimer-alert">
       <span aria-hidden="true">!</span>
@@ -1864,4 +1921,19 @@ function renderFundingCard(f, userGrade) {
       ${f.website ? `<a href="${escapeHtml(f.website)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm mt-1" style="display:inline-flex">Visit Website ↗</a>` : ''}
     </div>
   `;
+}
+
+/* A printed course list carries the whole card: every closed "Fees, sources
+ * and details" panel is opened for the print and closed again afterwards, so
+ * the sheet never loses the evidence the screen folds away. */
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  let openedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    openedForPrint = [...document.querySelectorAll('details.course-more:not([open])')];
+    openedForPrint.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    openedForPrint.forEach((d) => { d.open = false; });
+    openedForPrint = [];
+  });
 }

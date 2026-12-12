@@ -317,7 +317,7 @@ const PRINTABLE_SHEETS = () => {
       .filter((e) => e.isDirectory()).map((e) => path.join(countiesDir, e.name)),
     ...fs.readdirSync(gradesDir, { withFileTypes: true })
       .filter((e) => e.isDirectory()).map((e) => path.join(gradesDir, e.name)),
-    ...['analysis', 'insights', 'open-data', 'help', 'docs'].map((d) => path.join(__dirname, '..', d))
+    ...['analysis', 'insights', 'after-kcse', 'open-data', 'help', 'docs'].map((d) => path.join(__dirname, '..', d))
   ];
   return dirs.map((d) => path.join(d, 'index.html')).filter((p) => fs.existsSync(p));
 };
@@ -393,7 +393,7 @@ test('every published surface is reachable without JavaScript, from the sitemap,
    * llms.txt is included because it is what ChatGPT Search, Perplexity, Gemini
    * and Claude read, and a surface missing from it is invisible to every answer
    * engine while looking perfectly fine in a browser. */
-  const SURFACES = ['./counties/', './grades/', './open-data/', './analysis/', './insights/', './docs/', './help/', './pathways/', './diagnostic/', './privacy/', './accessibility/', './careers/', './research/', './methodology/', './counsellors/', './research/sources/'];
+  const SURFACES = ['./counties/', './grades/', './open-data/', './analysis/', './insights/', './after-kcse/', './docs/', './help/', './pathways/', './diagnostic/', './privacy/', './accessibility/', './careers/', './research/', './methodology/', './counsellors/', './research/sources/'];
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const xml = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
   const llms = fs.readFileSync(path.join(__dirname, '..', 'llms.txt'), 'utf8');

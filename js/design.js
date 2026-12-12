@@ -276,7 +276,30 @@ function applyGravityReframe(value, selectEl) {
   if (selectEl) selectEl.selectedIndex = 0;
 }
 
+/* THE EMPTY STATE NAMES THE STEP BEFORE THIS ONE.
+ * With no Discover results and nothing written, the tab used to open on three
+ * blank plans of "Not set" selects and an anchor list of every course in the
+ * catalogue - a form with no reason to fill it. Until there is something to
+ * build on, it says what to do first and offers one button. A reader who wants
+ * to sketch anyway can, and once any plan holds a word the plans always show. */
+let odysseySketchAnyway = false;
+function odysseyHasContent() {
+  return (AppState.odysseyPlans || []).some((p) => p.cluster || p.courseId || p.confidence
+    || (Array.isArray(p.years) && p.years.some((y) => String(y || '').trim())));
+}
+
 function renderOdysseyTab(container) {
+  if (!AppState.questionnaire.results && !odysseyHasContent() && !odysseySketchAnyway) {
+    container.innerHTML = `
+      <div class="empty-state odyssey-empty">
+        <div class="icon-disc" aria-hidden="true">${icon('map')}</div>
+        <h2>Start with Discover</h2>
+        <p>Your three plans build on what Discover finds about you, so do that first — it takes about 20 minutes.</p>
+        <button type="button" class="btn btn-primary" onclick="navigateTo('discover')">Start Discover</button>
+        <p class="text-muted text-sm mt-2"><button type="button" class="link-btn" onclick="odysseySketchAnyway = true; renderDesignTabContent()">Or sketch your plans now</button></p>
+      </div>`;
+    return;
+  }
   ensureOdysseyPlans();
   // Colour resolves from the template, not the persisted plan — plans saved
   // before a palette change would otherwise keep stale colours forever.

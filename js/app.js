@@ -1288,6 +1288,7 @@ function renderHomePage() {
             <a href="./privacy/">Privacy</a>
             <a href="./accessibility/">Accessibility</a>
             <a href="./terms/">Terms of use</a>
+            <a href="https://wa.me/message/GPPIKMENXJVWO1" rel="noopener">Message us on WhatsApp</a>
             <button type="button" onclick="openFeedbackModal()">Give feedback</button>
           </div>
         </div>

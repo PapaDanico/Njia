@@ -1055,6 +1055,18 @@ function openPlacementWindows(now = new Date()) {
  * second line, for the case where a deploy outlives the refresh — and it names
  * the last date Njia holds, so the reader can see for themselves how old the
  * answer is rather than trusting an empty panel. */
+/* A CONTINUOUS ROW HAS NO DEADLINE, SO IT GETS NO COUNTDOWN.
+ *
+ * The TVET row's `closes` is the end of the calendar year, not a published
+ * deadline, and its own source says so. Counting down to it invented a date:
+ * "19 days left · closes 2026-12-31" rushes a reader towards a door that is
+ * not closing. Rows flagged `continuous` say so in words instead. */
+function placementWhenLabel(w) {
+  if (w.continuous) return 'Applications taken year-round \u2014 confirm with the college';
+  const count = w.daysLeft === 0 ? 'Closes today' : w.daysLeft === 1 ? 'Closes tomorrow' : `${w.daysLeft} days left`;
+  return `${count} \u00b7 closes ${w.closes}`;
+}
+
 function lastPlacementClose() {
   if (typeof PLACEMENT_CALENDAR === 'undefined' || !PLACEMENT_CALENDAR.length) return 'no published date';
   return PLACEMENT_CALENDAR.map((w) => w.closes).sort().pop();
@@ -1088,7 +1100,7 @@ function renderApplicationClock() {
           ${icon('calendar')}
           <div>
             <div class="landing-clock-name">${escapeHtml(w.name)}</div>
-            <div class="landing-clock-when">${w.daysLeft === 0 ? 'Closes today' : w.daysLeft === 1 ? 'Closes tomorrow' : `${w.daysLeft} days left`} · closes ${escapeHtml(w.closes)}</div>
+            <div class="landing-clock-when">${escapeHtml(placementWhenLabel(w))}</div>
           </div>
         </div>
       `).join('')}
@@ -1217,7 +1229,7 @@ function renderHomePage() {
           <div class="landing-track-card">
             <span class="landing-track-eyebrow">Find your path</span>
             <h3>Still deciding what you're for</h3>
-            <p>A research-backed diagnostic and a life-design canvas — for when the question is "which direction?", not "which college?".</p>
+            <p>A career-exploration questionnaire built on established career-development ideas (not a validated test) and a life-design canvas — for when the question is "which direction?", not "which college?".</p>
             <span class="landing-track-count">2 tools →</span>
           </div>
           <div class="landing-track-card track-make">

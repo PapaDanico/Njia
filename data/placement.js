@@ -136,7 +136,7 @@ const PLACEMENT_CALENDAR = [
     note: 'KNEC-examined civil engineering and building technology programmes at RTI in South B, Nairobi. This is the institute\u2019s own intake rather than a KUCCPS window, so it is applied for directly. A non-refundable application fee of Ksh 1,000 applies.',
     source: 'Railway Training Institute September 2026 intake advertisement, naming a deadline of Friday 25 September 2026 and listing the KNEC-examined programmes; rti.ac.ke separately publishes January, March and September intakes. The OPENING date is the cycle shape rather than a published day \u2014 only the closing date is relied on here, as with the Utalii row above.',
     verified: '2026-09-18' },
-  { name: 'TVET placement (continuous)', opens: '2026-05-01', closes: '2026-12-31',
+  { name: 'TVET placement (continuous)', opens: '2026-05-01', closes: '2026-12-31', continuous: true,
     note: 'TVET admission is continuous rather than a single annual exercise, and colleges report from May. This is the door that stays open longest.',
     source: 'KUCCPS 2026 placement coverage: TVET placement is continuous and colleges report from May, unlike the degree track. The 31 December bound is the calendar year, not a published deadline.',
     verified: '2026-09-08' }

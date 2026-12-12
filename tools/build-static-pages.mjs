@@ -58,6 +58,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { summariseCatalogue } from './catalogue-indicators.mjs';
 import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
@@ -79,6 +80,7 @@ const HELP = (() => {
 const { EDUCATION_PIPELINE } = require('./data/labour-market.js');
 const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
+const SCFM = scfmCoverage(COURSES, INSTITUTIONS);
 
 /* Root-relative for assets and internal links, absolute only for canonical,
  * og:url and og:image. Absolute asset URLs looked tidy and meant the pages
@@ -364,6 +366,8 @@ const GRADE_ORDER = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-
 const rank = (g) => (g == null ? GRADE_ORDER.length : GRADE_ORDER.indexOf(g));
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// "1 course" / "2 courses": a generated sentence must read right at every count.
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (n) => (n == null ? null : `Ksh ${n.toLocaleString('en-KE')}`);
@@ -385,7 +389,7 @@ function floorSentence(county, rows) {
   const open = grades.filter((g) => g == null).length;
   const lowest = grades.filter(Boolean).sort((a, b) => rank(b) - rank(a))[0];
   if (open > 0) {
-    return `${open} of these ${rows.length} courses list no minimum grade at all, so they are open to any KCSE result.`;
+    return `${open} of these ${plural(rows.length, 'course', 'courses')} ${open === 1 ? 'lists' : 'list'} no minimum grade at all, so ${open === 1 ? 'it is' : 'they are'} open to any KCSE result.`;
   }
   /* Only E clears it. D- reads like a low bar and is not one — a learner with
    * an E cannot enter a D- course, so lumping the two together would tell
@@ -582,7 +586,7 @@ function coursePage(county, rows) {
 </head>
 <body class="split">
 ${siteHeader()}
-${briefHead(`${county} County provision brief`, `${prov.courses} courses \u00b7 ${prov.openToE} open to an E`)}
+${briefHead(`${county} County provision brief`, `${plural(prov.courses, 'course', 'courses')} \u00b7 ${prov.openToE} open to an E`)}
 
 <aside class="rail">
 
@@ -673,7 +677,7 @@ function indexPage(counties) {
   const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
   const [topName, topN] = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
   const topShare = Math.round((topN / total) * 100);
-  const finding = `${topName} lists ${topN} of ${total} courses (${topShare}%); the median county lists ${median}.`;
+  const finding = `${topName} lists ${topN} of ${total} courses (${topShare}%); the median county lists ${plural(median, 'course', 'courses')}.`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -933,7 +937,7 @@ accepts it.</p>
 <p class="index-finding">${esc(gFinding)}</p>
 <p class="index-unit">Courses whose published entry bar a learner at each grade meets. Bars are scaled to the largest row. Source: Njia catalogue, ${esc(BUILD_DATE_LABEL)}.</p>
 <ul class="gl">
-${grades.map(([g, n]) => `  <li><div class="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a><span class="n">${n} courses</span></div>${miniBar(n, maxG)}</li>`).join('\n')}
+${grades.map(([g, n]) => `  <li><div class="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a><span class="n">${plural(n, 'course', 'courses')}</span></div>${miniBar(n, maxG)}</li>`).join('\n')}
 </ul>
 <p>Grades above C+ are not listed separately because almost the whole catalogue is open to
 them — <a href="/#decide">use Decide</a> to filter by county, budget and interest instead.</p>
@@ -1871,7 +1875,7 @@ function methodologyPage() {
 <li><strong>Derived</strong> (${n(STATS.derived)} listings): worked out by applying a published rate, such as the national public TVET fee, to the course length.</li>
 <li><strong>Illustrative, unpublished and unsourced</strong>: ${n(STATS.courses - STATS.published - STATS.derived)} listings carry no figure Njia can stand behind. Of these, ${n(STATS.feeAbsent)} show no fee at all, and each says whether the institution publishes none or Njia could not verify one.</li>
 </ul>
-<p>An absent fee does not mean free. Public universities have no per-programme price under the Student-Centred Funding Model, so Njia shows the published band shares instead. Where a fee page quotes a range, a range is not a fee and is reported, not recorded.</p>
+<p>An absent fee does not mean free. Public universities have no single per-programme price under the Student-Centred Funding Model, because what a student pays depends on an assessed band. Njia shows the band shares, and, where a degree can be placed in a group of the national fee schedule in force from ${esc(SCFM.effective)}, that group's per-semester range (${n(SCFM.shown)} of ${n(SCFM.publicDegrees)} public-university degrees). The range is never written into the fee field as a course total. Where a fee page quotes a range, a range is not a fee and is reported, not recorded.</p>
 </section>
 
 <section>
@@ -2022,7 +2026,7 @@ ${Object.entries(R.by_ownership).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<t
 <h2 id="counties">County representation</h2>
 <p>Listings and institutions in each county within the catalogue. A low number describes what Njia has listed, not what the county offers; see the <a href="/analysis/">county analysis</a> for where provision is thin.</p>
 ${exhibit({ n: 3,
-  title: `${counties[0][0]} holds ${n(counties[0][1].offerings)} of ${n(R.totals.linked_offerings)} listings; ${counties.filter(([, v]) => v.offerings < 10).length} counties list fewer than 10`,
+  title: `${counties[0][0]} holds ${n(counties[0][1].offerings)} of ${n(R.totals.linked_offerings)} listings; ${((k) => `${k} ${k === 1 ? 'county lists' : 'counties list'}`)(counties.filter(([, v]) => v.offerings < 10).length)} fewer than 10`,
   unit: 'Course listings, institutions and counts of fee and entry evidence, by county',
   source: `Njia catalogue, ${BUILD_DATE_LABEL}. A low count describes what Njia has listed, not what the county offers.`,
   inner: `<div class="wrap" tabindex="0" role="region" aria-label="County coverage in Njia's catalogue">

@@ -213,3 +213,37 @@ test('a window that can still render has been checked recently', () => {
     + 'if they moved, and bump `verified`. A stale closed window is invisible; a stale OPEN one '
     + 'sends a reader to a portal that will not take them.');
 });
+
+/* A CONTINUOUS WINDOW NEVER COUNTS DOWN.
+ *
+ * The TVET row's `closes` is the calendar year's end, and its own source says
+ * "not a published deadline". The clock rendered "19 days left · closes
+ * 2026-12-31" from it anyway: an invented deadline above the fold, and on
+ * 1 January the row vanished as though TVET had closed. A row whose source
+ * disclaims its closing date must carry `continuous: true`, and a continuous
+ * row's label must carry no day count and no closing date. */
+const placementWhenLabel = vm.runInNewContext(
+  `${extractFn(appSource, 'placementWhenLabel')}; placementWhenLabel`, {}
+);
+
+test('a continuous placement row never renders a countdown or a close date', () => {
+  const disclaimed = PLACEMENT_CALENDAR.filter((w) => /not a published deadline/i.test(w.source || ''));
+  const unflagged = disclaimed.filter((w) => !w.continuous).map((w) => w.name);
+  assert.deepEqual(unflagged, [],
+    `these rows say their closing date is not a published deadline but are not flagged continuous: ${unflagged.join('; ')}`);
+  const continuous = PLACEMENT_CALENDAR.filter((w) => w.continuous);
+  assert.ok(continuous.length > 0, 'no continuous row to check — the TVET row should carry continuous: true');
+  const bad = [];
+  for (const w of continuous) {
+    for (const daysLeft of [0, 1, 19, 200]) {
+      const label = placementWhenLabel({ ...w, daysLeft });
+      if (/\d+\s*days? left|closes today|closes tomorrow|closes\s+\d{4}-\d{2}-\d{2}/i.test(label) || label.includes(w.closes)) {
+        bad.push(`${w.name}: "${label}"`);
+      }
+    }
+  }
+  assert.deepEqual(bad, [], `a continuous row rendered a countdown: ${bad[0]}`);
+  /* The converse, so a fix that blanked every label cannot pass. */
+  const dated = PLACEMENT_CALENDAR.find((w) => !w.continuous);
+  assert.match(placementWhenLabel({ ...dated, daysLeft: 5 }), /5 days left/);
+});

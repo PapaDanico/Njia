@@ -112,6 +112,10 @@
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -168,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -270,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -318,6 +340,7 @@
           <a href="/research/sources/">Official sources</a>
           <a href="/open-data/">Open data</a>
           <a href="/analysis/">County analysis</a>
+          <a href="/insights/">Insights</a>
         </div>
       </div>
       <a href="/counsellors/">Counsellors</a>
@@ -335,6 +358,7 @@
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
       <a href="/counsellors/">Counsellors</a>
       </nav>
     </details>
@@ -387,271 +411,253 @@ Business, Technical trades, Technology, Working with people, Numbers and analysi
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for Kirinyaga County">
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in Kirinyaga County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+
+<details class="grp" id="i-sagana-tti" open>
+<summary><h3>Sagana Technical Training Institute</h3>
+<span class="grp-meta">Private &middot; Artisan &middot; 5 courses &middot; lowest entry E</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Sagana Technical Training Institute">
 <table class="stack">
-  <caption>Every course Njia lists in Kirinyaga County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
   <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-        <tr>
-          <th scope="row">Artisan in Carpentry and Joinery</th>
-          <td>Sagana Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Electrical Installation</th>
-          <td>Sagana Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Masonry</th>
-          <td>Sagana Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Motor Vehicle Mechanics</th>
-          <td>Sagana Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Welding and Fabrication</th>
-          <td>Sagana Technical Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry">E</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Automotive Engineering</th>
-          <td>Mwea Technical and Vocational College</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in General Agriculture</th>
-          <td>Mwea Technical and Vocational College</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Information Communication Technology (CDACC Level 5)</th>
-          <td>Mwea Technical and Vocational College</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Store Keeping (CDACC Level 5)</th>
-          <td>Mwea Technical and Vocational College</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Business Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Human Resource Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Public Relations</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Animal Health and Production</th>
-          <td>Animal Health and Industry Training Institute (AHITI) — Ndomba</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Animal Health and Production</th>
-          <td>Animal Health and Industry Training Institute (AHITI) — Ndomba</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Business Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Community Health and Development</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in HIV/AIDS Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Human Resource Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Public Relations</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Biochemistry</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Entrepreneurship</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Human Resource Management</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Mathematics and Computer Science</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Medical Engineering</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Statistics</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Technology in Electrical and Electronics Engineering</th>
-          <td>Kirinyaga University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
+    <tr>
+      <th scope="row">Artisan in Carpentry and Joinery</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Electrical Installation</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Masonry</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Motor Vehicle Mechanics</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Welding and Fabrication</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry">E</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
-
-<h2>Institutions in Kirinyaga</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in Kirinyaga County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
+</details>
+<details class="grp" id="i-mweatvc" open>
+<summary><h3>Mwea Technical and Vocational College</h3>
+<span class="grp-meta">Public &middot; Certificate &middot; 4 courses &middot; lowest entry D</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Mwea Technical and Vocational College">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Animal Health and Industry Training Institute (AHITI) — Ndomba</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kirinyaga University</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma, Degree</td>
-    <td class="tok">17</td>
-    <td class="tok">D+</td></tr>
-    <tr><th scope="row">Mwea Technical and Vocational College</th>
-    <td class="tok">Public</td>
-    <td>Certificate</td>
-    <td class="tok">4</td>
-    <td class="tok">D</td></tr>
-    <tr><th scope="row">Sagana Technical Training Institute</th>
-    <td class="tok">Private</td>
-    <td>Artisan</td>
-    <td class="tok">5</td>
-    <td class="tok">E</td></tr>
+    <tr>
+      <th scope="row">Certificate in Automotive Engineering</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in General Agriculture</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Information Communication Technology (CDACC Level 5)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Store Keeping (CDACC Level 5)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
+</details>
+<details class="grp" id="i-kyu" open>
+<summary><h3>Kirinyaga University</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma, Degree &middot; 17 courses &middot; lowest entry D+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kirinyaga University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Business Management</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Human Resource Management</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Public Relations</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Business Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Community Health and Development</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in HIV/AIDS Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Human Resource Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Public Relations</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Biochemistry</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Entrepreneurship</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Human Resource Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Mathematics and Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Medical Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Statistics</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Technology in Electrical and Electronics Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-ahiti-ndomba" open>
+<summary><h3>Animal Health and Industry Training Institute (AHITI) — Ndomba</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 2 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Animal Health and Industry Training Institute (AHITI) — Ndomba">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Animal Health and Production</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Animal Health and Production</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the
@@ -678,6 +684,7 @@ publish that data and an invented figure is worse than a missing one.</p>
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
     </div>
     <div class="site-foot-col">
       <p class="site-foot-title">Counsellors</p>

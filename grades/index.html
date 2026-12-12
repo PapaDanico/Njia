@@ -107,6 +107,10 @@
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -163,6 +167,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -265,6 +279,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -317,6 +339,7 @@
           <a href="/research/sources/">Official sources</a>
           <a href="/open-data/">Open data</a>
           <a href="/analysis/">County analysis</a>
+          <a href="/insights/">Insights</a>
         </div>
       </div>
       <a href="/counsellors/">Counsellors</a>
@@ -334,6 +357,7 @@
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
       <a href="/counsellors/">Counsellors</a>
       </nav>
     </details>
@@ -374,6 +398,7 @@ them — <a href="/#decide">use Decide</a> to filter by county, budget and inter
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
     </div>
     <div class="site-foot-col">
       <p class="site-foot-title">Counsellors</p>

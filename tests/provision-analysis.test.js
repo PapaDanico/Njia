@@ -131,8 +131,13 @@ test('every headline figure in the prose matches the catalogue', () => {
      than as a brief that quietly disagrees with its own table. */
   const claims = [
     [`<strong>${blindE.length} of Kenya's 47 counties`, 'the count of counties with nothing reachable at E'],
-    [`${blindNoTier.length} of those\n${blindE.length} list no artisan course at all`, 'the split between missing-tier and tier-above-E'],
-    [`${noArtisan.length} counties list no artisan course`, 'the count of counties with no artisan provision']
+    /* Worded to read right at every count: when the two counts are equal the
+       page names the whole set rather than saying "1 of those 1". */
+    [blindNoTier.length === blindE.length
+      ? `${blindE.length === 1 ? 'It lists' : 'All of them list'} no artisan course at all`
+      : `${blindNoTier.length} of those ${blindE.length} ${blindNoTier.length === 1 ? 'lists' : 'list'} no artisan course at all`,
+    'the split between missing-tier and tier-above-E'],
+    [`${noArtisan.length} ${noArtisan.length === 1 ? 'county lists' : 'counties list'} no artisan course`, 'the count of counties with no artisan provision']
   ];
   const wrong = claims.filter(([needle]) => !page.includes(needle)).map(([, what]) => what);
   assert.deepEqual(wrong, [],
@@ -225,4 +230,20 @@ test('the analysis is reachable without JavaScript and from the sitemap', () => 
   const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   assert.ok(xml.includes('/analysis/'),
     'sitemap.xml does not list /analysis/ — regenerate with node tools/build-static-pages.mjs');
+});
+
+test('Finding 3 and the "different problem" section are computed, not typed', () => {
+  /* The page once said "Public degrees are 9% priced" over a table showing 2%,
+     "half the catalogue" for 69%, and introduced "the two that are a different
+     problem" above an empty list. Every one of those was a typed figure. */
+  if (blindTierTooHigh.length === 0) {
+    assert.doesNotMatch(page, /a different problem/i,
+      'the page introduces counties with "a different problem" while that list is empty');
+  }
+  const listed = COURSES.filter((c) => instById.has(c.institution_id));
+  const noFee = listed.filter((c) => c.total_fees_kes == null).length;
+  assert.ok(page.includes(`${noFee} of ${listed.length} courses`),
+    `Finding 3 does not state ${noFee} of ${listed.length} courses without a tuition figure`);
+  assert.doesNotMatch(page, /Public degrees are \d+% priced|Half the catalogue|every\s+private degree|one place this project's research cannot reach/i,
+    'Finding 3 carries a hand-typed fee claim again');
 });

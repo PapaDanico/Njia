@@ -80,6 +80,30 @@ test('no shipped surface credits the diagnostic to a source the repository canno
   assert.deepEqual(offenders, [], `unsourced endorsement claim on: ${offenders.join(', ')}`);
 });
 
+test('no shipped surface calls the diagnostic research-backed or evidence-based', () => {
+  /* /diagnostic/ says the questionnaire is "not a validated psychological test"
+     and the scoring code says it has no reliability or validity figures. The
+     landing meta, the share cards, the "how is this different" answer, the
+     report footer and a help answer still called it "research-backed" or
+     "evidence-based": the executive-coach claim in other words, which a ban on
+     one phrase could not see. "research-backed" is banned outright; "evidence-
+     based" is banned where it qualifies the diagnostic, its method or its
+     advice, so the word stays free for sourced data. */
+  const shipped = ['index.html', 'js/app.js', 'js/discover.js', 'js/help.js', 'help/index.html',
+    'diagnostic/index.html', 'pathways/index.html', 'docs/index.html', 'llms.txt'];
+  const CLAIM = /research[- ]backed|evidence[- ]based[^.<\n]{0,40}?\b(diagnostic|questionnaire|assessment|method|methodolog|psycholog|response|approach|test)/i;
+  const offenders = [];
+  for (const f of shipped) {
+    /* Code comments are not shipped copy a reader sees. */
+    const body = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const m = body.match(CLAIM);
+    if (m) offenders.push(`${f}: "${m[0]}"`);
+  }
+  assert.deepEqual(offenders, [],
+    `the diagnostic is described as validated by research on: ${offenders.join('; ')}. `
+    + 'Describe it as what it is: built on established career-development ideas, an exploration aid, not a validated test.');
+});
+
 test('the diagnostic page states the O*NET licence position and does not embed the instrument', () => {
   const t = text(read('diagnostic/index.html'));
   assert.match(t, /without modification/i);

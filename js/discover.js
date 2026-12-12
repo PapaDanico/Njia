@@ -1033,7 +1033,7 @@ function renderShareableReportHTML() {
         </div>` : ''}
 
       <div class="report-footer">
-        <p>Built with <strong>Njia</strong> — a free, evidence-based career pathway diagnostic for Kenyan youth.</p>
+        <p>Built with <strong>Njia</strong> — a free career-exploration tool for Kenyan youth.</p>
         <p class="report-url">njiacareerpathways.work</p>
       </div>
     </div>
@@ -1102,7 +1102,7 @@ function buildReportSummary() {
     lines.push('', `📈 Progress: ${doneCount}/${AppState.okrs.length} goals completed so far.`);
   }
 
-  lines.push('', '_Built with Njia — a free, evidence-based career pathway diagnostic for Kenyan youth._');
+  lines.push('', '_Built with Njia — a free career-exploration tool for Kenyan youth._');
   return lines.join('\n');
 }
 

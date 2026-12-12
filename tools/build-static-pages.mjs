@@ -58,6 +58,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { summariseCatalogue } from './catalogue-indicators.mjs';
 import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
@@ -79,6 +80,7 @@ const HELP = (() => {
 const { EDUCATION_PIPELINE } = require('./data/labour-market.js');
 const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
+const SCFM = scfmCoverage(COURSES, INSTITUTIONS);
 
 /* Root-relative for assets and internal links, absolute only for canonical,
  * og:url and og:image. Absolute asset URLs looked tidy and meant the pages
@@ -169,6 +171,10 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -225,6 +231,16 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -327,6 +343,14 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -360,6 +384,8 @@ const GRADE_ORDER = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-
 const rank = (g) => (g == null ? GRADE_ORDER.length : GRADE_ORDER.indexOf(g));
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// "1 course" / "2 courses": a generated sentence must read right at every count.
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (n) => (n == null ? null : `Ksh ${n.toLocaleString('en-KE')}`);
@@ -381,7 +407,7 @@ function floorSentence(county, rows) {
   const open = grades.filter((g) => g == null).length;
   const lowest = grades.filter(Boolean).sort((a, b) => rank(b) - rank(a))[0];
   if (open > 0) {
-    return `${open} of these ${rows.length} courses list no minimum grade at all, so they are open to any KCSE result.`;
+    return `${open} of these ${plural(rows.length, 'course', 'courses')} ${open === 1 ? 'lists' : 'list'} no minimum grade at all, so ${open === 1 ? 'it is' : 'they are'} open to any KCSE result.`;
   }
   /* Only E clears it. D- reads like a low bar and is not one — a learner with
    * an E cannot enter a D- course, so lumping the two together would tell
@@ -517,15 +543,51 @@ function coursePage(county, rows) {
   const desc = `${rows.length} courses at ${institutions.length} institution${institutions.length === 1 ? '' : 's'} in `
     + `${county} County, Kenya, with entry grades and fees. ${levels.map((l) => LEVEL_LABEL[l]).join(', ')}.`;
 
-  const rowsHtml = sorted.map(({ course: c, inst: i }) => `
-        <tr>
-          <th scope="row">${esc(c.name)}</th>
-          <td>${esc(i.name)}</td>
-          <td class="tok">${esc(LEVEL_LABEL[c.level] || c.level)}</td>
-          <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
-          <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td>
-          <td class="tok">${c.duration_months == null ? 'Not published' : c.duration_months + ' mo'}</td>
-        </tr>`).join('');
+  /* GROUPED BY INSTITUTION, because the flat table repeated the full
+     institution name on every row: at 390px Nairobi was 42,796px for 370 rows,
+     129px each, with USIU-Africa printed twelve times. The name now appears
+     once, in a disclosure summary that also carries what the old separate
+     institutions table did (ownership, levels, count, lowest door), so that
+     table is gone rather than duplicated. Groups keep the page's order:
+     lowest entry first, then name. Closed groups stay in the DOM, so crawlers,
+     Ctrl-F (which opens a matching <details>) and print all still see every
+     course. Open by default: the first three, and any group of three or fewer,
+     where collapsing saves less than the click costs. */
+  const groupList = [];
+  const groupByInst = new Map();
+  for (const r of sorted) {
+    if (!groupByInst.has(r.inst.id)) {
+      const g = { inst: r.inst, rows: [] };
+      groupByInst.set(r.inst.id, g);
+      groupList.push(g);
+    }
+    groupByInst.get(r.inst.id).rows.push(r);
+  }
+  const instMeta = new Map(instRows.map((i) => [i.inst.id, i]));
+  const rowsHtml = groupList.map(({ inst: i, rows: gRows }, n) => {
+    const m = instMeta.get(i.id);
+    const open = n < 3 || gRows.length <= 3;
+    return `
+<details class="grp" id="i-${slug(i.id)}"${open ? ' open' : ''}>
+<summary><h3>${esc(i.name)}</h3>
+<span class="grp-meta">${esc(i.ownership === 'public' ? 'Public' : 'Private')} &middot; ${m.levels.map(esc).join(', ')} &middot; ${plural(m.n, 'course', 'courses')} &middot; lowest entry ${esc(String(m.lowest))}</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at ${esc(i.name)}">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>${gRows.map(({ course: c }) => `
+    <tr>
+      <th scope="row">${esc(c.name)}</th>
+      <td class="tok">${esc(LEVEL_LABEL[c.level] || c.level)}</td>
+      <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
+      <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td>
+      <td class="tok" data-label="Duration">${c.duration_months == null ? 'Not published' : c.duration_months + ' mo'}</td>
+    </tr>`).join('')}
+  </tbody>
+</table>
+</div>
+</details>`;
+  }).join('');
 
   /* ItemList of Course, which is what this page actually is. Only fields that
      are true of every entry are emitted — no invented ratings, no fake
@@ -578,7 +640,7 @@ function coursePage(county, rows) {
 </head>
 <body class="split">
 ${siteHeader()}
-${briefHead(`${county} County provision brief`, `${prov.courses} courses \u00b7 ${prov.openToE} open to an E`)}
+${briefHead(`${county} County provision brief`, `${plural(prov.courses, 'course', 'courses')} \u00b7 ${prov.openToE} open to an E`)}
 
 <aside class="rail">
 
@@ -613,32 +675,9 @@ ${clusters.map((c) => esc(CLUSTER_LABEL[c] || c)).join(', ')}.</p>
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for ${esc(county)} County">
-<table class="stack">
-  <caption>Every course Njia lists in ${esc(county)} County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
-  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
-  <tbody>${rowsHtml}
-  </tbody>
-</table>
-</div>
-
-<h2>Institutions in ${esc(county)}</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in ${esc(county)} County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
-  <tbody>${instRows.map((i) => `
-    <tr><th scope="row">${esc(i.inst.name)}</th>
-    <td class="tok">${esc(i.inst.ownership === 'public' ? 'Public' : 'Private')}</td>
-    <td>${i.levels.map(esc).join(', ')}</td>
-    <td class="tok">${i.n}</td>
-    <td class="tok">${esc(String(i.lowest))}</td></tr>`).join('')}
-  </tbody>
-</table>
-</div>
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in ${esc(county)} County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+${rowsHtml}
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the
@@ -669,7 +708,7 @@ function indexPage(counties) {
   const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
   const [topName, topN] = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
   const topShare = Math.round((topN / total) * 100);
-  const finding = `${topName} lists ${topN} of ${total} courses (${topShare}%); the median county lists ${median}.`;
+  const finding = `${topName} lists ${topN} of ${total} courses (${topShare}%); the median county lists ${plural(median, 'course', 'courses')}.`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -773,11 +812,18 @@ function gradePage(grade, rows) {
 
   /* Grouped by county so the reader can find the ones near them, which is the
      second question after "what can I do at all". */
-  const groups = counties.map((county) => {
+  /* Each county is a <details>, closed except the first two. Open, C plain was
+     77,395px at 390px: 47 tables, 757 rows, KRCHN 52 times, and the reader's
+     own county could sit 40,000px down. Closed, the page is a list of counties
+     with counts, and the jump links and Ctrl-F both open the one wanted. Every
+     row stays in the served HTML for crawlers and for print. */
+  const groups = counties.map((county, n) => {
     const inCounty = rows.filter((r) => r.inst.county === county)
       .sort((a, b) => a.course.name.localeCompare(b.course.name));
     return `
-  <h3 id="c-${slug(county)}">${esc(county)} <span class="count">${inCounty.length}</span></h3>
+  <details class="grp" id="c-${slug(county)}"${n < 2 ? ' open' : ''}>
+  <summary><h3>${esc(county)}</h3>
+  <span class="grp-meta">${plural(inCounty.length, 'course', 'courses')} open to ${GRADE_ARTICLE(grade)} ${esc(phrase)}</span></summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Courses in ${esc(county)}"><table class="stack">
     <thead><tr><th scope="col">Course</th><th scope="col">Institution</th>
     <th scope="col" class="tok">Level</th><th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th></tr></thead>
@@ -787,7 +833,8 @@ function gradePage(grade, rows) {
       <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
       <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td></tr>`).join('')}
     </tbody>
-  </table></div>`;
+  </table></div
+  </details>`;
   }).join('');
 
   /* THE RAIL EARNS ITS SPACE HERE.
@@ -838,7 +885,7 @@ function gradePage(grade, rows) {
   table { margin: .6rem 0 1.4rem; font-size: .92rem; }
   th, td { padding: .38rem .45rem; }
   thead th { font-size: .76rem; }
-  h3 { margin-top: 1.8rem; scroll-margin-top: 1.5rem; }
+  .grp { scroll-margin-top: 1.5rem; }
   .count { font-size: .8rem; font-weight: 400; opacity: .7; }
   .rail h2 { font-size: 1rem; margin: 1.6rem 0 .4rem; }
   /* One county to a line is right in the rail and wrong on a phone, where the
@@ -876,6 +923,8 @@ single annual window, so a closed university deadline is not the end of the cycl
 </aside>
 
 <main class="main" id="main">
+<h2>Courses by county</h2>
+<p class="grp-note">Tap a county to show or hide its courses, or use the jump list.</p>
 ${groups}
 
 <h2>About these figures</h2>
@@ -929,7 +978,7 @@ accepts it.</p>
 <p class="index-finding">${esc(gFinding)}</p>
 <p class="index-unit">Courses whose published entry bar a learner at each grade meets. Bars are scaled to the largest row. Source: Njia catalogue, ${esc(BUILD_DATE_LABEL)}.</p>
 <ul class="gl">
-${grades.map(([g, n]) => `  <li><div class="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a><span class="n">${n} courses</span></div>${miniBar(n, maxG)}</li>`).join('\n')}
+${grades.map(([g, n]) => `  <li><div class="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a><span class="n">${plural(n, 'course', 'courses')}</span></div>${miniBar(n, maxG)}</li>`).join('\n')}
 </ul>
 <p>Grades above C+ are not listed separately because almost the whole catalogue is open to
 them — <a href="/#decide">use Decide</a> to filter by county, budget and interest instead.</p>
@@ -1414,7 +1463,7 @@ function guidancePage({ dir, title, description, h1, detail, body }) {
   section { margin: 0 0 var(--space-10, 2.5rem); }
   section h2 { margin: 0 0 var(--space-3, .75rem); }
   section p { margin: 0 0 var(--space-4, 1rem); }
-  section p, section li { max-width: var(--prose-max); }
+  section p, section li, main > p, .page > p, article p { max-width: var(--prose-max); }
   section ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 var(--space-4, 1rem); }
   section li { margin: 0 0 var(--space-3, .75rem); line-height: 1.6; }
   .lede { margin: var(--space-3, .75rem) 0 var(--space-8, 2rem); max-width: var(--prose-max); }
@@ -1867,7 +1916,7 @@ function methodologyPage() {
 <li><strong>Derived</strong> (${n(STATS.derived)} listings): worked out by applying a published rate, such as the national public TVET fee, to the course length.</li>
 <li><strong>Illustrative, unpublished and unsourced</strong>: ${n(STATS.courses - STATS.published - STATS.derived)} listings carry no figure Njia can stand behind. Of these, ${n(STATS.feeAbsent)} show no fee at all, and each says whether the institution publishes none or Njia could not verify one.</li>
 </ul>
-<p>An absent fee does not mean free. Public universities have no per-programme price under the Student-Centred Funding Model, so Njia shows the published band shares instead. Where a fee page quotes a range, a range is not a fee and is reported, not recorded.</p>
+<p>An absent fee does not mean free. Public universities have no single per-programme price under the Student-Centred Funding Model, because what a student pays depends on an assessed band. Njia shows the band shares, and, where a degree can be placed in a group of the national fee schedule in force from ${esc(SCFM.effective)}, that group's per-semester range (${n(SCFM.shown)} of ${n(SCFM.publicDegrees)} public-university degrees). The range is never written into the fee field as a course total. Where a fee page quotes a range, a range is not a fee and is reported, not recorded.</p>
 </section>
 
 <section>
@@ -2018,7 +2067,7 @@ ${Object.entries(R.by_ownership).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<t
 <h2 id="counties">County representation</h2>
 <p>Listings and institutions in each county within the catalogue. A low number describes what Njia has listed, not what the county offers; see the <a href="/analysis/">county analysis</a> for where provision is thin.</p>
 ${exhibit({ n: 3,
-  title: `${counties[0][0]} holds ${n(counties[0][1].offerings)} of ${n(R.totals.linked_offerings)} listings; ${counties.filter(([, v]) => v.offerings < 10).length} counties list fewer than 10`,
+  title: `${counties[0][0]} holds ${n(counties[0][1].offerings)} of ${n(R.totals.linked_offerings)} listings; ${((k) => `${k} ${k === 1 ? 'county lists' : 'counties list'}`)(counties.filter(([, v]) => v.offerings < 10).length)} fewer than 10`,
   unit: 'Course listings, institutions and counts of fee and entry evidence, by county',
   source: `Njia catalogue, ${BUILD_DATE_LABEL}. A low count describes what Njia has listed, not what the county offers.`,
   inner: `<div class="wrap" tabindex="0" role="region" aria-label="County coverage in Njia's catalogue">
@@ -2199,6 +2248,7 @@ const urls = [
      audience for it — a county education officer, a bursary committee — arrives
      by search rather than through the app. */
   { loc: `${SITE}/analysis/`, priority: '0.6', changefreq: 'monthly' },
+  { loc: `${SITE}/insights/`, priority: '0.6', changefreq: 'monthly' },
   /* The partnership proposal's landing page. Low changefreq because the deck is
      dated and will be replaced rather than edited, and low priority because its
      audience is small — but it has to be in here at all, which it was not: the

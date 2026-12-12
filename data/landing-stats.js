@@ -74,11 +74,11 @@ const LANDING_STATS = {
     },
     {
       "name": "KCB Foundation — KCB Scholars Programme",
-      "application_deadline": "Annually — the 2026 application form is published on foundation.kcbgroup.com"
+      "application_deadline": "Annually — the 2026 application form was published on foundation.kcbgroup.com; check there for the 2027 call, whose dates Njia has not confirmed"
     },
     {
       "name": "Elimu Scholarship Programme (Ministry of Education / JKF)",
-      "application_deadline": "Announced per cycle on education.go.ke — the 2026 call opened December 2025"
+      "application_deadline": "Announced per cycle on education.go.ke — the 2026 call opened in December 2025; check education.go.ke and jkf.co.ke for the 2027 call, whose dates Njia has not confirmed"
     },
     {
       "name": "TVET Government Funding (Capitation + HEF)",

@@ -178,6 +178,36 @@ test('each grade page lists only courses that grade can actually enter', () => {
   }
 });
 
+test('county and grade pages collapse into groups that still print every row', () => {
+  /* At 390px C plain was 77,395px and Nairobi 42,796px: one flat table per
+   * county, the institution name on every row. Both now group rows in
+   * <details>, which keeps every course in the served HTML for crawlers and
+   * Ctrl-F. The failure this guards is the quiet one: a closed group that
+   * vanishes from the printed brief, or a page that reverts to all-open. */
+  const nairobi = fs.readFileSync(path.join(countiesDir, 'nairobi', 'index.html'), 'utf8');
+  const instGroups = [...nairobi.matchAll(/<details class="grp"[^>]*>\s*<summary><h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  const nairobiInsts = new Set(COURSES.map((c) => instById.get(c.institution_id))
+    .filter((i) => i && i.county === 'Nairobi').map((i) => i.name.replace(/&/g, '&amp;')));
+  assert.equal(instGroups.length, nairobiInsts.size, 'Nairobi should have one group per institution');
+  assert.equal(new Set(instGroups).size, instGroups.length, 'an institution is grouped twice on the Nairobi page');
+  assert.ok(nairobi.split('<details class="grp"').length - 1 > (nairobi.match(/<details class="grp"[^>]* open>/g) || []).length,
+    'every Nairobi group is open, so the page is as long as before');
+
+  for (const dir of Object.values(GRADE_SLUG)) {
+    const file = path.join(gradesDir, dir, 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    const groups = html.match(/<details class="grp" id="c-[^"]+"[^>]*>/g) || [];
+    const open = groups.filter((g) => / open>$/.test(g));
+    assert.ok(groups.length > 2, `the ${dir} page has no per-county groups`);
+    assert.equal(open.length, 2, `the ${dir} page should open only its first two counties, opens ${open.length}`);
+    assert.match(html, /@media print[\s\S]*details\.grp > \*:not\(summary\) \{ display: block !important; \}/,
+      `the ${dir} page would print closed counties as headings with nothing under them`);
+  }
+  assert.match(nairobi, /details\.grp::details-content \{ content-visibility: visible; display: block; \}/,
+    'county pages lost the print rule that opens closed groups in Chromium');
+});
+
 test('grade pages are rebuilt when the catalogue changes', skipInCI, () => {
   const newest = Math.max(
     fs.statSync(path.join(root, 'data', 'courses.js')).mtimeMs,
@@ -287,7 +317,7 @@ const PRINTABLE_SHEETS = () => {
       .filter((e) => e.isDirectory()).map((e) => path.join(countiesDir, e.name)),
     ...fs.readdirSync(gradesDir, { withFileTypes: true })
       .filter((e) => e.isDirectory()).map((e) => path.join(gradesDir, e.name)),
-    ...['analysis', 'open-data', 'help', 'docs'].map((d) => path.join(__dirname, '..', d))
+    ...['analysis', 'insights', 'open-data', 'help', 'docs'].map((d) => path.join(__dirname, '..', d))
   ];
   return dirs.map((d) => path.join(d, 'index.html')).filter((p) => fs.existsSync(p));
 };
@@ -363,7 +393,7 @@ test('every published surface is reachable without JavaScript, from the sitemap,
    * llms.txt is included because it is what ChatGPT Search, Perplexity, Gemini
    * and Claude read, and a surface missing from it is invisible to every answer
    * engine while looking perfectly fine in a browser. */
-  const SURFACES = ['./counties/', './grades/', './open-data/', './analysis/', './docs/', './help/', './pathways/', './diagnostic/', './privacy/', './accessibility/', './careers/', './research/', './methodology/', './counsellors/', './research/sources/'];
+  const SURFACES = ['./counties/', './grades/', './open-data/', './analysis/', './insights/', './docs/', './help/', './pathways/', './diagnostic/', './privacy/', './accessibility/', './careers/', './research/', './methodology/', './counsellors/', './research/sources/'];
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const xml = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
   const llms = fs.readFileSync(path.join(__dirname, '..', 'llms.txt'), 'utf8');

@@ -49,6 +49,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
@@ -56,6 +57,7 @@ const require = createRequire(path.join(root, '/'));
 const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
 const { FUNDING_SOURCES } = require('./data/funding.js');
+const SCFM = scfmCoverage(COURSES, INSTITUTIONS);
 
 const SITE = 'https://njiacareerpathways.work';
 
@@ -266,9 +268,12 @@ const llms = `# Njia — data-driven career pathways for Kenyan youth
 - **No employment rates and no graduate salaries, per course.** Kenya does not
   publish either. Njia prints nothing rather than an estimate. Any source
   offering you those figures per course is telling you something it cannot know.
-- **No fee for a public university programme.** The Differentiated Unit Cost was
-  retired in May 2023 for the means-tested Student-Centred Funding Model, so
-  there is no single per-programme price to quote.
+- **No single per-programme price for a public university.** Under the
+  means-tested Student-Centred Funding Model what a student pays depends on an
+  assessed band. Where a degree can be placed in a group of the national fee
+  schedule in force from ${SCFM.effective}, Njia shows that group's per-semester
+  range (${SCFM.shown} of ${SCFM.publicDegrees} public-university degrees), and
+  never writes it into the fee field as a course total.
 - **No figure without a citation.** Where research failed, the number was removed
   and the record says which kind of absence it is — the institution publishes
   none, or Njia could not verify one.
@@ -288,6 +293,7 @@ available in the county" — the difference is the whole point.
 - [Questions and answers](${SITE}/help/): ${faqCount} plain answers on grades, fees, funding and applications — the same text the app shows, at its own URL.
 - [Open data](${SITE}/open-data/): the whole catalogue as CSV and JSON, including the fee-provenance column.
 - [County provision analysis](${SITE}/analysis/): which counties are closed to a low-grade learner, and why.
+- [Insights](${SITE}/insights/): five short briefs on KCSE results, placement, HELB loans, jobs and the first TVET census, built from national figures (KNEC, KUCCPS, KNBS, Ministry of Education), each with its source. Njia's own catalogue figures are on /analysis/.
 - [Education and career pathways](${SITE}/pathways/): the KCSE and CBE routes, what is reported about senior school pathways and university placement from 2029, and the qualification ladder in the catalogue.
 - [Careers by direction](${SITE}/careers/): the roles the most courses lead to in each of seven directions, with levels and how many are open to an E.
 - [Official sources](${SITE}/research/sources/): the primary Kenyan bodies Njia points to for placement, accreditation and funding, and the limits of what each establishes.

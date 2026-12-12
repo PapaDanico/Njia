@@ -112,6 +112,10 @@
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -168,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -270,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -318,6 +340,7 @@
           <a href="/research/sources/">Official sources</a>
           <a href="/open-data/">Open data</a>
           <a href="/analysis/">County analysis</a>
+          <a href="/insights/">Insights</a>
         </div>
       </div>
       <a href="/counsellors/">Counsellors</a>
@@ -335,6 +358,7 @@
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
       <a href="/counsellors/">Counsellors</a>
       </nav>
     </details>
@@ -387,1332 +411,1311 @@ Caring and health, Creative and making, Technology, Technical trades, Business, 
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for Kiambu County">
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in Kiambu County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+
+<details class="grp" id="i-stkizito" open>
+<summary><h3>St. Kizito Vocational Training Institute</h3>
+<span class="grp-meta">Private &middot; Artisan &middot; 5 courses &middot; lowest entry Open entry</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at St. Kizito Vocational Training Institute">
 <table class="stack">
-  <caption>Every course Njia lists in Kiambu County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
   <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-        <tr>
-          <th scope="row">Artisan in Automotive Engineering</th>
-          <td>St. Kizito Vocational Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Carpentry and Joinery</th>
-          <td>St. Kizito Vocational Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Computer Studies</th>
-          <td>St. Kizito Vocational Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Electrical Installation</th>
-          <td>St. Kizito Vocational Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Plumbing</th>
-          <td>St. Kizito Vocational Training Institute</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Bible and Theology</th>
-          <td>Moffat Bible College</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Bible</th>
-          <td>Moffat Bible College</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Craft Certificate in General Agriculture</th>
-          <td>Kenya School of Agriculture — Songa Mbele (Thika) Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Community Health Assistant</th>
-          <td>Kenya Medical Training College (KMTC) — Thika Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Hearing Health (Hearing Instrumentalist)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Automotive Engineering</th>
-          <td>Thika Technical Training Institute</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Banking and Finance (CDACC Level 6)</th>
-          <td>Kiambu National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 134,378</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Business Management</th>
-          <td>Nairobi Institute of Business Studies (NIBS)</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Electrical and Electronic Engineering</th>
-          <td>Kiambu National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 201,567</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in General Agriculture</th>
-          <td>Kenya School of Agriculture — Songa Mbele (Thika) Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Nutrition and Dietetics</th>
-          <td>Thika School of Medical and Health Sciences (TSMHS)</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Supply Chain Management</th>
-          <td>Kiambu National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 134,378</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma of Theology in Chaplaincy</th>
-          <td>Kenya Baptist Theological College</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma of Theology in Children and Youth Ministry</th>
-          <td>Kenya Baptist Theological College</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma of Theology in Christian Worship</th>
-          <td>Kenya Baptist Theological College</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma of Theology in Pastoral Ministry</th>
-          <td>Kenya Baptist Theological College</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Thika Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Gatundu Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>AIC Kijabe College of Health Sciences</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Community Health Nursing</th>
-          <td>PCEA Kikuyu Hospital School of Nursing</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Counselling Psychology</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Hearing Health (Hearing Health Technician)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Thika Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>AIC Kijabe College of Health Sciences</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">42 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Gatundu Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Medical Laboratory Sciences</th>
-          <td>Thika School of Medical and Health Sciences (TSMHS)</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Primary Teacher Education</th>
-          <td>St. John's Teachers Training College, Kilimambogo</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 201,567</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts (Film and Theatre)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Communication</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Communication</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Communication and Journalism</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Communication and Media Technology</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Community Development</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Community Development</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Counselling Psychology</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Criminology and Fraud Management</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Journalism, Media and Digital Communication</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Psychology</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Psychology</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Public Relations</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Safety and Security Management</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Social Work</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Administration</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Administration</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Administration and Management</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Administration and Management</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business and Information Technology</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Leadership</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Pan Africa Christian University (PAC)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Economics</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Early Childhood Studies)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Early Childhood Studies)</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Science)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Science)</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Special Needs Education)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Special Needs Education)</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Special Needs)</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Environmental Studies</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Hotel and Tourism Management</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of International Relations and Diplomacy</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Laws (LLB)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Laws (LLB)</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Laws (LLB)</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">72 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">72 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">72 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Music</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Music (Technology)</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Pharmacy</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Pharmacy</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Pharmacy</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Purchasing and Supply Chain Management</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Radiography</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science (Health Information Management and Informatics)</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science (Medical Social Work)</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Accounting and Finance</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Aerospace Engineering</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agribusiness Management</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural and Biosystems Engineering</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Agricultural Management</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Biomedical Engineering</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Biotechnology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Civil Engineering</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Civil Engineering</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Technology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Data Science and Analytics</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Electrical and Electronic Engineering</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Electrical and Electronic Engineering</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Enterprise Computing</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Exercise and Sports Science</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Food Science and Technology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Horticulture</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Hospitality and Tourism Management</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Hospitality and Tourism Management</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Hospitality Management</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Hospitality Management</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Hotel and Restaurant Management</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Science and Knowledge Management</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Information Technology</th>
-          <td>Gretsa University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Mechanical Engineering</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Mechanical Engineering</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Mechatronic Engineering</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Medical Biochemistry</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Medical Laboratory Sciences</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Medical Microbiology</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">Not published</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition">Ksh 1,169,200</td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Occupational Therapy</th>
-          <td>Presbyterian University of East Africa (PUEA)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Oral Health</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Physiotherapy</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Public Health</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Public Health</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Real Estate</th>
-          <td>Kenyatta University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Software Engineering</th>
-          <td>Zetech University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Travel and Tourism Management</th>
-          <td>Mount Kenya University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Theology and Community Leadership</th>
-          <td>St Paul's University</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">B-</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Architecture</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">B</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Actuarial Science</th>
-          <td>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">B+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
+    <tr>
+      <th scope="row">Artisan in Automotive Engineering</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Carpentry and Joinery</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Computer Studies</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Electrical Installation</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Plumbing</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
-
-<h2>Institutions in Kiambu</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in Kiambu County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
+</details>
+<details class="grp" id="i-moffat-bible" open>
+<summary><h3>Moffat Bible College</h3>
+<span class="grp-meta">Private &middot; Certificate, Diploma &middot; 2 courses &middot; lowest entry Open entry</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Moffat Bible College">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">AIC Kijabe College of Health Sciences</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">Gretsa University</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">8</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Jomo Kenyatta University of Agriculture and Technology (JKUAT)</th>
-    <td class="tok">Public</td>
-    <td>Degree</td>
-    <td class="tok">25</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Kenya Baptist Theological College</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">4</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Gatundu Campus</th>
-    <td class="tok">Public</td>
-    <td>Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Thika Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">3</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya School of Agriculture — Songa Mbele (Thika) Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">D</td></tr>
-    <tr><th scope="row">Kenyatta University</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma, Degree</td>
-    <td class="tok">30</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kiambu National Polytechnic</th>
-    <td class="tok">Public</td>
-    <td>Diploma</td>
-    <td class="tok">3</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Moffat Bible College</th>
-    <td class="tok">Private</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">Open entry</td></tr>
-    <tr><th scope="row">Mount Kenya University</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">15</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Nairobi Institute of Business Studies (NIBS)</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">1</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Pan Africa Christian University (PAC)</th>
-    <td class="tok">Private</td>
-    <td>Diploma, Degree</td>
-    <td class="tok">7</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">PCEA Kikuyu Hospital School of Nursing</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">1</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">Presbyterian University of East Africa (PUEA)</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">10</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">St Paul's University</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">10</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">St. John's Teachers Training College, Kilimambogo</th>
-    <td class="tok">Public</td>
-    <td>Diploma</td>
-    <td class="tok">1</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">St. Kizito Vocational Training Institute</th>
-    <td class="tok">Private</td>
-    <td>Artisan</td>
-    <td class="tok">5</td>
-    <td class="tok">Open entry</td></tr>
-    <tr><th scope="row">Thika School of Medical and Health Sciences (TSMHS)</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Thika Technical Training Institute</th>
-    <td class="tok">Public</td>
-    <td>Diploma</td>
-    <td class="tok">1</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Zetech University</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">16</td>
-    <td class="tok">C+</td></tr>
+    <tr>
+      <th scope="row">Certificate in Bible and Theology</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Bible</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
+</details>
+<details class="grp" id="i-ksa-thika" open>
+<summary><h3>Kenya School of Agriculture — Songa Mbele (Thika) Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 2 courses &middot; lowest entry D</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya School of Agriculture — Songa Mbele (Thika) Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Craft Certificate in General Agriculture</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in General Agriculture</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kmtc-thika" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Thika Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 3 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Thika Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Community Health Assistant</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-ku">
+<summary><h3>Kenyatta University</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma, Degree &middot; 30 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenyatta University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Hearing Health (Hearing Instrumentalist)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Hearing Health (Hearing Health Technician)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts (Film and Theatre)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Communication and Media Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Psychology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Economics</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Early Childhood Studies)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Science)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Special Needs Education)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Environmental Studies</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Laws (LLB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">72 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Music</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Music (Technology)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Pharmacy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Aerospace Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agribusiness Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Biomedical Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Civil Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Electrical and Electronic Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Exercise and Sports Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Hospitality and Tourism Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Mechanical Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Public Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Real Estate</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-thika-tti" open>
+<summary><h3>Thika Technical Training Institute</h3>
+<span class="grp-meta">Public &middot; Diploma &middot; 1 course &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Thika Technical Training Institute">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Automotive Engineering</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kiambu-poly" open>
+<summary><h3>Kiambu National Polytechnic</h3>
+<span class="grp-meta">Public &middot; Diploma &middot; 3 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kiambu National Polytechnic">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Banking and Finance (CDACC Level 6)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 134,378</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Electrical and Electronic Engineering</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 201,567</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Supply Chain Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 134,378</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-nibs" open>
+<summary><h3>Nairobi Institute of Business Studies (NIBS)</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 1 course &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Nairobi Institute of Business Studies (NIBS)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Business Management</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-tsmhs" open>
+<summary><h3>Thika School of Medical and Health Sciences (TSMHS)</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 2 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Thika School of Medical and Health Sciences (TSMHS)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Nutrition and Dietetics</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Medical Laboratory Sciences</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kbtc">
+<summary><h3>Kenya Baptist Theological College</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 4 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Baptist Theological College">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma of Theology in Chaplaincy</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma of Theology in Children and Youth Ministry</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma of Theology in Christian Worship</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma of Theology in Pastoral Ministry</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kmtc-gatundu" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Gatundu Campus</h3>
+<span class="grp-meta">Public &middot; Diploma &middot; 2 courses &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Gatundu Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kijabe-chs" open>
+<summary><h3>AIC Kijabe College of Health Sciences</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 2 courses &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at AIC Kijabe College of Health Sciences">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">42 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-pcea-kikuyu-son" open>
+<summary><h3>PCEA Kikuyu Hospital School of Nursing</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 1 course &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at PCEA Kikuyu Hospital School of Nursing">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Community Health Nursing</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-pac">
+<summary><h3>Pan Africa Christian University (PAC)</h3>
+<span class="grp-meta">Private &middot; Diploma, Degree &middot; 7 courses &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Pan Africa Christian University (PAC)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Counselling Psychology</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Communication</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Community Development</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Counselling Psychology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Leadership</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kilimambogo-ttc" open>
+<summary><h3>St. John's Teachers Training College, Kilimambogo</h3>
+<span class="grp-meta">Public &middot; Diploma &middot; 1 course &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at St. John's Teachers Training College, Kilimambogo">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Primary Teacher Education</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 201,567</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-spu">
+<summary><h3>St Paul's University</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 10 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at St Paul's University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Communication</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Social Work</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Administration and Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business and Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Special Needs)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Hotel and Restaurant Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Theology and Community Leadership</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-puea">
+<summary><h3>Presbyterian University of East Africa (PUEA)</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 10 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Presbyterian University of East Africa (PUEA)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Communication and Journalism</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Criminology and Fraud Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Public Relations</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Safety and Security Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Administration</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Special Needs Education)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Hotel and Tourism Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Occupational Therapy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-gretsa">
+<summary><h3>Gretsa University</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 8 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Gretsa University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Community Development</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Administration</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Hospitality Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-zetech">
+<summary><h3>Zetech University</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 16 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Zetech University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Journalism, Media and Digital Communication</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Arts in Psychology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Administration and Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Science)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of International Relations and Diplomacy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Laws (LLB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Purchasing and Supply Chain Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Accounting and Finance</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Data Science and Analytics</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Hospitality and Tourism Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition">Ksh 1,169,200</td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Software Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-mku">
+<summary><h3>Mount Kenya University</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 15 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Mount Kenya University">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Early Childhood Studies)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Laws (LLB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">72 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Pharmacy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Enterprise Computing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Hospitality Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Science and Knowledge Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Oral Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Public Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Travel and Tourism Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-jkuat">
+<summary><h3>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</h3>
+<span class="grp-meta">Public &middot; Degree &middot; 25 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Jomo Kenyatta University of Agriculture and Technology (JKUAT)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">72 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Pharmacy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Radiography</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science (Health Information Management and Informatics)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science (Medical Social Work)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Agricultural and Biosystems Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Biotechnology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Civil Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Electrical and Electronic Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Food Science and Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Horticulture</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Mechanical Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Mechatronic Engineering</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Medical Biochemistry</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Medical Laboratory Sciences</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Medical Microbiology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">Not published</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Physiotherapy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">B-</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Architecture</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">B</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Actuarial Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">B+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the
@@ -1739,6 +1742,7 @@ publish that data and an invented figure is worse than a missing one.</p>
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
     </div>
     <div class="site-foot-col">
       <p class="site-foot-title">Counsellors</p>

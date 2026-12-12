@@ -65,6 +65,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
@@ -101,6 +102,7 @@ function extractFn(source, name) {
 }
 const decideSource = fs.readFileSync(path.join(root, 'js', 'decide.js'), 'utf8');
 const feeBasis = vm.runInNewContext(`${extractFn(decideSource, 'feeBasis')}; feeBasis`);
+const { KUCCPS_YEAR1_COST } = require('./data/funding.js');
 
 /* Worst grade last, so a learner qualifies when their grade sits at or below
  * the course minimum in this list. Identical to build-static-pages.mjs. */
@@ -210,6 +212,29 @@ const kmtcOnly = singleProvider.filter((c) => {
 });
 const blindTierTooHigh = blindE.filter((c) => !noArtisanSet.has(c.county));
 
+/* Every number Finding 3 states, computed from the same rows as its table, so
+   the prose cannot drift from the figures beneath it. */
+const listedCourses = COURSES.filter((c) => instById.has(c.institution_id));
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const noFeeCount = listedCourses.filter((c) => c.total_fees_kes == null).length;
+const pathway = (own, lvl) => feePathways.find((r) => r.own === own && r.lvl === lvl)
+  || { n: 0, priced: 0, pct: 0 };
+const pubDegree = pathway('public', 'degree');
+const privDegree = pathway('private', 'degree');
+const privArtisan = pathway('private', 'artisan');
+const { shown: scfmShown, publicDegrees: publicUniDegrees } = scfmCoverage(listedCourses, INSTITUTIONS);
+/* The cards show a KUCCPS Year 1 cost only on a fee-less private-university
+   record (feeGuidance in js/decide.js), so count exactly those. */
+const year1Shown = listedCourses.filter((c) => KUCCPS_YEAR1_COST.byCourse[c.id]
+  && c.total_fees_kes == null && instById.get(c.institution_id).fee_regime === 'private_own_rate').length;
+const lists = (n) => (n === 1 ? 'lists' : 'list');
+/* The lede's second clause: "1 of those 3 list..." reads wrong when the two
+   counts are equal, so it names the whole set instead. */
+const blindSplit = blindE.length === 0 ? ''
+  : blindNoTier.length === blindE.length
+    ? `${blindE.length === 1 ? 'It lists' : 'All of them list'} no artisan course at all`
+    : `${blindNoTier.length} of those ${blindE.length} ${lists(blindNoTier.length)} no artisan course at all`;
+
 const totals = {
   courses: COURSES.filter((c) => instById.has(c.institution_id)).length,
   /* Institutions that actually carry a course, NOT INSTITUTIONS.length.
@@ -265,6 +290,9 @@ const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'u
    joined with "and" for the short one, where it is a sentence. "Kakamega, Siaya
    do list artisan courses" is not English, and this page is read aloud in
    meetings. */
+// "1 county lists" / "2 counties list": a generated sentence must read right
+// at every count, including the ones this catalogue is driving towards.
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const nameList = (list) => {
   const links = list.map((c) => c.county).sort()
     .map((n) => `<a href="/counties/${slug(n)}/">${esc(n)}</a>`);
@@ -306,10 +334,10 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>County provision analysis — where the gaps are | Njia</title>
-<meta name="description" content="${blindE.length} of Kenya's 47 counties list no course an E-grade school-leaver can enter, and ${blindNoTier.length} of those list no artisan course at all. A county-by-county analysis of Njia's catalogue — which measures what Njia has listed, not what each county runs.">
+<meta name="description" content="${blindE.length} of Kenya's 47 counties ${lists(blindE.length)} no course an E-grade school-leaver can enter${blindSplit ? `. ${blindSplit}` : ''}. A county-by-county analysis of Njia's catalogue — which measures what Njia has listed, not what each county runs.">
 <link rel="canonical" href="${SITE}/analysis/">
 <meta property="og:title" content="County provision analysis — where the gaps are">
-<meta property="og:description" content="${blindE.length} counties list nothing an E-grade leaver can enter. ${blindNoTier.length} of them list no artisan course at all.">
+<meta property="og:description" content="${plural(blindE.length, 'county lists', 'counties list')} nothing an E-grade leaver can enter.${blindSplit ? ` ${blindSplit}.` : ''}">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:url" content="${SITE}/analysis/">
 <meta property="og:type" content="article">
@@ -354,6 +382,7 @@ const page = `<!doctype html>
 
   .wrap, .table-wrap { overflow-x: auto; margin: 1rem 0; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  p { max-width: 72ch; }
   .tkey { font-size: .84rem; opacity: .85; margin: 0 0 .5rem; max-width: 62rem; }
   th, td { text-align: left; padding: .4rem .55rem .4rem 0; border-bottom: 1px solid var(--border);
            vertical-align: top; }
@@ -405,10 +434,9 @@ ${siteHeader()}
 
 <h1>Where the gaps are</h1>
 
-<p class="lede"><strong>${blindE.length} of Kenya's 47 counties list no course a
-school-leaver with an E can enter.</strong> ${blindNoTier.length} of those
-${blindE.length} list no artisan course at all — so this is not a grade problem
-that better filtering would solve. It is one missing tier.</p>
+<p class="lede"><strong>${blindE.length} of Kenya's 47 counties ${lists(blindE.length)} no course a
+school-leaver with an E can enter.</strong>${blindSplit ? ` ${blindSplit}${blindNoTier.length ? ` — so this is not a grade problem
+that better filtering would solve. It is one missing tier` : ''}.` : ''}</p>
 
 <div class="limit">
   <p><strong>Read every zero on this page as a fact about this catalogue, not
@@ -422,10 +450,10 @@ that better filtering would solve. It is one missing tier.</p>
 </div>
 
 <div class="figures">
-  <div class="fig"><b>${blindE.length}</b><span>counties with nothing an E-grade leaver can enter</span></div>
-  <div class="fig"><b>${blindNoTier.length}</b><span>of those list no artisan course at all</span></div>
-  <div class="fig"><b>${blindD.length}</b><span>counties still closed to a learner with a D</span></div>
-  <div class="fig"><b>${singleProvider.length}</b><span>counties whose entire listed provision is one institution</span></div>
+  <div class="fig"><b>${blindE.length}</b><span>${blindE.length === 1 ? 'county' : 'counties'} with nothing an E-grade leaver can enter</span></div>
+  <div class="fig"><b>${blindNoTier.length}</b><span>of those ${lists(blindNoTier.length)} no artisan course at all</span></div>
+  <div class="fig"><b>${blindD.length}</b><span>${blindD.length === 1 ? 'county' : 'counties'} still closed to a learner with a D</span></div>
+  <div class="fig"><b>${singleProvider.length}</b><span>${singleProvider.length === 1 ? 'county whose' : 'counties whose'} entire listed provision is one institution</span></div>
   <div class="fig"><b>${totals.published}</b><span>of ${totals.courses} fees published by the institution for that course</span></div>
 </div>
 
@@ -434,11 +462,16 @@ that better filtering would solve. It is one missing tier.</p>
 
 <h2>Finding 1 — a county can be open and still be nearly empty</h2>
 
-<p><strong>${singleProvider.length} counties have their entire listed provision from a single
-institution</strong>${kmtcOnly.length === singleProvider.length ? ', and in every one of them that institution is a KMTC campus' : `, and in ${kmtcOnly.length} of them that institution is a KMTC campus`}:
-${nameList(singleProvider)}.</p>
+${singleProvider.length === 0
+  ? `<p><strong>No county now has its entire listed provision from a single
+institution.</strong> When this finding was first published, six did, and in
+every one that institution was a KMTC campus. Each was closed by listing a
+second provider in the county, usually a technical college or a university.</p>`
+  : `<p><strong>${plural(singleProvider.length, 'county has', 'counties have')} its entire listed provision from a single
+institution</strong>${kmtcOnly.length === singleProvider.length ? `, and ${singleProvider.length === 1 ? 'that institution is' : 'in every one of them that institution is'} a KMTC campus` : `, and in ${kmtcOnly.length} of them that institution is a KMTC campus`}:
+${nameList(singleProvider)}.</p>`}
 
-<p>This is a different failure from the closed counties below, and until this
+${singleProvider.length === 0 ? '' : `<p>This is a different failure from the closed counties below, and until this
 edition nothing here measured it. Every other figure on this page asks whether
 the <em>lowest</em> door in a county is open. None of them asks how many doors
 there are. A learner in one of these counties is not shown a short list — they
@@ -449,7 +482,7 @@ neighbours in the next county see.</p>
 <p class="caveat-inline">As everywhere on this page, a small number describes
 <strong>Njia's catalogue</strong> and not the county. These counties run
 technical and vocational provision that this catalogue has not yet listed;
-the worklist is Njia's.</p>
+the worklist is Njia's.</p>`}
 
 <h2>Finding 2 — the blindness is a missing tier, not a high bar</h2>
 
@@ -458,31 +491,35 @@ KUCCPS places at E for artisan; craft certificate generally opens at D and
 diploma at C-. So a county with no artisan provision listed is a county closed
 to the reader with the fewest alternatives, however many diplomas it runs.</p>
 
-<p>${noArtisan.length} counties list no artisan course:
+<p>${plural(noArtisan.length, 'county lists', 'counties list')} no artisan course:
 ${nameList(noArtisan)}.</p>
 
-<p>${blindNoTier.length} of those ${noArtisan.length} are among the
-${blindE.length} counties showing zero courses reachable at E — so the missing
-tier and the closed county are very nearly the same list.
-<strong>The fix in those ${blindNoTier.length} is an institution, not a
-filter.</strong> Eight counties were closed in a single
+<p>${blindE.length <= 1
+  ? (blindNoTier.length
+    ? `${nameList(blindNoTier)} is also the only county showing no course reachable at E.`
+    : 'None of them is among the counties showing no course reachable at E.')
+  : `${blindNoTier.length} of those ${noArtisan.length} ${blindNoTier.length === 1 ? 'is' : 'are'} among the
+counties showing zero courses reachable at E (${blindE.length} in all) — so the missing
+tier and the closed county are very nearly the same list.`}
+${blindNoTier.length ? `<strong>The fix in ${blindNoTier.length === 1 ? 'that county' : `those ${blindNoTier.length}`} is an institution, not a
+filter.</strong>` : ''} Eight counties were closed in a single
 earlier pass by searching for the county's technical college and finding one that
 had never been listed — every one of them already had a KMTC campus and a
 university in the catalogue, and still read as blind, because the tier that was
 missing was the only one that mattered to this learner.</p>
 
-<h3>The two that are a different problem</h3>
+${blindTierTooHigh.length === 0 ? '' : `<h3>${blindTierTooHigh.length === 1 ? 'The one that is' : `The ${blindTierTooHigh.length} that are`} a different problem</h3>
 
-<p>${nameList(blindTierTooHigh)} do list artisan courses, at a published minimum
+<p>${nameList(blindTierTooHigh)} ${blindTierTooHigh.length === 1 ? 'does' : 'do'} list artisan courses, at a published minimum
 of D-, which an E does not clear. That is a genuine published entry requirement
 rather than a gap, so it is named here separately rather than folded into the
 ${blindNoTier.length}: the remedy is to confirm with the institution whether an
 E is in practice admitted, not to go looking for a college that is already
-listed.</p>
+listed.</p>`}
 
 <h2>Finding 3 — the fee picture is clear per pathway, not per course</h2>
 
-<p>Half the catalogue carries no tuition figure, which is true and unhelpful: it
+<p>${noFeeCount} of ${listedCourses.length} courses (${pct(noFeeCount, listedCourses.length)}%) carry no tuition figure, which is true and unhelpful: it
 says nothing about whether <em>a given pathway</em> is priced. Split by who owns
 the institution and what level it teaches, the hole is not uniform &mdash; it is
 a sharp and explainable pattern.</p>
@@ -502,18 +539,21 @@ ${feePathways.map((r) => `<tr><th scope="row">${r.own} ${r.lvl}</th><td class="n
 of it derives from one national figure, the consolidated public-TVET fee of
 Ksh 67,189 a year, which is why the median sits exactly there.</p>
 
-<p><strong>Public degrees are 9% priced, and that is correct rather than
-missing.</strong> Kenya retired the Differentiated Unit Cost in May 2023 for the
-Student-Centred Funding Model, under which what a student pays is set by an
-assessed means band. There is no per-programme price to publish, so a fuller
-column here would mean invented numbers.</p>
+<p><strong>Public degrees: ${pubDegree.priced} of ${pubDegree.n} (${pubDegree.pct}%) carry a course total, and
+that is mostly correct rather than missing.</strong> Under the Student-Centred Funding
+Model what a student pays depends on an assessed means band, so there is no single
+per-programme price. What does exist is the 2025 national fee schedule, a per-semester
+range for each group of programmes: Njia shows that range on ${scfmShown} of
+${publicUniDegrees} public-university degree cards, where the degree can be placed in a
+group, and never writes it into this column as a course total.</p>
 
-<p><strong>Private provision is where the genuine gap sits</strong> &mdash; every
-private degree and every private artisan course in the catalogue carries no
-figure. Those institutions do publish schedules, as PDFs on their own sites,
-which is the one place this project's research cannot reach. That is a
-reachability limit, not a decision, and it is the honest place to point anyone
-asking what to fix next.</p>
+<p><strong>Private provision is where the genuine gap sits</strong> &mdash;
+${privDegree.priced} of ${privDegree.n} private degrees (${privDegree.pct}%) and
+${privArtisan.priced} of ${privArtisan.n} private artisan courses carry a course total.
+The most productive seam is KUCCPS's own degree programme list, which publishes a
+first-year cost for many private-university programmes: ${year1Shown} of those are shown on
+cards as a Year 1 figure, not as the course total, because later years can differ. It
+is the honest place to point anyone asking what to fix next.</p>
 
 <h2>Finding 4 — almost nobody publishes a course fee</h2>
 

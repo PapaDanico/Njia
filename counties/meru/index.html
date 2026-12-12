@@ -112,6 +112,10 @@
     main.cols > h1, main.cols > .lede, main.cols > figure, main.cols > .wide, main.cols > section.wide, main.cols > p:last-child { column-span: all; }
     main.cols > section:has(table) { column-span: all; }
     main.cols section p, main.cols section li { max-width: none; }
+    /* A section that spans every column is full width again, so its prose
+       needs the measure back: unset, a /pathways/ paragraph ran 1,368px. */
+    main.cols > section:has(table) p, main.cols > section:has(figure) p, main.cols > section.wide p,
+    main.cols > section:has(table) li, main.cols > section:has(figure) li, main.cols > section.wide li { max-width: var(--prose-max); }
   }
   @media (min-width: 64rem) { main.cols-flow > section { break-inside: auto; } main.cols-flow h2, main.cols-flow h3 { break-after: avoid; } main.cols-flow > p, main.cols-flow > ul.toc, main.cols-flow > nav, main.cols-flow > .wide { column-span: all; } main.cols-flow .faq, main.cols-flow li { break-inside: avoid; } main.cols-flow > ul.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; } }
   @media (min-width: 100rem) { main.cols { column-count: 3; } }
@@ -168,6 +172,16 @@
     table.stack td:not(.tok) { opacity: .85; }
     table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
   }
+  /* County and grade pages group their rows in <details>: an institution on
+     a county page, a county on a grade page. The summary is the heading and a
+     44px target; the marker is the browser's own, so it needs no script. */
+  details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
+  details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
+  details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
+  details.grp table { margin: .3rem 0 1rem; }
+  .grp-note { font-size: .88rem; opacity: .85; }
   .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
@@ -270,6 +284,14 @@
     /* The scroll box must not clip on paper — there is no scrolling on paper,
        so an overflow container silently truncates the right-hand columns. */
     .wrap { overflow: visible !important; }
+    /* Paper cannot be tapped open, so every group prints open. Chromium hides a
+       closed <details> body through its ::details-content slot, which the
+       child rule alone cannot reach; both are set. */
+    details.grp::details-content { content-visibility: visible; display: block; }
+    details.grp > *:not(summary) { display: block !important; }
+    details.grp > summary { list-style: none; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-note { display: none; }
     table { font-size: 8.5pt; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -318,6 +340,7 @@
           <a href="/research/sources/">Official sources</a>
           <a href="/open-data/">Open data</a>
           <a href="/analysis/">County analysis</a>
+          <a href="/insights/">Insights</a>
         </div>
       </div>
       <a href="/counsellors/">Counsellors</a>
@@ -335,6 +358,7 @@
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
       <a href="/counsellors/">Counsellors</a>
       </nav>
     </details>
@@ -387,403 +411,399 @@ Caring and health, Business, Working with people, Technical trades, Creative and
 </aside>
 
 <main class="main" id="main">
-<div class="wrap" tabindex="0" role="region" aria-label="Course table for Meru County">
+<h2>Courses by institution</h2>
+<p class="grp-note">Every course Njia lists in Meru County, grouped by institution, lowest entry requirement first. Tap an institution to show or hide its courses.</p>
+
+<details class="grp" id="i-meru-poly" open>
+<summary><h3>Meru National Polytechnic</h3>
+<span class="grp-meta">Public &middot; Artisan, Certificate, Diploma &middot; 10 courses &middot; lowest entry Open entry</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Meru National Polytechnic">
 <table class="stack">
-  <caption>Every course Njia lists in Meru County, lowest entry requirement first.</caption>
-  <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col" class="tok">Level</th>
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
   <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-        <tr>
-          <th scope="row">Artisan Certificate in Electrical Installation</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Electrical Installation Instrumentation and Control</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Artisan in Food and Beverage</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Artisan</td>
-          <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Credit Management (CDACC Level 5)</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Office Administration (CDACC Level 5)</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Supply Chain Management (CDACC Level 5)</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Community Health Assistant</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">D+</td>
-          <td class="tok" data-label="Tuition">Ksh 67,189</td>
-          <td class="tok">12 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Community Development and Social Work</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">D+</td>
-          <td class="tok" data-label="Tuition">Ksh 134,378</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Community Health Assistant</th>
-          <td>Kenya Medical Training College (KMTC) — Meru Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Health Records and Information Technology</th>
-          <td>Kenya Medical Training College (KMTC) — Maua Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Medical Engineering Technology</th>
-          <td>Kenya Medical Training College (KMTC) — Meru Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Certificate in Orthopaedic and Trauma Medicine</th>
-          <td>Kenya Medical Training College (KMTC) — Miathene Campus</td>
-          <td class="tok">Certificate</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 160,200</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Accountancy (CDACC Level 6)</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 134,378</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Information Communication Technology (CDACC Level 6)</th>
-          <td>Meru National Polytechnic</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C-</td>
-          <td class="tok" data-label="Tuition">Ksh 134,378</td>
-          <td class="tok">24 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Meru Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Clinical Medicine and Surgery</th>
-          <td>Kenya Medical Training College (KMTC) — Imenti Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 240,950</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Meru Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Miathene Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Methodist College of Health Sciences, Maua</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
-          <td>Kenya Medical Training College (KMTC) — Imenti Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 239,700</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Diploma in Medical Laboratory Sciences</th>
-          <td>Kenya Medical Training College (KMTC) — Meru Campus</td>
-          <td class="tok">Diploma</td>
-          <td class="tok" data-label="Entry">C</td>
-          <td class="tok" data-label="Tuition">Ksh 238,200</td>
-          <td class="tok">36 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Arts in Counselling Psychology</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Administration</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Business Information Technology</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Co-operative Management</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Commerce (Accounting)</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Arts)</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Early Childhood Development)</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Education (Science)</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">72 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Pharmacy</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">60 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Purchasing and Supplies Management</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Actuarial Science</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Animal Production</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Science</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Computer Technology</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Crop Protection</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Economics</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Horticulture</th>
-          <td>Meru University of Science and Technology (MUST)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
-        <tr>
-          <th scope="row">Bachelor of Science in Nursing</th>
-          <td>Kenya Methodist University (KeMU)</td>
-          <td class="tok">Degree</td>
-          <td class="tok" data-label="Entry">C+</td>
-          <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
-          <td class="tok">48 mo</td>
-        </tr>
+    <tr>
+      <th scope="row">Artisan Certificate in Electrical Installation</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Electrical Installation Instrumentation and Control</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Artisan in Food and Beverage</th>
+      <td class="tok">Artisan</td>
+      <td class="tok" data-label="Entry"><span class="open">Open entry</span></td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Credit Management (CDACC Level 5)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Office Administration (CDACC Level 5)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Supply Chain Management (CDACC Level 5)</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Community Health Assistant</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">D+</td>
+      <td class="tok" data-label="Tuition">Ksh 67,189</td>
+      <td class="tok" data-label="Duration">12 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Community Development and Social Work</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">D+</td>
+      <td class="tok" data-label="Tuition">Ksh 134,378</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Accountancy (CDACC Level 6)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 134,378</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Information Communication Technology (CDACC Level 6)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 134,378</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
-
-<h2>Institutions in Meru</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="Institutions in Meru County">
-<table>
-  <caption>Who runs the courses above, what levels they teach, and the lowest door into each.</caption>
-  <thead><tr><th scope="col">Institution</th><th scope="col" class="tok">Ownership</th>
-  <th scope="col">Levels taught</th><th scope="col" class="tok">Courses</th>
-  <th scope="col" class="tok">Lowest entry</th></tr></thead>
+</details>
+<details class="grp" id="i-kmtc-meru" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Meru Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 5 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Meru Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Imenti Campus</th>
-    <td class="tok">Public</td>
-    <td>Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Maua Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate</td>
-    <td class="tok">1</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Meru Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">5</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya Medical Training College (KMTC) — Miathene Campus</th>
-    <td class="tok">Public</td>
-    <td>Certificate, Diploma</td>
-    <td class="tok">2</td>
-    <td class="tok">C-</td></tr>
-    <tr><th scope="row">Kenya Methodist University (KeMU)</th>
-    <td class="tok">Private</td>
-    <td>Degree</td>
-    <td class="tok">9</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Meru National Polytechnic</th>
-    <td class="tok">Public</td>
-    <td>Artisan, Certificate, Diploma</td>
-    <td class="tok">10</td>
-    <td class="tok">Open entry</td></tr>
-    <tr><th scope="row">Meru University of Science and Technology (MUST)</th>
-    <td class="tok">Public</td>
-    <td>Degree</td>
-    <td class="tok">12</td>
-    <td class="tok">C+</td></tr>
-    <tr><th scope="row">Methodist College of Health Sciences, Maua</th>
-    <td class="tok">Private</td>
-    <td>Diploma</td>
-    <td class="tok">1</td>
-    <td class="tok">C</td></tr>
+    <tr>
+      <th scope="row">Certificate in Community Health Assistant</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Certificate in Medical Engineering Technology</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Medical Laboratory Sciences</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 238,200</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
   </tbody>
 </table>
 </div>
+</details>
+<details class="grp" id="i-kmtc-maua" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Maua Campus</h3>
+<span class="grp-meta">Public &middot; Certificate &middot; 1 course &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Maua Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Health Records and Information Technology</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kmtc-miathene" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Miathene Campus</h3>
+<span class="grp-meta">Public &middot; Certificate, Diploma &middot; 2 courses &middot; lowest entry C-</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Miathene Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Certificate in Orthopaedic and Trauma Medicine</th>
+      <td class="tok">Certificate</td>
+      <td class="tok" data-label="Entry">C-</td>
+      <td class="tok" data-label="Tuition">Ksh 160,200</td>
+      <td class="tok" data-label="Duration">24 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kmtc-imenti" open>
+<summary><h3>Kenya Medical Training College (KMTC) — Imenti Campus</h3>
+<span class="grp-meta">Public &middot; Diploma &middot; 2 courses &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Medical Training College (KMTC) — Imenti Campus">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Clinical Medicine and Surgery</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 240,950</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition">Ksh 239,700</td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-methodist-chs-maua" open>
+<summary><h3>Methodist College of Health Sciences, Maua</h3>
+<span class="grp-meta">Private &middot; Diploma &middot; 1 course &middot; lowest entry C</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Methodist College of Health Sciences, Maua">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Diploma in Kenya Registered Community Health Nursing (KRCHN)</th>
+      <td class="tok">Diploma</td>
+      <td class="tok" data-label="Entry">C</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">36 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-kemu">
+<summary><h3>Kenya Methodist University (KeMU)</h3>
+<span class="grp-meta">Private &middot; Degree &middot; 9 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Kenya Methodist University (KeMU)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Arts in Counselling Psychology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce (Accounting)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Arts)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Early Childhood Development)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Education (Science)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Medicine and Bachelor of Surgery (MBChB)</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">72 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Pharmacy</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">60 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Clinical Medicine and Community Health</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Nursing</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
+<details class="grp" id="i-must-meru">
+<summary><h3>Meru University of Science and Technology (MUST)</h3>
+<span class="grp-meta">Public &middot; Degree &middot; 12 courses &middot; lowest entry C+</span></summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Courses at Meru University of Science and Technology (MUST)">
+<table class="stack">
+  <thead><tr><th scope="col">Course</th><th scope="col" class="tok">Level</th>
+  <th scope="col" class="tok">Min grade</th><th scope="col" class="tok">Tuition</th><th scope="col" class="tok">Duration</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Bachelor of Business Administration</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Business Information Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Co-operative Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Commerce</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Purchasing and Supplies Management</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Actuarial Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Animal Production</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Science</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Computer Technology</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Crop Protection</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Economics</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+    <tr>
+      <th scope="row">Bachelor of Science in Horticulture</th>
+      <td class="tok">Degree</td>
+      <td class="tok" data-label="Entry">C+</td>
+      <td class="tok" data-label="Tuition"><span class="muted">Not published</span></td>
+      <td class="tok" data-label="Duration">48 mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</details>
 
 <h2>About these figures</h2>
 <p>Fees are tuition only and most are worked out by applying a published rate to the
@@ -810,6 +830,7 @@ publish that data and an invented figure is worse than a missing one.</p>
       <a href="/research/sources/">Official sources</a>
       <a href="/open-data/">Open data</a>
       <a href="/analysis/">County analysis</a>
+      <a href="/insights/">Insights</a>
     </div>
     <div class="site-foot-col">
       <p class="site-foot-title">Counsellors</p>

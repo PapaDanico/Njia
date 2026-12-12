@@ -1135,6 +1135,7 @@ function renderCourseMatcher(container) {
       <select id="course-sort-select" class="form-control" onchange="setDecideSortBy(this.value)">
         ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
       </select>
+      ${sortBy === 'match' && !AppState.questionnaire.results ? `<span class="caption decide-sort-note">Every course starts level until you <a href="./#discover" onclick="navigateTo('discover');return false">finish Discover</a>; for now only your grade, budget and county move the order.</span>` : ''}
       <span class="filter-spacer" data-compare-spacer ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}></span>
       <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
     </div>

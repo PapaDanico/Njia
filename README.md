@@ -17,31 +17,28 @@ screen, and runs on low-end Android devices with intermittent connectivity.
 > "verified" means, the source hierarchy, and the registrar-call
 > protocol for the records that still need a human.
 
-## ⚠️ Data verification checklist — read before any real launch
+## Data provenance — read before relying on a figure
 
-**Course fees, employment rates, salaries, and funding amounts/deadlines in
-`data/courses.js` and `data/funding.js` are illustrative estimates**, built
-to demonstrate the schema and UI — they are **not** sourced from live
-TVETA/CUE registries, institution registrars, or KNBS labour statistics.
-Every record carries a `data_confidence: 'illustrative'` field, and the
-Decide module shows a disclaimer banner for this reason.
+Every fee in `data/courses.js` carries a fee basis, computed by `feeBasis()`
+in `js/decide.js` and shown on each card: **published** (read off the
+institution's own schedule for that course), **derived** (a published rate,
+such as KMTC's national schedule or the Ministry's consolidated public-TVET
+fee, applied to the course's published length), **illustrative**,
+**unpublished** or **unsourced**. A missing fee is never zero; the card says
+which kind of absence it is. Public-university degrees carry no per-course
+fee because the Student-Centred Funding Model sets what a household pays by
+assessed band; the card shows the published 2025 fee-group range instead.
 
-Institution names, types, locations and accrediting bodies (`data/institutions.js`)
-are real, publicly known Kenyan institutions, but have not been individually
-re-verified against current TVETA/CUE registries at time of writing.
+`employment_rate` and `median_salary_kes` are null on every record, on
+purpose: Kenya publishes no per-course graduate outcomes, and none is
+invented here. Funding amounts appear only where a source states them, and
+no funding record carries a closing date it cannot source.
 
-Before any user makes a real financial or enrolment decision using this
-app, someone must:
-1. Confirm each institution's current accreditation status directly with
-   TVETA (tveta.go.ke) or CUE (cue.or.ke).
-2. Replace illustrative fees/intake months with figures obtained from each
-   institution's admissions office or official fee structure document.
-3. Replace illustrative `employment_rate` / `median_salary_kes` with
-   verifiable data (institution tracer studies, KNBS, or direct alumni
-   surveys) or remove those fields until real data exists.
-4. Confirm current funding amounts/deadlines directly with each funder
-   (HELB, Equity Group Foundation, Mastercard Foundation, etc.) — these
-   change annually.
+Institution ownership, county and accreditation are recorded per
+institution; TVETA licence numbers are recorded where they were read on the
+register, with the date read. Entry grades, intakes and deadlines change
+every cycle: confirm with the institution and on the KUCCPS portal before
+applying. The working rules behind all of this are in `CLAUDE.md`.
 
 ## Module status (MVP scope)
 
@@ -160,7 +157,7 @@ questionnaire, so it had never once looked at the results screen.
 
 ## Roadmap (Phase 2+)
 
-- Verified institutional dataset (replace illustrative fees/outcomes).
+- Fees read off each private institution's own schedule for every listed course.
 - Real mentor-matching backend and moderated peer cohorts.
 - HELB/funder API integrations where available.
 - Machine learning on outcome data once a real user base exists.

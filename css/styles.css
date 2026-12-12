@@ -2229,7 +2229,7 @@ details.prov-block > .prov-lede { padding-block: var(--space-1); }
  * lesson is that it is a property of prose containing a link, not of any one
  * component, so this selector is written against the card's text blocks rather
  * than against the two paragraphs that happen to have links today. */
-.course-card p a, .course-card li a, .hero p a, .card p a {
+.course-card p a, .decide-sort-note a, .course-card li a, .hero p a, .card p a {
   text-decoration: underline; text-underline-offset: 2px;
 }
 .landing-footer-bottom {

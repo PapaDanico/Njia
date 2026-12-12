@@ -1382,6 +1382,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // load only — in-app tab navigation deliberately doesn't touch the URL.
   const hashPage = window.location.hash.replace('#', '');
   if (PAGES.includes(hashPage)) AppState.currentPage = hashPage;
+  // A hash changed on an already-open page (a pasted /#decide, a link from
+  // outside the app shell) fires no load, so route it here as well.
+  window.addEventListener('hashchange', () => {
+    const page = window.location.hash.replace('#', '');
+    if (PAGES.includes(page) && page !== AppState.currentPage) navigateTo(page);
+  });
 
   renderRoute();
 

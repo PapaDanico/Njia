@@ -1346,6 +1346,7 @@ function renderHomePage() {
           <div class="landing-footer-bottom">
             <span>© 2026 Njia</span>
             <a class="landing-footer-credit" href="./terms/#operator"><img src="./icons/danico-ventures-mark.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Published by Danico Ventures Ltd</span></a>
+            <span class="built-ke">&middot; Built in Kenya <svg viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="Flag of Kenya" focusable="false"><rect width="30" height="20" fill="#006600"/><rect width="30" height="6.67" fill="#000"/><rect y="6" width="30" height="8" fill="#fff"/><rect y="7.33" width="30" height="5.34" fill="#BB0000"/><path d="M9.5 3.5 20.5 16.5M20.5 3.5 9.5 16.5" stroke="#fff" stroke-width="1"/><ellipse cx="15" cy="10" rx="3.2" ry="6" fill="#000"/><ellipse cx="15" cy="10" rx="2.1" ry="5" fill="#BB0000"/><ellipse cx="15" cy="10" rx=".7" ry="1.8" fill="#fff"/></svg></span>
           </div>
         </div>
       </footer>

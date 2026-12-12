@@ -60,7 +60,9 @@
   .site-foot-title { margin: 0 0 .6rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E7C887; }
   .site-foot-col a { display: block; color: #F5E9D4; text-decoration: none; padding: .3rem 0; }
   .site-foot-col a:hover, .site-foot-col a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
-  .site-credit { margin: 1.5rem 0 0; font-size: var(--fs-sm, .8125rem); }
+  .site-credit { margin: 1.5rem 0 0; font-size: var(--fs-sm, .8125rem); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+  .built-ke { display: inline-flex; align-items: center; gap: .4rem; color: #D9C8A5; }
+  .built-ke svg { display: block; border-radius: var(--radius-xs, 2px); box-shadow: 0 0 0 1px rgba(245,233,212,.35); }
   .site-credit a { display: inline-flex; align-items: center; gap: .6rem; color: #F5E9D4; text-decoration: none; }
   .site-credit a:hover span, .site-credit a:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
   .site-credit img { width: 28px; height: 28px; border-radius: 6px; display: block; }
@@ -804,7 +806,7 @@ publish that data and an invented figure is worse than a missing one.</p>
       <a href="/accessibility/">Accessibility</a>
     </div>
   </div>
-  <p class="site-credit"><a href="/terms/#operator"><img src="/icons/danico-ventures-mark.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Published by Danico Ventures Ltd</span></a></p>
+  <p class="site-credit"><a href="/terms/#operator"><img src="/icons/danico-ventures-mark.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Published by Danico Ventures Ltd</span></a> <span class="built-ke">&middot; Built in Kenya <svg viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="Flag of Kenya" focusable="false"><rect width="30" height="20" fill="#006600"/><rect width="30" height="6.67" fill="#000"/><rect y="6" width="30" height="8" fill="#fff"/><rect y="7.33" width="30" height="5.34" fill="#BB0000"/><path d="M9.5 3.5 20.5 16.5M20.5 3.5 9.5 16.5" stroke="#fff" stroke-width="1"/><ellipse cx="15" cy="10" rx="3.2" ry="6" fill="#000"/><ellipse cx="15" cy="10" rx="2.1" ry="5" fill="#BB0000"/><ellipse cx="15" cy="10" rx=".7" ry="1.8" fill="#fff"/></svg></span></p>
   <p class="site-foot-note">Njia is independent: it is not affiliated with KUCCPS, HELB or any institution, and your answers stay on your device. Figures are counted from the catalogue on 27 November 2026 and describe what Njia has listed, not everything that exists in Kenya.</p>
 </footer>
 </body>

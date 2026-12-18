@@ -2312,6 +2312,7 @@ details.prov-block > .prov-lede { padding-block: var(--space-1); }
   .landing-footer-brand { grid-column: auto; }
   .landing-footer-legal { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 2rem; }
   .landing-footer-bottom { text-align: right; }
+  .landing-footer-credit-line { justify-content: flex-end; }
   
 
   .landing-footer-grid, .landing-footer-legal {
@@ -3378,9 +3379,15 @@ h1, h2, h3, .landing-h1, .landing-h2 { font-weight: 600; letter-spacing: -0.015e
 .landing-footer { box-shadow: inset 0 -0.6rem 0 #8B2500; padding-bottom: calc(1.5rem + 0.6rem); }
 
 /* Operator credit: a small mark and one line, in the footer only. */
-.landing-footer-credit { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; font-size: var(--fs-sm); }
-.landing-footer-credit img { width: 24px; height: 24px; border-radius: var(--radius-xs); display: block; }
-.built-ke { display: inline-flex; flex: 0 0 auto; align-self: center; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); }
+.landing-footer-credit { display: inline-flex; align-items: center; gap: 0.4rem; color: inherit; text-decoration: none; font-size: var(--fs-xs); }
+.landing-footer-credit img { width: 20px; height: 20px; border-radius: var(--radius-xs); display: block; }
+/* Publisher credit and "Built in Kenya" read as one line, side by side. */
+.landing-footer-credit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.landing-footer-credit-line .landing-footer-credit { margin-right: 0; padding-right: 0.3rem; }
+/* Below 375px the 12px floor cannot shrink further, so the logo makes way and the line still fits. */
+@media (max-width: 23.4rem) { .landing-footer-credit-line .landing-footer-credit img { display: none; } }
+.landing-footer-credit-line > * { white-space: nowrap; }
+.built-ke { display: inline-flex; flex: 0 0 auto; align-self: center; align-items: center; gap: 0.3rem; font-size: var(--fs-xs); }
 .built-ke svg { display: block; border-radius: var(--radius-xs, 2px); box-shadow: 0 0 0 1px rgba(245, 233, 212, 0.35); }
 .landing-footer-credit:hover span, .landing-footer-credit:focus-visible span { text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -3515,3 +3522,8 @@ h1, h2, h3, .landing-h1, .landing-h2 { font-weight: 600; letter-spacing: -0.015e
   .landing-tool-grid .landing-tool-card { flex-direction: column; }
 }
 .landing-numbers-note a, .landing-footer-sources a { padding-block: 5px; }
+
+/* The Best Match note is a sentence, not a label: it takes its own line in the
+ * sort bar and wraps, rather than widening the row past a phone screen. */
+.decide-sortbar { flex-wrap: wrap; }
+.filter-toolbar.decide-sortbar .decide-sort-note { flex: 1 1 100%; min-width: 0; order: 10; white-space: normal; text-transform: none; letter-spacing: normal; }

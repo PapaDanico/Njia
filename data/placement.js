@@ -146,9 +146,9 @@ const PLACEMENT_CALENDAR = [
  * the search, so the calendar running short reads as "re-checked, nothing
  * announced" rather than as nobody having looked. It expires after 30 days. */
 const PLACEMENT_NEXT_CYCLE_CHECK = {
-  checked: '2026-12-08',
-  finding: 'Still no 2027 KUCCPS, KMTC March 2027 or HEF first-time window dates announced. On 20 November 2026 the Education CS gave a target of January 2027 for KCSE 2026 results, with no day. KMTC opened March 2027 deferment applications on 19 November 2026, for students already offered places, with no closing date. The 2026 precedent was KMTC March applications 7-27 January, a TVET window for May closing 18 March, and the main window after results. Re-check in early January 2027.',
-  source: 'kuccps.net, hef.co.ke and kmtc.ac.ke read 8 December 2026; KCSE target reported 20 November 2026 by Kenyans.co.ke, Kenya Times, People Daily, Pulse and Capital FM; KMTC deferment reported 19 November 2026 by Kenyans.co.ke, KDRTV and People Daily',
+  checked: '2026-12-18',
+  finding: 'Re-searched 18 December 2026: still no 2027 KUCCPS, KMTC March 2027 or HEF first-time window dates announced, and no Kenya Gazette commencement notice for TEFA, the body replacing HELB. On 20 November 2026 the Education CS gave a target of January 2027 for KCSE 2026 results, with no day. KMTC opened March 2027 deferment applications on 19 November 2026, for students already offered places, with no closing date. The 2026 precedent was KMTC March applications 7-27 January, a TVET window for May closing 18 March, and the main window after results. Re-check in early January 2027.',
+  source: 'kuccps.net, hef.co.ke and kmtc.ac.ke read 8 December 2026, news re-searched 18 December 2026; KCSE target reported 20 November 2026 by Kenyans.co.ke, Kenya Times, People Daily, Pulse and Capital FM; KMTC deferment reported 19 November 2026 by Kenyans.co.ke, KDRTV and People Daily',
 };
 
 if (typeof module !== 'undefined' && module.exports) {

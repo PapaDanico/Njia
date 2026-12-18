@@ -13,10 +13,11 @@ const page = fs.readFileSync(path.join(root, 'counsellors', 'index.html'), 'utf8
 const text = page.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&middot;|&amp;/g, ' ').replace(/\s+/g, ' ');
 const n = (v) => Number(v).toLocaleString('en-KE');
 
-test('the kit has a plan and both handouts, each on its own printed sheet', () => {
+test('the kit has a plan and all three handouts, each on its own printed sheet', () => {
   assert.match(page, /id="plan"/);
   assert.match(page, /<section class="handout">\s*<h2 id="handout-a">/);
   assert.match(page, /<section class="handout">\s*<h2 id="handout-b">/);
+  assert.match(page, /<section class="handout">\s*<h2 id="handout-c">/);
   assert.match(page, /\.handout \{ break-before: page; \}/);
   assert.ok((page.match(/class="line"/g) || []).length >= 8, 'the worksheet needs writing lines');
 });
@@ -39,4 +40,17 @@ test('the kit quotes catalogue figures that are true and makes no outcome claim'
     assert.ok(text.toLowerCase().includes(phrase.toLowerCase()), `missing: ${phrase}`);
   }
   assert.doesNotMatch(page, /<script/);
+});
+
+test('Handout C gives the support step: questions for an adult, a before-you-apply list and the scam warning', () => {
+  /* Brown and Ryan Krane's support ingredient: a choice talked through with
+   * someone who knows the learner. The scam line must link to the FAQ answer
+   * that exists, or the sheet points a family at nothing. */
+  const c = page.slice(page.indexOf('id="handout-c"'));
+  assert.ok((c.match(/<li>/g) || []).length >= 10, 'Handout C needs its questions and its checklist');
+  assert.match(c, /TVETA register/);
+  assert.match(c, /Commission for University Education/);
+  const anchor = (c.match(/href="\/help\/#([^"]+)"/) || [])[1];
+  assert.ok(anchor, 'Handout C must link the scam warning to an answer on /help/');
+  assert.match(fs.readFileSync(path.join(root, 'help', 'index.html'), 'utf8'), new RegExp(`id="${anchor}"`));
 });

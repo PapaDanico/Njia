@@ -2109,14 +2109,14 @@ function counsellorsPage() {
   const n = (v) => Number(v).toLocaleString('en-KE');
   const gradeRows = gradePages.map(([g, count]) => `<tr><th scope="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a></th><td class="num">${n(count)}</td></tr>`).join('\n');
   const body = `
-<p class="lede">A 50-minute class session for Form Four learners and school-leavers, with two pages to print and hand out. It uses what Njia already publishes: the questionnaire, the grade pages, the county pages and the fee and funding guidance. Nothing here needs an account, and learners' answers stay on their own phones.</p>
+<p class="lede">A 50-minute class session for Form Four learners and school-leavers, with three pages to print and hand out. It uses what Njia already publishes: the questionnaire, the grade pages, the county pages and the fee and funding guidance. Nothing here needs an account, and learners' answers stay on their own phones.</p>
 <p class="src">The timings are a suggestion, not a standard. Counts are read from the catalogue on ${esc(BUILD_DATE_LABEL)}. Njia lists ${n(STATS.courses)} courses at ${n(STATS.institutions)} institutions in ${STATS.counties} counties; it does not list everything taught in Kenya, so a missing course is not proof that it does not exist.</p>
 
 <section>
 <h2 id="before">Before the session</h2>
 <ul>
 <li>Learners need a phone with a browser, or a printed grade page from the table below. Njia works offline once opened.</li>
-<li>Print the two handouts at the foot of this page: one worksheet and one list of questions per learner.</li>
+<li>Print the three handouts at the foot of this page, one set per learner: a worksheet, questions to ask an institution, and a sheet to talk the choice through at home.</li>
 <li>Tell learners the questionnaire is an exploration aid and <a href="/diagnostic/">not a validated test</a>. It suggests directions to look into, it does not choose for them.</li>
 </ul>
 </section>
@@ -2133,7 +2133,7 @@ function counsellorsPage() {
 <tr><th scope="row">10</th><td>Each learner finds their county, then one place near home, and notes the entry grade and the fee or why none is shown.</td><td><a href="/counties/">Courses by county</a></td></tr>
 <tr><th scope="row">10</th><td>Talk through the fee groups and the funding routes. Placement and funding are separate applications, and a placement is not an automatic scholarship.</td><td><a href="/methodology/">Methodology</a>, <a href="/help/">Questions and answers</a></td></tr>
 <tr><th scope="row">5</th><td>Scams and documents: no genuine scholarship asks for an application fee, and a missing stamp or a name that does not match is a common reason applications fail.</td><td><a href="/help/">Questions and answers</a></td></tr>
-<tr><th scope="row">5</th><td>Each learner writes one next step on the worksheet and who they will ask.</td><td>Handout A</td></tr>
+<tr><th scope="row">5</th><td>Each learner writes one next step on the worksheet and who they will ask, and takes Handout C home to talk the choice through before applying.</td><td>Handouts A and C</td></tr>
 </tbody>
 </table>
 </div>
@@ -2187,12 +2187,38 @@ ${gradeRows}
 <li>Do you offer work-study or help with funding, and what do I need to apply for it?</li>
 </ol>
 <p class="src">Write the answers down and keep the name of the person who gave them. Ring more than one place before you decide.</p>
+</section>
+
+<section class="handout">
+<h2 id="handout-c">Handout C: talk it through before you apply</h2>
+<p>Take this sheet, with Handout A, to a parent, guardian, teacher, mentor or bursary committee. A choice talked through with someone who knows you is better than one made alone.</p>
+<h3>Questions to ask them</h3>
+<ol>
+<li>What have you noticed I am good at or enjoy, that I may not see myself?</li>
+<li>Which of my three courses worries you, and why?</li>
+<li>What can our household honestly afford each term, and for how many years?</li>
+<li>Who do we know who does this kind of work, and could I talk to them for twenty minutes?</li>
+<li>If my first choice does not work out, what is our second plan?</li>
+</ol>
+<h3>Notes from the conversation</h3><p class="line"></p><p class="line"></p><p class="line"></p>
+<h3>Before I apply, I have</h3>
+<ul>
+<li>&#9744; Spoken to one person who does this job, and asked what a normal day is like.</li>
+<li>&#9744; Visited the campus, or spoken to its admissions office.</li>
+<li>&#9744; Checked that the institution is registered: the TVETA register for a college, the Commission for University Education for a university.</li>
+<li>&#9744; Got the full cost in writing, and asked whether it is per term, per semester or per year.</li>
+<li>&#9744; Found out which funding I can apply for, and when each application closes.</li>
+<li>&#9744; Refused anyone who asks for money to process a scholarship. <a href="/help/#does-any-real-scholarship-ask-me-to-pay-a-registration-fee">No genuine scholarship charges a fee</a>.</li>
+</ul>
+<p>Talked through with: </p><p class="line"></p>
+<p>Date: </p><p class="line"></p>
+<p class="src">Njia is a guide, not a placement service. The decision is yours and the people who know you.</p>
 </section>`;
   return guidancePage({
     dir: 'counsellors',
-    title: 'Counsellor kit: a 50-minute career session and two handouts for Kenyan school-leavers',
-    description: 'A printable kit for career teachers: a 50-minute session plan using Njia, a learner worksheet, and the questions to ask an institution before applying.',
-    h1: 'Counsellor kit: a class session and two handouts',
+    title: 'Counsellor kit: a 50-minute career session and three handouts for Kenyan school-leavers',
+    description: 'A printable kit for career teachers: a 50-minute session plan using Njia, a learner worksheet, the questions to ask an institution, and a sheet to talk the choice through with a parent or teacher.',
+    h1: 'Counsellor kit: a class session and three handouts',
     detail: 'Print-ready &middot; for career teachers and counsellors',
     body
   });

@@ -15,10 +15,10 @@ const LANDING_STATS = {
   "institutions": 248,
   "counties": 47,
   "published": 13,
-  "derived": 358,
+  "derived": 357,
   "withNote": 1548,
-  "feeAbsent": 1073,
-  "feeAbsentStated": 1073,
+  "feeAbsent": 1074,
+  "feeAbsentStated": 1074,
   "sectorRoutes": {
     "aviation": 22,
     "maritime": 11,

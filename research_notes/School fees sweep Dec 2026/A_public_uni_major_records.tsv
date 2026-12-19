@@ -1,0 +1,266 @@
+id	institution	level	programme	duration_months	note
+c005	Kenyatta University	degree	Bachelor of Education (Arts)	48	
+c007	The Technical University of Kenya (TU-K)	certificate	Certificate in Journalism and Mass Communication	12	
+c009	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Architecture	60	
+c010	Multimedia University of Kenya	diploma	Diploma in Film Production	24	
+c014	The Technical University of Kenya (TU-K)	diploma	Diploma in Supply Chain Management	24	
+c018	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Computer Science	48	
+c019	Multimedia University of Kenya	diploma	Diploma in Data Science and Analytics	18	
+c022	Moi University	degree	Bachelor of Arts in Public Administration	48	
+c026	University of Nairobi	degree	Bachelor of Commerce (Finance option)	48	has_reported_figure
+c030	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Nursing	48	
+c036	Technical University of Mombasa (TUM)	degree	Bachelor of Arts in Design	48	
+c038	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Computer Science	48	
+c048	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Business Information Technology	48	
+c053	Kisii University	certificate	Certificate in Public Administration	12	
+c054	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Actuarial Science	48	
+c055	Masinde Muliro University of Science and Technology (MMUST)	diploma	Diploma in Statistics	24	
+c057	Kisii University	degree	Bachelor of Economics and Statistics	48	
+c403	Egerton University	diploma	Diploma in Agricultural Education and Extension	36	
+c404	Egerton University	diploma	Diploma in Horticulture	36	
+c405	Egerton University	diploma	Diploma in Animal Health and Production	36	
+c406	Egerton University	certificate	Certificate in Agriculture	12	
+c508	Maseno University	degree	Bachelor of Arts in Political Science	48	
+c509	Maseno University	degree	Bachelor of Business Studies	48	
+c510	Maseno University	degree	Bachelor of Science in Earth Science	48	
+c511	Maseno University	degree	Bachelor of Education (Arts, with IT)	48	
+c556	Chuka University	degree	Bachelor of Education (Arts)	48	
+c557	Chuka University	degree	Bachelor of Education (Science)	48	
+c558	Chuka University	degree	Bachelor of Science in Agribusiness Management	48	
+c559	Chuka University	degree	Bachelor of Science in Animal Science and Animal Health	48	
+c560	Chuka University	degree	Bachelor of Science in Food Science and Technology	48	
+c561	Chuka University	degree	Bachelor of Science in Horticulture and Crop Protection	48	
+c562	Chuka University	degree	Bachelor of Science in Computer Science	48	
+c563	Chuka University	degree	Bachelor of Science in Environmental Science	48	
+c564	Chuka University	degree	Bachelor of Commerce	48	
+c565	Chuka University	degree	Bachelor of Science in Nursing (Basic)	48	
+c566	Chuka University	degree	Bachelor of Science in Human Nutrition and Dietetics	48	
+c567	Chuka University	degree	Bachelor of Science in Public Health	48	
+c568	Chuka University	degree	Bachelor of Science in Health Records and Information Management	48	
+c569	Chuka University	degree	Bachelor of Science in Air Travel and Aviation Management	48	
+c784	University of Nairobi	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	has_reported_figure
+c785	University of Nairobi	degree	Bachelor of Dental Surgery (BDS)	60	
+c786	University of Nairobi	degree	Bachelor of Pharmacy	60	
+c787	University of Nairobi	degree	Bachelor of Science in Nursing	48	
+c788	University of Nairobi	degree	Bachelor of Veterinary Medicine (BVM)	60	
+c789	University of Nairobi	degree	Bachelor of Science in Civil Engineering	60	has_reported_figure
+c790	University of Nairobi	degree	Bachelor of Science in Electrical and Electronic Engineering	60	
+c791	University of Nairobi	degree	Bachelor of Science in Mechanical Engineering	60	
+c792	University of Nairobi	degree	Bachelor of Science in Geospatial Engineering	60	
+c793	University of Nairobi	degree	Bachelor of Architecture	60	
+c794	University of Nairobi	degree	Bachelor of Quantity Surveying	48	
+c795	University of Nairobi	degree	Bachelor of Real Estate	48	
+c796	University of Nairobi	degree	Bachelor of Science in Computer Science	48	
+c797	University of Nairobi	degree	Bachelor of Science in Actuarial Science	48	
+c798	University of Nairobi	degree	Bachelor of Science in Meteorology	48	
+c799	University of Nairobi	degree	Bachelor of Science in Geology	48	
+c800	University of Nairobi	degree	Bachelor of Science in Economics	48	
+c801	University of Nairobi	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c802	University of Nairobi	degree	Bachelor of Education (Arts)	48	
+c803	University of Nairobi	degree	Bachelor of Education (Science)	48	
+c804	University of Nairobi	degree	Bachelor of Science in Agriculture	48	
+c805	University of Nairobi	degree	Bachelor of Science in Food Science and Technology	48	
+c806	University of Nairobi	degree	Bachelor of Arts in Journalism and Media Studies	48	
+c807	University of Nairobi	degree	Bachelor of Science in Nutrition and Dietetics	48	
+c808	Kenyatta University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	
+c809	Kenyatta University	degree	Bachelor of Pharmacy	60	
+c810	Kenyatta University	degree	Bachelor of Science in Nursing	48	
+c811	Kenyatta University	degree	Bachelor of Science in Civil Engineering	60	
+c812	Kenyatta University	degree	Bachelor of Science in Electrical and Electronic Engineering	60	
+c813	Kenyatta University	degree	Bachelor of Science in Mechanical Engineering	60	
+c814	Kenyatta University	degree	Bachelor of Science in Computer Science	48	
+c815	Kenyatta University	degree	Bachelor of Science in Information Technology	48	
+c816	Kenyatta University	degree	Bachelor of Commerce	48	
+c817	Kenyatta University	degree	Bachelor of Economics	48	
+c818	Kenyatta University	degree	Bachelor of Laws (LLB)	48	
+c819	Kenyatta University	degree	Bachelor of Education (Science)	48	
+c820	Kenyatta University	degree	Bachelor of Education (Early Childhood Studies)	48	
+c821	Kenyatta University	degree	Bachelor of Education (Special Needs Education)	48	
+c822	Kenyatta University	degree	Bachelor of Arts in Communication and Media Technology	48	
+c823	Kenyatta University	degree	Bachelor of Science in Hospitality and Tourism Management	48	
+c824	Kenyatta University	degree	Bachelor of Environmental Studies	48	
+c825	Kenyatta University	degree	Bachelor of Science in Public Health	48	
+c826	Kenyatta University	degree	Bachelor of Arts in Psychology	48	
+c827	Kenyatta University	degree	Bachelor of Science in Agribusiness Management	48	
+c828	Moi University	degree	Bachelor of Science in Actuarial Science	48	
+c829	Moi University	degree	Bachelor of Science in Agribusiness Management	48	
+c830	Moi University	degree	Bachelor of Science in Agricultural Economics and Resource Management	48	
+c831	Moi University	degree	Bachelor of Science in Agricultural Biotechnology	48	
+c832	Moi University	degree	Bachelor of Science in Agricultural Extension and Education	48	
+c833	Moi University	degree	Bachelor of Science in Animal Science and Management	48	
+c834	Moi University	degree	Bachelor of Science in Computer Science	48	
+c835	Moi University	degree	Bachelor of Business Management	48	
+c836	Moi University	degree	Bachelor of Science in Chemical and Process Engineering	60	
+c837	Moi University	degree	Bachelor of Science in Civil and Structural Engineering	60	
+c838	Moi University	degree	Bachelor of Civil Aviation Management	48	
+c839	Moi University	degree	Bachelor of Arts in Communication and Journalism	48	
+c840	Moi University	degree	Bachelor of Arts in Communication and Public Relations	48	
+c841	Moi University	degree	Bachelor of Arts in Community Development	48	
+c842	Moi University	degree	Bachelor of Arts in Counseling Psychology	48	
+c843	Moi University	degree	Bachelor of Arts in Anthropology	48	
+c844	Moi University	degree	Bachelor of Dental Surgery (BDS)	60	
+c845	Moi University	degree	Bachelor of Science in Nursing	48	
+c846	Moi University	degree	Bachelor of Science in Public Health	48	
+c847	Moi University	degree	Bachelor of Science in Biochemistry	48	
+c848	Moi University	degree	Bachelor of Science in Applied Statistics with Computing	48	
+c849	Moi University	degree	Bachelor of Science in Economics	48	
+c850	Moi University	degree	Bachelor of Laws (LLB)	48	
+c851	Moi University	degree	Bachelor of Science in Information Sciences	48	
+c852	Moi University	degree	Bachelor of Science in Tourism Management	48	
+c853	Moi University	degree	Bachelor of Education (Arts)	48	
+c854	Moi University	degree	Bachelor of Education (Science)	48	
+c855	Moi University	degree	Bachelor of Education (Special Needs Education)	48	
+c856	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Civil Engineering	60	
+c857	Technical University of Mombasa (TUM)	degree	Bachelor of Engineering in Electrical and Electronic Engineering	60	
+c858	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Mechanical Engineering	60	
+c859	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Marine Engineering	60	
+c860	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Computer Science	48	
+c861	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Information Technology	48	
+c862	Technical University of Mombasa (TUM)	degree	Bachelor of Commerce	48	
+c863	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Hospitality and Tourism Management	48	
+c864	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Building Construction and Construction Management	48	
+c865	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Medical Laboratory Sciences	48	
+c866	Technical University of Mombasa (TUM)	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	
+c867	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Marine Resource Management	48	
+c868	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Public Health	48	
+c869	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Community Health	48	
+c870	Technical University of Mombasa (TUM)	degree	Bachelor of Science in Environmental Health Science	48	
+c871	Technical University of Mombasa (TUM)	degree	Bachelor of Business Administration	48	
+c872	Technical University of Mombasa (TUM)	degree	Bachelor of Information Science	48	
+c944	University of Nairobi	degree	Bachelor of Science in Biology	48	
+c945	University of Nairobi	degree	Bachelor of Science in Microbiology and Biotechnology	48	
+c946	University of Nairobi	degree	Bachelor of Science in Environmental Conservation and Natural Resources Management	48	
+c947	University of Nairobi	degree	Bachelor of Science in Biochemistry	48	
+c948	University of Nairobi	degree	Bachelor of Science in Mathematics	48	
+c949	University of Nairobi	degree	Bachelor of Science in Statistics	48	
+c950	University of Nairobi	degree	Bachelor of Science in Industrial Chemistry	48	
+c951	University of Nairobi	degree	Bachelor of Science in Analytical Chemistry	48	
+c952	University of Nairobi	degree	Bachelor of Science in Chemistry	48	
+c953	University of Nairobi	degree	Bachelor of Science in Astronomy and Astrophysics	48	
+c954	University of Nairobi	degree	Bachelor of Science in Microprocessor Technology and Instrumentation	48	
+c955	University of Nairobi	degree	Bachelor of Arts in Project Planning and Management	48	
+c956	University of Nairobi	degree	Bachelor of Science in Finance and Accounting	48	
+c957	University of Nairobi	degree	Bachelor of Arts in Social Work	48	
+c958	University of Nairobi	degree	Bachelor of Arts in Hospitality Management	48	
+c959	University of Nairobi	degree	Bachelor of Science in Travel and Tourism	48	
+c960	University of Nairobi	degree	Bachelor of Arts in Interior Design	48	
+c961	University of Nairobi	degree	Bachelor of Arts in Planning	48	
+c1099	Egerton University	degree	Bachelor of Science in Agriculture	48	
+c1100	Egerton University	degree	Bachelor of Science in Horticulture	48	
+c1101	Egerton University	degree	Bachelor of Science in Dairy Technology and Management	48	
+c1102	Egerton University	degree	Bachelor of Science in Food Science and Technology	48	
+c1103	Egerton University	degree	Bachelor of Science in Foods, Nutrition and Dietetics	48	
+c1104	Egerton University	degree	Bachelor of Science in Nursing	48	
+c1105	Egerton University	degree	Bachelor of Veterinary Medicine and Surgery	60	
+c1106	Egerton University	degree	Bachelor of Science in Environmental Science	48	
+c1107	Egerton University	degree	Bachelor of Science in Dryland Resources Management	48	
+c1108	Egerton University	degree	Bachelor of Science in Software Engineering	48	
+c1109	Egerton University	degree	Bachelor of Science in Economics and Statistics	48	
+c1110	Egerton University	degree	Bachelor of Science in Ecotourism and Hospitality Management	48	
+c1111	Egerton University	degree	Bachelor of Science in Instrumentation and Control Engineering	60	
+c1112	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Civil Engineering Technology)	48	
+c1113	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Computer Technology)	48	
+c1114	The Technical University of Kenya (TU-K)	degree	Bachelor of Engineering (Electrical and Electronic Engineering)	60	
+c1115	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Real Estate and Property Management)	48	
+c1116	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Journalism and Mass Communication)	48	
+c1117	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Industrial and Applied Chemistry)	48	
+c1118	The Technical University of Kenya (TU-K)	degree	Bachelor of Technology (Technical and Applied Physics)	48	
+c1119	The Technical University of Kenya (TU-K)	degree	Bachelor of Applied Science (Geospatial Information and Communication)	48	
+c1120	Multimedia University of Kenya	degree	Bachelor of Science in Computer Science	48	
+c1121	Multimedia University of Kenya	degree	Bachelor of Science in Information Technology	48	
+c1122	Multimedia University of Kenya	degree	Bachelor of Science in Software Engineering	48	
+c1123	Multimedia University of Kenya	degree	Bachelor of Science in Renewable Energy and Technology	48	
+c1124	Multimedia University of Kenya	degree	Bachelor of Science in Applied Optics and Lasers	48	
+c1125	Multimedia University of Kenya	degree	Bachelor of Science in Industrial Chemistry	48	
+c1126	Multimedia University of Kenya	degree	Bachelor of Science in Mathematics and Computer Science	48	
+c1127	Multimedia University of Kenya	degree	Bachelor of Procurement and Supply Chain Management	48	
+c1128	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Civil Engineering	60	
+c1129	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Mechanical Engineering	60	
+c1130	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Electrical and Electronic Engineering	60	
+c1131	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Mechatronic Engineering	60	
+c1132	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Agricultural and Biosystems Engineering	60	
+c1133	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	
+c1134	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Nursing	48	
+c1135	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Pharmacy	60	
+c1136	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Medical Laboratory Sciences	48	
+c1137	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Horticulture	48	
+c1138	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Food Science and Technology	48	
+c1139	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Biotechnology	48	
+c1140	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Information Technology	48	
+c1146	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Disaster Management and International Diplomacy	48	
+c1147	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Emergency Management and Humanitarian Assistance	48	
+c1148	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Peace and Conflict Studies	48	
+c1149	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Computer Science	48	
+c1150	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Information Technology	48	
+c1151	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Biotechnology	48	
+c1152	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Environmental Management and Conservation	48	
+c1153	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Public Health	48	
+c1154	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Journalism and Mass Communication	48	
+c1155	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Criminology	48	
+c1156	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Mechatronic Engineering	60	
+c1157	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Civil Engineering	60	
+c1158	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Electrical and Electronic Engineering	60	
+c1159	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Geomatic Engineering and Geospatial Information Systems	60	
+c1160	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Food Science and Technology	48	
+c1161	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Actuarial Science	48	
+c1162	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Science in Nursing	48	
+c1163	Dedan Kimathi University of Technology (DeKUT)	degree	Bachelor of Commerce	48	
+c1179	Maseno University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB, with IT)	72	
+c1180	Maseno University	degree	Bachelor of Laws (LLB, with IT)	48	
+c1181	Maseno University	degree	Bachelor of Science in Nursing (with IT)	48	
+c1182	Maseno University	degree	Bachelor of Pharmacy (with IT)	60	
+c1183	Maseno University	degree	Bachelor of Science in Medical Laboratory Sciences (with IT)	48	
+c1184	Maseno University	degree	Bachelor of Science in Public Health (with IT)	48	
+c1185	Maseno University	degree	Bachelor of Science in Nutrition and Health (with IT)	48	
+c1186	Maseno University	degree	Bachelor of Science in Urban and Regional Planning (with IT)	48	
+c1187	Maseno University	degree	Bachelor of Science in Geospatial Information Science (with IT)	48	
+c1188	Maseno University	degree	Bachelor of Science in Disaster Management (with IT)	48	
+c1189	Maseno University	degree	Bachelor of Science in Agronomy (with IT)	48	
+c1190	Maseno University	degree	Bachelor of Science in Aquatic Resources Conservation and Development (with IT)	48	
+c1191	Kisii University	degree	Bachelor of Science in Nursing	48	
+c1192	Kisii University	degree	Bachelor of Pharmacy	60	
+c1193	Kisii University	degree	Bachelor of Science in Clinical Medicine and Community Health	48	
+c1194	Kisii University	degree	Bachelor of Science in Medical Laboratory Science	48	
+c1195	Kisii University	degree	Bachelor of Science in Public Health	48	
+c1196	Kisii University	degree	Bachelor of Laws (LLB)	48	
+c1197	Kisii University	degree	Bachelor of Science in Computer Science	48	
+c1198	Kisii University	degree	Bachelor of Science in Software Engineering	48	
+c1199	Kisii University	degree	Bachelor of Science in Foods, Nutrition and Dietetics	48	
+c1200	Kisii University	degree	Bachelor of Commerce	48	
+c1284	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Radiography	48	
+c1428	Kenyatta University	diploma	Diploma in Hearing Health (Hearing Health Technician)	24	
+c1429	Kenyatta University	certificate	Certificate in Hearing Health (Hearing Instrumentalist)	12	has_reported_figure
+c1430	Multimedia University of Kenya	degree	Bachelor of Film Production and Animation	48	has_reported_figure
+c1474	Kisii University	degree	Bachelor of Science in Agriculture	48	
+c1475	Kisii University	degree	Bachelor of Science in Agricultural Education and Extension	48	
+c1476	Kisii University	degree	Bachelor of Science in Agribusiness Management	48	
+c1477	Kisii University	degree	Bachelor of Science in Agricultural Economics	48	
+c1482	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Sugar and Agro-processing Technology	48	
+c1504	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Agriculture and Biotechnology	48	has_reported_figure
+c1505	Masinde Muliro University of Science and Technology (MMUST)	degree	Bachelor of Science in Fisheries and Aquaculture	48	
+c1515	Kenyatta University	degree	Bachelor of Science in Aerospace Engineering	60	
+c1516	Kenyatta University	degree	Bachelor of Science in Exercise and Sports Science	48	
+c1517	Kenyatta University	degree	Bachelor of Arts (Film and Theatre)	48	
+c1520	Kenyatta University	degree	Bachelor of Science in Real Estate	48	
+c1521	Kenyatta University	degree	Bachelor of Science in Biomedical Engineering	60	
+c1522	Egerton University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	has_reported_figure
+c1523	Moi University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	
+c1524	Moi University	degree	Bachelor of Science in Medical Laboratory Science	48	
+c1525	Moi University	degree	Bachelor of Science in Physical Therapy	48	
+c1526	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Physiotherapy	48	
+c1527	Egerton University	degree	Bachelor of Education (Science)	48	
+c1528	University of Nairobi	degree	Bachelor of Science in Biosystems Engineering	60	
+c1529	University of Nairobi	degree	Bachelor of Science in Medical Laboratory Science and Technology	48	
+c1530	Egerton University	degree	Bachelor of Laws (LLB)	48	
+c1531	Egerton University	degree	Bachelor of Science in Clinical Medicine		
+c1532	Egerton University	degree	Bachelor of Education (Arts)	48	
+c1533	Moi University	degree	Bachelor of Science in Medical Psychology	48	
+c1534	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Business Information Technology	48	
+c1535	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Clinical Medicine and Community Health		
+c1536	Kenyatta University	degree	Bachelor of Music	48	
+c1537	Kenyatta University	degree	Bachelor of Music (Technology)	48	
+c1541	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Medical Biochemistry	48	
+c1542	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Medical Microbiology		
+c1543	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science (Health Information Management and Informatics)	48	
+c1544	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science (Medical Social Work)		
+c1545	Jomo Kenyatta University of Agriculture and Technology (JKUAT)	degree	Bachelor of Science in Computer Technology	48	

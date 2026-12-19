@@ -1,0 +1,305 @@
+id	institution	level	programme	duration_months	note
+c032	Machakos University	degree	Bachelor of Education (Primary Option)	48	
+c050	Machakos University	diploma	Diploma in Human Resource Management	24	
+c063	The Open University of Kenya (OUK)	degree	Bachelor of Public Administration	48	has_reported_figure
+c420	Taita Taveta University	degree	Bachelor of Science in Mining and Mineral Processing Engineering	60	
+c421	Taita Taveta University	degree	Bachelor of Science in Geomatics Engineering and Geospatial Information Systems	60	
+c422	Taita Taveta University	diploma	Diploma in Civil Engineering	36	
+c538	The Co-operative University of Kenya	degree	Bachelor of Co-operative Business	48	
+c539	The Co-operative University of Kenya	degree	Bachelor of Commerce	48	
+c540	The Co-operative University of Kenya	degree	Bachelor of Co-operatives and Community Development	48	
+c541	The Co-operative University of Kenya	degree	Bachelor of Science in Disaster Risk Management and Sustainable Development	48	
+c542	The Co-operative University of Kenya	degree	Bachelor of Finance and Investment Management	48	
+c543	The Co-operative University of Kenya	degree	Bachelor of Science in Environmental Economics and Policy	48	
+c544	The Co-operative University of Kenya	diploma	Diploma in Business Administration	24	
+c545	The Co-operative University of Kenya	diploma	Diploma in Business Information Technology	24	
+c546	The Co-operative University of Kenya	diploma	Diploma in Human Resource Management	24	
+c547	The Co-operative University of Kenya	diploma	Diploma in Entrepreneurship	24	
+c548	The Co-operative University of Kenya	diploma	Diploma in Microfinance	24	
+c549	The Co-operative University of Kenya	diploma	Diploma in Project Management	24	
+c550	The Co-operative University of Kenya	diploma	Diploma in Purchasing and Supplies Management	24	
+c551	The Co-operative University of Kenya	diploma	Diploma in Marketing	24	
+c552	The Co-operative University of Kenya	diploma	Diploma in Information Technology	24	
+c553	The Co-operative University of Kenya	diploma	Diploma in Catering and Hotel Management	24	
+c554	The Co-operative University of Kenya	certificate	Certificate in Co-operative Banking	12	
+c555	The Co-operative University of Kenya	certificate	Certificate in Co-operative Administration	12	
+c570	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Hydrology and Water Resources Management	48	
+c571	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Agriculture	48	
+c572	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Dryland Agriculture	48	
+c573	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Horticulture	48	
+c574	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Environmental Management	48	
+c575	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Range Management	48	
+c576	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Public Health	48	
+c577	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Nursing	48	
+c578	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Food, Nutrition and Dietetics	48	
+c579	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Computer Science	48	
+c580	South Eastern Kenya University (SEKU)	degree	Bachelor of Information Technology	48	
+c581	South Eastern Kenya University (SEKU)	degree	Bachelor of Commerce	48	
+c582	South Eastern Kenya University (SEKU)	degree	Bachelor of Procurement and Supply Chain Management	48	
+c583	South Eastern Kenya University (SEKU)	degree	Bachelor of Economics and Statistics	48	
+c584	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Actuarial Science	48	
+c585	South Eastern Kenya University (SEKU)	degree	Bachelor of Education (Arts)	48	
+c586	South Eastern Kenya University (SEKU)	degree	Bachelor of Education (Science)	48	
+c587	South Eastern Kenya University (SEKU)	degree	Bachelor of Arts in Social Work	48	
+c588	South Eastern Kenya University (SEKU)	degree	Bachelor of Laws (LLB)	48	
+c589	South Eastern Kenya University (SEKU)	degree	Bachelor of Science in Geology	48	
+c590	Maasai Mara University	degree	Bachelor of Education (Arts)	48	
+c591	Maasai Mara University	degree	Bachelor of Education (Science)	48	
+c592	Maasai Mara University	degree	Bachelor of Science in Nursing	48	
+c593	Maasai Mara University	degree	Bachelor of Science in Food, Nutrition and Dietetics	48	
+c594	Maasai Mara University	degree	Bachelor of Science in Computer Science	48	
+c595	Maasai Mara University	degree	Bachelor of Science in Wildlife Management and Environmental Studies	48	
+c596	Maasai Mara University	degree	Bachelor of Hotels and Hospitality Management	48	
+c597	Maasai Mara University	degree	Bachelor of Business Management	48	
+c598	Maasai Mara University	degree	Bachelor of Arts in Economics	48	
+c599	Maasai Mara University	degree	Bachelor of Arts in Criminology and Penology	48	
+c600	Maasai Mara University	degree	Bachelor of Arts in Political Science and Public Administration	48	
+c601	Maasai Mara University	degree	Bachelor of Arts in Psychology	48	
+c602	Maasai Mara University	degree	Bachelor of Arts in Community Development	48	
+c603	Maasai Mara University	degree	Bachelor of Science in Applied Statistics with Computing	48	
+c604	Maasai Mara University	degree	Bachelor of Arts in Communication and Journalism	48	
+c605	Laikipia University	degree	Bachelor of Commerce	48	
+c606	Laikipia University	degree	Bachelor of Agribusiness Management	48	
+c607	Laikipia University	degree	Bachelor of Education (Arts)	48	
+c608	Laikipia University	degree	Bachelor of Education (Science)	48	
+c609	Laikipia University	degree	Bachelor of Library and Information Studies	48	
+c610	Laikipia University	degree	Bachelor of Psychology	48	
+c611	Laikipia University	degree	Bachelor of Science in Community Development	48	
+c612	Laikipia University	degree	Bachelor of Science in Economics and Statistics	48	
+c613	Laikipia University	degree	Bachelor of Science in Environmental Science	48	
+c614	Laikipia University	degree	Bachelor of Science in Agricultural Economics	48	
+c615	Laikipia University	degree	Bachelor of Arts in Criminology and Security Studies	48	
+c616	Laikipia University	degree	Bachelor of Sports Science and Management	48	
+c617	Laikipia University	diploma	Diploma in Education (Arts)	24	
+c618	Laikipia University	certificate	Certificate in Public Administration and County Governance	12	
+c619	Laikipia University	certificate	Certificate in Computer Applications	12	
+c620	Laikipia University	certificate	Certificate in Information Communication Technology	12	
+c621	Laikipia University	certificate	Certificate in Computer Repair and Maintenance	12	
+c622	Laikipia University	certificate	Certificate in Sports Science and Management	12	
+c623	Rongo University	degree	Bachelor of Education (Early Childhood and Primary Education)	48	
+c624	Rongo University	degree	Bachelor of Education (Guidance and Counselling)	48	
+c625	Rongo University	degree	Bachelor of Education (Special Needs Education)	48	
+c626	Rongo University	degree	Bachelor of Science in Communication and Public Relations	48	
+c627	Rongo University	degree	Bachelor of Science in Communication and Journalism	48	
+c628	Rongo University	degree	Bachelor of Arts in International Relations with IT	48	
+c629	Rongo University	diploma	Diploma in Social Work	24	
+c630	Rongo University	diploma	Diploma in Criminology	24	
+c631	Rongo University	diploma	Diploma in County Governance	24	
+c632	Rongo University	diploma	Diploma in Health Records and Information Technology	24	
+c633	Rongo University	diploma	Diploma in Information Communication Technology	24	
+c634	Rongo University	diploma	Diploma in Library and Information Studies	24	
+c635	Rongo University	diploma	Diploma in Public Health	24	
+c636	Rongo University	diploma	Diploma in Civil Engineering	24	
+c637	Rongo University	diploma	Diploma in Electrical and Electronic Engineering	24	
+c638	Rongo University	diploma	Diploma in Building Technology	24	
+c639	Rongo University	diploma	Diploma in Automotive Engineering	24	
+c640	Rongo University	diploma	Diploma in Science Laboratory Technology	24	
+c641	Rongo University	diploma	Diploma in Computer Science	24	
+c642	Rongo University	certificate	Certificate in Health Records and Information Technology	12	
+c643	Rongo University	certificate	Certificate in Library and Information Studies	12	
+c658	Pwani University	degree	Bachelor of Science in Agricultural Education and Extension	48	
+c659	Pwani University	degree	Bachelor of Science in Agricultural Enterprise Development	48	
+c660	Pwani University	degree	Bachelor of Science in Agricultural Resource Management	48	
+c661	Pwani University	degree	Bachelor of Science in Animal Production and Health Management	48	
+c662	Pwani University	degree	Bachelor of Science in Food, Nutrition and Dietetics	48	
+c663	Pwani University	degree	Bachelor of Environmental Studies (Community Development)	48	
+c664	Pwani University	diploma	Diploma in Business Management	24	
+c665	Pwani University	diploma	Diploma in Applied Biology	24	
+c666	Pwani University	certificate	Certificate in Supply Chain Management	12	
+c667	Kirinyaga University	degree	Bachelor of Commerce	48	
+c668	Kirinyaga University	degree	Bachelor of Science in Human Resource Management	48	
+c669	Kirinyaga University	degree	Bachelor of Science in Entrepreneurship	48	
+c670	Kirinyaga University	degree	Bachelor of Science in Information Technology	48	
+c671	Kirinyaga University	degree	Bachelor of Science in Statistics	48	
+c672	Kirinyaga University	degree	Bachelor of Science in Mathematics and Computer Science	48	
+c673	Kirinyaga University	degree	Bachelor of Technology in Electrical and Electronics Engineering	48	
+c674	Kirinyaga University	degree	Bachelor of Science in Medical Engineering	48	
+c675	Kirinyaga University	degree	Bachelor of Science in Biochemistry	48	
+c676	Kirinyaga University	diploma	Diploma in Business Management	24	
+c677	Kirinyaga University	diploma	Diploma in Human Resource Management	24	
+c678	Kirinyaga University	diploma	Diploma in Public Relations	24	
+c679	Kirinyaga University	diploma	Diploma in Community Health and Development	24	
+c680	Kirinyaga University	diploma	Diploma in HIV/AIDS Management	24	
+c681	Kirinyaga University	certificate	Certificate in Business Management	12	
+c682	Kirinyaga University	certificate	Certificate in Human Resource Management	12	
+c683	Kirinyaga University	certificate	Certificate in Public Relations	12	
+c684	Murang'a University of Technology	degree	Bachelor of Commerce	48	
+c685	Murang'a University of Technology	degree	Bachelor of Education (Arts)	48	
+c686	Murang'a University of Technology	degree	Bachelor of Technology Education	48	
+c687	Murang'a University of Technology	degree	Bachelor of Technology in Electrical and Electronic Engineering	48	
+c689	Murang'a University of Technology	diploma	Diploma in Information Technology	24	
+c919	Garissa University	degree	Bachelor of Education (Arts)	48	
+c920	Garissa University	degree	Bachelor of Education (Science)	48	
+c921	Garissa University	degree	Bachelor of Education (Early Childhood and Primary Education)	48	
+c922	Garissa University	degree	Bachelor of Arts in Geography	48	
+c923	Garissa University	degree	Bachelor of Arts in Community Development	48	
+c924	Garissa University	degree	Bachelor of Arts in Political Science and Public Administration	48	
+c925	Garissa University	degree	Bachelor of Arts in Arabic with Islamic Studies	48	
+c926	Garissa University	degree	Bachelor of Arts in Economics	48	
+c927	Garissa University	degree	Bachelor of Business Management	48	
+c928	Garissa University	degree	Bachelor of Science (Mathematics)	48	
+c929	Garissa University	degree	Bachelor of Science in Computer Science	48	
+c930	Tom Mboya University	degree	Bachelor of Commerce	48	
+c931	Tom Mboya University	degree	Bachelor of Laws (LLB)	48	
+c932	Tom Mboya University	degree	Bachelor of Education (Arts) with IT	48	
+c933	Tom Mboya University	degree	Bachelor of Science in Mathematical Sciences	48	
+c934	Kaimosi Friends University	degree	Bachelor of Education (Arts)	48	
+c935	Kaimosi Friends University	degree	Bachelor of Education (Science)	48	
+c936	Kaimosi Friends University	degree	Bachelor of Education (French)	48	
+c937	Kaimosi Friends University	degree	Bachelor of Arts in Social Work	48	
+c938	Kaimosi Friends University	degree	Bachelor of Arts in Criminology	48	
+c939	Kaimosi Friends University	degree	Bachelor of Science in Computer Science	48	
+c940	Kaimosi Friends University	degree	Bachelor of Science in Information Technology	48	
+c941	Kaimosi Friends University	degree	Bachelor of Science in Optometry and Vision Science	48	
+c942	Kaimosi Friends University	degree	Bachelor of Science in Nursing	48	
+c943	Kaimosi Friends University	degree	Bachelor of Clinical Medicine	48	
+c962	Kibabii University	degree	Bachelor of Science in Cooperative and Entrepreneurship Management	48	
+c963	Kibabii University	degree	Bachelor of Commerce	48	
+c964	Kibabii University	degree	Bachelor of Business Management	48	
+c965	Kibabii University	degree	Bachelor of Education (Arts)	48	
+c966	Kibabii University	degree	Bachelor of Education (Science)	48	
+c967	Kibabii University	degree	Bachelor of Education in Early Childhood Education	48	
+c968	Kibabii University	degree	Bachelor of Social Work	48	
+c969	Kibabii University	degree	Bachelor of Criminology and Criminal Justice	48	
+c970	Kibabii University	degree	Bachelor of Journalism and Mass Communication	48	
+c971	Kibabii University	degree	Bachelor of Science in Mathematics	48	
+c972	Kibabii University	degree	Bachelor of Science in Physics	48	
+c973	Kibabii University	degree	Bachelor of Science in Chemistry	48	
+c974	Kibabii University	degree	Bachelor of Science in Biology	48	
+c975	Kibabii University	degree	Bachelor of Science in Nursing (Direct Entry)	48	
+c976	Kibabii University	degree	Bachelor of Science in Environmental Conservation and Management	48	
+c977	Kibabii University	degree	Bachelor of Science in Renewable Energy and Bio-Fuels Technology	48	
+c978	University of Embu	degree	Bachelor of Science in Agriculture	48	
+c979	University of Embu	degree	Bachelor of Science in Horticulture	48	
+c980	University of Embu	degree	Bachelor of Science in Agricultural Biotechnology	48	
+c981	University of Embu	degree	Bachelor of Science in Animal Production	48	
+c982	University of Embu	degree	Bachelor of Science in Range Management	48	
+c983	University of Embu	degree	Bachelor of Science in Water Resource Management	48	
+c984	University of Embu	degree	Bachelor of Science in Management of Agro-Ecosystems and Environment	48	
+c985	University of Embu	degree	Bachelor of Science in Agriculture Education and Extension	48	
+c986	University of Embu	degree	Bachelor of Science in Computer Science	48	
+c987	University of Embu	degree	Bachelor of Science in Information Technology	48	
+c988	University of Embu	degree	Bachelor of Science in Physics	48	
+c989	University of Embu	degree	Bachelor of Science in Analytical Chemistry	48	
+c990	University of Embu	degree	Bachelor of Science in Industrial Chemistry	48	
+c991	University of Embu	degree	Bachelor of Science in Microbiology and Biotechnology	48	
+c992	University of Embu	degree	Bachelor of Science in Environmental Science	48	
+c993	University of Embu	degree	Bachelor of Science in Nursing	48	
+c994	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Science in Agribusiness Management	48	
+c995	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Arts in Development Policy Studies	48	
+c996	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Arts in Spatial Planning	48	
+c997	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Arts in Religious Studies	48	
+c998	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Business Administration	48	
+c999	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Business Administration with IT	48	
+c1000	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Education (Arts) with IT	48	
+c1001	Jaramogi Oginga Odinga University of Science and Technology (JOOUST)	degree	Bachelor of Education (Early Childhood Development)	48	
+c1002	Karatina University	degree	Bachelor of Science in Information Technology	48	
+c1003	Karatina University	degree	Bachelor of Science in Computer Science	48	
+c1004	Karatina University	degree	Bachelor of Science in Applied Statistics with Computing	48	
+c1005	Karatina University	degree	Bachelor of Science in Microbiology	48	
+c1006	Karatina University	degree	Bachelor of Science in Biochemistry	48	
+c1007	Karatina University	degree	Bachelor of Science in Electronics with Informatics	48	
+c1008	Karatina University	degree	Bachelor of Science in Analytical Chemistry	48	
+c1009	Karatina University	degree	Bachelor of Science in Health Systems Management	48	
+c1010	Karatina University	degree	Bachelor of Science in Nursing	48	
+c1011	Karatina University	degree	Bachelor of Arts in Political Science and Public Administration	48	
+c1012	Meru University of Science and Technology (MUST)	degree	Bachelor of Commerce	48	
+c1013	Meru University of Science and Technology (MUST)	degree	Bachelor of Business Information Technology	48	
+c1014	Meru University of Science and Technology (MUST)	degree	Bachelor of Purchasing and Supplies Management	48	
+c1015	Meru University of Science and Technology (MUST)	degree	Bachelor of Business Administration	48	
+c1016	Meru University of Science and Technology (MUST)	degree	Bachelor of Co-operative Management	48	
+c1017	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Economics	48	
+c1018	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Actuarial Science	48	
+c1019	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Animal Production	48	
+c1020	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Horticulture	48	
+c1021	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Crop Protection	48	
+c1022	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Computer Science	48	
+c1023	Meru University of Science and Technology (MUST)	degree	Bachelor of Science in Computer Technology	48	
+c1024	University of Eldoret	degree	Bachelor of Science in Agriculture	48	
+c1025	University of Eldoret	degree	Bachelor of Science in Horticulture	48	
+c1026	University of Eldoret	degree	Bachelor of Science in Food Science and Nutrition	48	
+c1027	University of Eldoret	degree	Bachelor of Science in Agricultural Economics	48	
+c1028	University of Eldoret	degree	Bachelor of Science in Apparel and Fashion Technology	48	
+c1029	University of Eldoret	degree	Bachelor of Science in Animal Science and Management	48	
+c1030	University of Eldoret	degree	Bachelor of Science in Agricultural Extension Education	48	
+c1031	University of Eldoret	degree	Bachelor of Science in Agricultural Biotechnology	48	
+c1032	University of Eldoret	degree	Bachelor of Commerce	48	
+c1033	University of Eldoret	degree	Bachelor of Tourism Management	48	
+c1034	University of Eldoret	degree	Bachelor of Hotel and Hospitality Management	48	
+c1035	University of Eldoret	degree	Bachelor of Arts in Economics	48	
+c1036	University of Eldoret	degree	Bachelor of Science in Project Planning and Management	48	
+c1037	Tharaka University	degree	Bachelor of Science in Computer Science	48	
+c1038	Tharaka University	degree	Bachelor of Science in Applied Computer Science	48	
+c1039	Tharaka University	degree	Bachelor of Commerce	48	
+c1040	Tharaka University	degree	Bachelor of Entrepreneurship and Enterprise Management	48	
+c1041	Tharaka University	degree	Bachelor of Education (Primary Option)	48	
+c1042	Tharaka University	degree	Bachelor of Education (Arts Education)	48	
+c1043	Tharaka University	degree	Bachelor of Education (Science Education)	48	
+c1044	Bomet University	degree	Bachelor of Science in Human Resource Management	48	
+c1045	Bomet University	degree	Bachelor of Science in Project Planning and Management	48	
+c1046	Alupe University	degree	Bachelor of Arts in Economics	48	
+c1047	Alupe University	degree	Bachelor of Hotel and Hospitality Management	48	
+c1048	Alupe University	degree	Bachelor of Science in Communication and Public Relations	48	
+c1049	Alupe University	degree	Bachelor of Education (Arts)	48	
+c1201	Machakos University	degree	Bachelor of Science in Statistics and Programming	48	
+c1202	Machakos University	degree	Bachelor of Science in Mathematics and Computer Science	48	
+c1203	Machakos University	degree	Bachelor of Science in Agricultural Education and Extension	48	
+c1204	Machakos University	degree	Bachelor of Environmental Studies (Community Resource Conservation)	48	
+c1205	Machakos University	degree	Bachelor of Environmental Studies (Community Development)	48	
+c1206	Machakos University	degree	Bachelor of Economics and Finance	48	
+c1207	Machakos University	degree	Bachelor of Commerce	48	
+c1208	Machakos University	degree	Bachelor of Science in Biology	48	
+c1214	Taita Taveta University	degree	Bachelor of Science in Mining Engineering	60	
+c1215	Taita Taveta University	degree	Bachelor of Science in Mineral Processing	48	
+c1216	Taita Taveta University	degree	Bachelor of Science in Computer Science	48	
+c1217	Taita Taveta University	degree	Bachelor of Commerce	48	
+c1218	Taita Taveta University	degree	Bachelor of Science in Environmental Science	48	
+c1231	Tom Mboya University	degree	Bachelor of Education (Science) with IT	48	
+c1266	Bomet University	degree	Bachelor of Science in Agricultural Extension and Education	48	
+c1267	Bomet University	degree	Bachelor of Science in Agricultural Economics and Resource Management	48	
+c1268	Bomet University	degree	Bachelor of Business Management	48	
+c1269	Bomet University	degree	Bachelor of Education (Arts)	48	
+c1270	Bomet University	degree	Bachelor of Education (Business Studies)	48	
+c1271	Bomet University	degree	Bachelor of Education (Arts) with Special Needs Education	48	
+c1272	Bomet University	degree	Bachelor of Education (Arts) with Guidance and Counselling	48	
+c1273	Bomet University	degree	Bachelor of Science with Education	48	
+c1274	Alupe University	degree	Bachelor of Science in Computer Science	48	
+c1275	Alupe University	degree	Bachelor of Science in Applied Statistics with Computing	48	
+c1276	Alupe University	degree	Bachelor of Science in Microbiology	48	
+c1277	Alupe University	degree	Bachelor of Science in Parasitology	48	
+c1318	Murang'a University of Technology	degree	Bachelor of Education (Science)	48	
+c1319	Murang'a University of Technology	degree	Bachelor of Science (General)	48	
+c1333	Tom Mboya University	degree	Bachelor of Education (Special Needs Education) with IT	48	
+c1379	Tom Mboya University	degree	Bachelor of Science (Horticulture with IT)	48	
+c1380	Tom Mboya University	degree	Bachelor of Science (Agribusiness Management with IT)	48	
+c1381	Tom Mboya University	degree	Bachelor of Science (Agronomy with IT)	48	
+c1382	Tom Mboya University	degree	Bachelor of Science (Agricultural Economics with IT)	48	
+c1383	Tom Mboya University	degree	Bachelor of Science (Agricultural Education and Extension with IT)	48	
+c1464	Tharaka University	degree	Bachelor of Science in Actuarial Science	48	
+c1465	Tharaka University	degree	Bachelor of Science in Information Technology	48	
+c1466	Tharaka University	degree	Bachelor of Science in Medical Microbiology	48	
+c1467	Tharaka University	degree	Bachelor of Science in Environmental Science	48	
+c1468	Tharaka University	degree	Bachelor of Science in Ecotourism	48	
+c1469	University of Kabianga	degree	Bachelor of Science in Agriculture	48	
+c1470	University of Kabianga	degree	Bachelor of Science in Agricultural Economics and Resource Management	48	
+c1471	University of Kabianga	degree	Bachelor of Science in Agricultural Education and Extension	48	
+c1472	University of Kabianga	degree	Bachelor of Science in Forestry	48	
+c1473	University of Kabianga	degree	Bachelor of Science in Horticulture	48	
+c1478	Rongo University	degree	Bachelor of Science in Agriculture	48	
+c1479	Rongo University	degree	Bachelor of Science in Horticulture	48	
+c1480	Rongo University	diploma	Diploma in Agriculture		
+c1481	Rongo University	diploma	Diploma in Horticulture		
+c1503	Rongo University	degree	Bachelor of Science in Agribusiness Management	48	
+c1519	University of Embu	degree	Bachelor of Science in Cyber Security	48	
+c1553	Tom Mboya University	degree	Bachelor of Science (Actuarial Science with IT)	48	
+c1554	Tom Mboya University	degree	Bachelor of Science (Basic Science with IT)	48	
+c1560	Tharaka University	degree	Bachelor of Science in Applied Statistics	48	
+c1565	Murang'a University of Technology	degree	Bachelor of Science in Software Engineering	48	
+c1566	Murang'a University of Technology	degree	Bachelor of Science in Medical Laboratory Science	48	
+c1567	Murang'a University of Technology	degree	Bachelor of Science in Criminology and Security Studies	48	
+c1570	Koitaleel Samoei University College	degree	Bachelor of Science (Physics)	48	
+c1571	Koitaleel Samoei University College	degree	Bachelor of Science (Chemistry)	48	
+c1572	Koitaleel Samoei University College	degree	Bachelor of Science (Finance)	48	
+c1573	Koitaleel Samoei University College	degree	Bachelor of Science in Agribusiness Management	48	
+c1574	Koitaleel Samoei University College	degree	Bachelor of Economics and Statistics	48	
+c1575	Koitaleel Samoei University College	degree	Bachelor of Education (Arts)	48	

@@ -1,0 +1,149 @@
+id	institution	level	programme	duration_months	note
+c190	Maralal Vocational Training Centre	artisan	Grade III-I Motor Vehicle Mechanics	12	
+c191	Maralal Vocational Training Centre	artisan	Grade III-I Carpentry and Joinery	12	
+c192	Maralal Vocational Training Centre	artisan	Grade III-I Plumbing	12	
+c193	Maralal Vocational Training Centre	artisan	Grade III-I Masonry	12	
+c194	Maralal Vocational Training Centre	artisan	Grade III-I Welding and Fabrication	12	
+c195	Maralal Vocational Training Centre	artisan	Grade III-I Motor Vehicle Electrical	12	
+c196	Maralal Vocational Training Centre	artisan	Grade III-I Dressmaking and Tailoring	12	
+c246	Kitale Vocational Training Centre	artisan	NVCET in Appropriate Carpentry and Joinery (KNEC)	24	
+c247	Kitale Vocational Training Centre	artisan	Trade Test in Welding and Fabrication (NITA)	24	
+c248	Kitale Vocational Training Centre	artisan	NVCET in Metal Processing Technology (KNEC)	24	
+c249	Kitale Vocational Training Centre	artisan	NVCET in Fashion Design and Garment Making (KNEC)	24	
+c250	Kitale Vocational Training Centre	artisan	Trade Test in Tailoring and Dressmaking (NITA)	24	
+c251	Kitale Vocational Training Centre	artisan	NVCET in Hairdressing and Beauty Therapy Technology (KNEC)	24	
+c252	Kitale Vocational Training Centre	artisan	Trade Test in Hairdressing and Beauty Therapy Technology (NITA)	24	
+c281	Kitale Vocational Training Centre	certificate	Certificate in Office Administration (CDACC Level 5)	12	has_reported_figure
+c287	Kitale Vocational Training Centre	certificate	Certificate in Store Keeping (CDACC Level 5)	12	has_reported_figure
+c289	Maralal Vocational Training Centre	certificate	Certificate in Store Keeping (CDACC Level 5)	12	has_reported_figure
+c298	Kitale Vocational Training Centre	certificate	Certificate in Information Communication Technology (CDACC Level 5)	12	has_reported_figure
+c300	Maralal Vocational Training Centre	certificate	Certificate in Information Communication Technology (CDACC Level 5)	12	has_reported_figure
+c325	East African School of Aviation (EASA)	diploma	Diploma in Aeronautical Engineering	36	has_reported_figure
+c326	East African School of Aviation (EASA)	diploma	Diploma in Aircraft Maintenance Engineering	36	has_reported_figure
+c327	East African School of Aviation (EASA)	diploma	Diploma in Air Cargo Management	24	has_reported_figure
+c328	East African School of Aviation (EASA)	diploma	Diploma in Flight Operations and Dispatch	18	has_reported_figure
+c329	East African School of Aviation (EASA)	certificate	Certificate in Aviation Security	12	has_reported_figure
+c330	East African School of Aviation (EASA)	certificate	IATA Diploma in Travel and Tourism	12	has_reported_figure
+c333	Morendat Institute of Oil and Gas (MIOG)	diploma	Diploma in Oil and Gas Economics	24	has_reported_figure
+c334	Morendat Institute of Oil and Gas (MIOG)	certificate	Certificate in Pipeline Operations Technician	12	has_reported_figure
+c335	Morendat Institute of Oil and Gas (MIOG)	certificate	Certificate in Pipeline Maintenance Technician	12	has_reported_figure
+c336	Morendat Institute of Oil and Gas (MIOG)	certificate	Certificate in Pipeline Instrumentation and Control Technician	12	has_reported_figure
+c337	Morendat Institute of Oil and Gas (MIOG)	certificate	Certificate in Pipeline Fire and Safety Officer	12	has_reported_figure
+c338	Morendat Institute of Oil and Gas (MIOG)	certificate	Certificate in Pipeline Laboratory Technologist	12	has_reported_figure
+c344	Kenya Water Institute (KEWI) — Nairobi	certificate	Certificate in Water Technology	12	has_reported_figure
+c346	Kenya Water Institute (KEWI) — Kisumu Campus	certificate	Certificate in Water Technology	12	has_reported_figure
+c347	Railway Training Institute (RTI)	diploma	Diploma in Railway Engineering		has_reported_figure
+c348	Railway Training Institute (RTI)	diploma	Diploma in Transport and Logistics Management		has_reported_figure
+c349	Railway Training Institute (RTI)	certificate	Certificate in Railway Operations		has_reported_figure
+c368	East African School of Aviation (EASA)	diploma	Diploma in Air Traffic Services (Air Traffic Control)	24	has_reported_figure
+c369	East African School of Aviation (EASA)	diploma	Diploma in Communications, NAVAIDS and Surveillance Engineering	24	has_reported_figure
+c370	East African School of Aviation (EASA)	certificate	Certificate in Aeronautical Information Services	12	has_reported_figure
+c371	East African School of Aviation (EASA)	certificate	Certificate in Aeronautical Communication Operations	12	has_reported_figure
+c372	East African School of Aviation (EASA)	certificate	Certificate in Airport Operations	12	has_reported_figure
+c373	East African School of Aviation (EASA)	certificate	Certificate in Air Passenger Handling	6	has_reported_figure
+c374	East African School of Aviation (EASA)	certificate	Certificate in Aviation Safety Management Systems	6	has_reported_figure
+c391	Bukura Agricultural College	diploma	Diploma in Agriculture and Biotechnology	30	has_reported_figure
+c392	Bukura Agricultural College	diploma	Diploma in Horticulture	30	has_reported_figure
+c393	Bukura Agricultural College	diploma	Diploma in Animal Production and Health Management		has_reported_figure
+c394	Bukura Agricultural College	diploma	Diploma in Agricultural Irrigation and Drainage Engineering	30	has_reported_figure
+c395	Bukura Agricultural College	diploma	Diploma in Agribusiness Management and Marketing	30	has_reported_figure
+c396	Bukura Agricultural College	diploma	Diploma in Food Science and Nutrition	30	has_reported_figure
+c397	Bukura Agricultural College	diploma	Diploma in Agricultural Education and Extension	30	has_reported_figure
+c408	Livestock Training Institute, Wajir (Griftu)	diploma	Diploma in Range Management	24	
+c409	Livestock Training Institute, Wajir (Griftu)	certificate	Certificate in Leather Technology	12	
+c410	Livestock Training Institute, Wajir (Griftu)	certificate	Certificate in Livestock Products Value Addition	12	
+c411	Livestock Training Institute, Wajir (Griftu)	certificate	Certificate in Environment and Disaster Management	12	
+c412	Kenya School of Agriculture — Wambugu Campus	diploma	Diploma in General Agriculture	36	
+c413	Kenya School of Agriculture — Wambugu Campus	certificate	Craft Certificate in General Agriculture		
+c414	Kenya School of Agriculture — Ugenya Campus	diploma	Diploma in General Agriculture	36	
+c415	Kenya School of Agriculture — Ugenya Campus	certificate	Craft Certificate in General Agriculture		
+c416	Kenya School of Agriculture — Pap Konam Campus	diploma	Diploma in General Agriculture	36	
+c417	Kenya School of Agriculture — Pap Konam Campus	certificate	Craft Certificate in General Agriculture		
+c418	Kenya School of Agriculture — Ainabkoi Campus	diploma	Diploma in General Agriculture	36	
+c419	Kenya School of Agriculture — Ainabkoi Campus	certificate	Craft Certificate in General Agriculture		
+c527	Kenya School of Law	diploma	Diploma in Law (Paralegal Studies)	24	
+c696	Animal Health and Industry Training Institute (AHITI) — Nyahururu	diploma	Diploma in Animal Health and Production		has_reported_figure
+c697	Livestock Training Institute, Wajir (Griftu)	certificate	Certificate in Animal Health and Range Management	24	
+c698	Livestock Training Institute, Wajir (Griftu)	diploma	Diploma in Animal Health and Range Management		has_reported_figure
+c699	Meat Training Institute (MTI), Athi River	certificate	Certificate in Meat Inspection	12	has_reported_figure
+c700	Meat Training Institute (MTI), Athi River	certificate	Certificate in Meat Processing	12	
+c701	Meat Training Institute (MTI), Athi River	certificate	Certificate in Meat-based Products Processing	12	
+c703	Meat Training Institute (MTI), Athi River	certificate	Certificate in Abattoir Operation	12	
+c708	Ebukanga Technical and Vocational College	artisan	Artisan in General Fitting		
+c709	Kakrao Technical and Vocational College	artisan	Grade III-I Masonry		
+c710	Kakrao Technical and Vocational College	artisan	Grade III-I Arc Welding		
+c1325	Kenya Wildlife Service Training Institute (KWSTI)	diploma	Diploma in Wildlife Management	18	
+c1326	Kenya Wildlife Service Training Institute (KWSTI)	diploma	Diploma in Fisheries and Aquatic Science	18	
+c1327	Kenya Wildlife Service Training Institute (KWSTI)	diploma	Diploma in Environmental Management	18	
+c1328	Kenya Wildlife Service Training Institute (KWSTI)	diploma	Diploma in Tourism and Hospitality	18	
+c1329	Kenya Wildlife Service Training Institute (KWSTI)	certificate	Certificate in Aquaculture	9	
+c1337	Kenya Forestry College (KFC) — Londiani	diploma	Diploma in Forestry	24	has_reported_figure
+c1338	Kenya Forestry College (KFC) — Londiani	certificate	Certificate in Forestry	12	
+c1339	Kenya Forestry College (KFC) — Londiani	certificate	Certificate in Apiculture Management	12	
+c1340	Kenya Forestry College (KFC) — Londiani	diploma	Diploma in Environmental Management		
+c1341	Kenya Forestry College (KFC) — Londiani	diploma	Diploma in Wood Science and Technology		
+c1342	Kenya Forestry College (KFC) — Londiani	diploma	Diploma in Bamboo Technology		
+c1349	Kenya School of Law	certificate	Certified Secretaries (CS)		
+c1351	Kenya Institute of Special Education (KISE)	short_course	Certificate in Kenyan Sign Language	3	has_reported_figure
+c1352	Kenya Institute of Special Education (KISE)	short_course	Certificate in Braille Proficiency		
+c1353	Kenya Institute of Surveying and Mapping (KISM)	diploma	Diploma in Land Surveying	36	
+c1354	Kenya Institute of Surveying and Mapping (KISM)	certificate	Certificate in Land Surveying	24	
+c1355	Kenya Institute of Surveying and Mapping (KISM)	diploma	Diploma in Cartography	36	
+c1356	Kenya Institute of Surveying and Mapping (KISM)	diploma	Diploma in Map Reproduction and Printing	36	
+c1357	Kenya Institute of Surveying and Mapping (KISM)	certificate	Certificate in Printing Technology	24	
+c1358	Institute for Meteorological Training and Research (IMTR)	short_course	Basic Meteorological Technicians Course	3	
+c1359	Railway Training Institute (RTI)	diploma	Diploma in Civil Engineering		
+c1360	Railway Training Institute (RTI)	diploma	Diploma in Building Technology		
+c1364	Kenya School of Agriculture — Songa Mbele (Thika) Campus	diploma	Diploma in General Agriculture	36	
+c1365	Kenya School of Agriculture — Songa Mbele (Thika) Campus	certificate	Craft Certificate in General Agriculture		
+c1369	Bunyala Technical and Vocational College	short_course	Tractor Operator Course	3	
+c1373	Jeremiah Nyagah National Polytechnic	diploma	Diploma in Food and Beverage Production		
+c1374	Jeremiah Nyagah National Polytechnic	certificate	Craft Certificate in Food and Beverage Production and Service		
+c1375	Jeremiah Nyagah National Polytechnic	certificate	Craft Certificate in Electrical Engineering (Instrumentation)		
+c1376	Jeremiah Nyagah National Polytechnic	certificate	Certificate in Motor Vehicle Mechanics		
+c1377	Jeremiah Nyagah National Polytechnic	artisan	Accommodation Operation Level 4		
+c1378	Jeremiah Nyagah National Polytechnic	artisan	Baking Level 3		
+c1389	Bungoma North Technical and Vocational College	artisan	Artisan Certificate in General Agriculture		
+c1390	Bungoma North Technical and Vocational College	artisan	Artisan Certificate in Welding and Fabrication		
+c1391	Bungoma North Technical and Vocational College	certificate	Certificate in General Agriculture		
+c1392	Bungoma North Technical and Vocational College	diploma	Diploma in Social Work and Community Development		
+c1393	Bungoma North Technical and Vocational College	diploma	Diploma in Supply Chain Management		
+c1418	Kenya Medical Training College (KMTC) — Nairobi Campus	diploma	Diploma in Speech and Language Therapy		
+c1420	Bandari Maritime Academy	certificate	Craft Certificate in Nautical Science	24	
+c1421	Bandari Maritime Academy	diploma	Diploma in Nautical Science	36	has_reported_figure
+c1422	Bandari Maritime Academy	diploma	Diploma in Maritime Transport Logistics		has_reported_figure
+c1423	Bandari Maritime Academy	certificate	Certificate in Marine Engineering		has_reported_figure
+c1426	Kenya Medical Training College (KMTC) — Nairobi Campus	diploma	Diploma in Mortuary Science		
+c1427	Kenya Utalii College	certificate	Certificate in Pastry and Bakery		
+c1433	Kisumu National Polytechnic	short_course	NTSA Driving Instructor Training		has_reported_figure
+c1441	Kenya Medical Training College (KMTC) — Sigowet Campus	certificate	Certificate in Orthopaedic Plaster Technology		has_reported_figure
+c1453	Kinango Technical and Vocational College	diploma	Diploma in Information Communication Technology		has_reported_figure
+c1454	Ebukanga Technical and Vocational College	diploma	Diploma in Information Communication Technology		has_reported_figure
+c1455	Ebukanga Technical and Vocational College	diploma	Diploma in Electrical and Electronics Engineering (Power Option)		has_reported_figure
+c1456	Bumbe Technical Training Institute	diploma	Diploma in Automotive Engineering		
+c1457	Kaiboi National Polytechnic	diploma	Diploma in Information Communication Technology		has_reported_figure
+c1458	Kakrao Technical and Vocational College	artisan	Electrical Installation Level 4 (CBET)		
+c1463	Thika Technical Training Institute	diploma	Diploma in Automotive Engineering		has_reported_figure
+c1483	Animal Health and Industry Training Institute (AHITI) — Ndomba	certificate	Certificate in Animal Health and Production		has_reported_figure
+c1484	Animal Health and Industry Training Institute (AHITI) — Ndomba	diploma	Diploma in Animal Health and Production		
+c1485	Animal Health and Industry Training Institute (AHITI) — Kabete	certificate	Certificate in Animal Health and Production		has_reported_figure
+c1486	Animal Health and Industry Training Institute (AHITI) — Kabete	diploma	Diploma in Animal Health and Production		
+c1487	Kenya School of Agriculture — Nakuru Campus	diploma	Diploma in General Agriculture	36	
+c1488	Kenya School of Agriculture — Nakuru Campus	certificate	Craft Certificate in General Agriculture		
+c1490	Chuka Technical and Vocational College	artisan	Artisan Certificate in Electrical Installation Level 4 (CDACC)		
+c1495	Laikipia East Technical and Vocational College	artisan	Artisan Certificate in Electrical Installation		
+c1496	Merti Technical and Vocational College	artisan	Artisan Certificate in Electrical Installation		
+c1497	Kibwezi West Technical and Vocational College	artisan	Artisan in Electrical Installation		
+c1498	Kibwezi West Technical and Vocational College	artisan	Artisan in Plumbing		
+c1499	Iten Vocational Training Centre	artisan	Artisan in Plumbing (KNEC)		
+c1500	Tana River Technical and Vocational College	artisan	Artisan in Electrical Installation		
+c1501	Tana River Technical and Vocational College	artisan	Artisan in General Agriculture		
+c1502	Wajir Vocational Training Centre	artisan	Grade III-I Masonry (NITA)		
+c1506	Chuka Technical and Vocational College	artisan	Artisan in Carpentry and Joinery		
+c1507	Chuka Technical and Vocational College	artisan	Artisan Certificate in Motor Vehicle Mechanics		
+c1508	Lamu East Technical and Vocational College	certificate	Certificate in Food Production		
+c1509	Lamu East Technical and Vocational College	certificate	Certificate in Hairdressing		
+c1510	Lamu East Technical and Vocational College	certificate	Certificate in Food and Beverage Sales and Service		
+c1557	Animal Health and Industry Training Institute (AHITI) — Kabete	diploma	Diploma in Leather Technology	30	has_reported_figure
+c1558	Animal Health and Industry Training Institute (AHITI) — Kabete	certificate	Certificate in Footwear Design and Technology	12	has_reported_figure
+c1559	Animal Health and Industry Training Institute (AHITI) — Kabete	diploma	Diploma in Animal Health and Range Management	30	has_reported_figure

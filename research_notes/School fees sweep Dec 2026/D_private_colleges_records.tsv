@@ -1,0 +1,76 @@
+id	institution	level	programme	duration_months	note
+c067	Nairobi Institute of Business Studies (NIBS)	diploma	Diploma in Business Management	24	
+c068	Kenya Institute of Management (KIM)	certificate	Certified Public Accountant (CPA) Foundation	12	
+c069	Kenya Institute of Management (KIM)	diploma	Diploma in Project Management	12	
+c197	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Masonry	24	
+c198	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Carpentry and Joinery	24	
+c199	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Motor Vehicle Mechanic	24	
+c200	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Electrical Wireman	24	
+c201	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Fitting and Welding	24	
+c202	Don Bosco Boys Technical Training Centre	artisan	Grade III-I Tailoring	24	
+c203	Christian Industrial Training Centre (CITC) Nairobi	artisan	Artisan Certificate in Carpentry and Joinery	12	
+c204	Christian Industrial Training Centre (CITC) Nairobi	artisan	Artisan Certificate in Welding and Fabrication	12	
+c205	Christian Industrial Training Centre (CITC) Nairobi	artisan	Artisan Certificate in Electrical Installation	12	
+c206	Christian Industrial Training Centre (CITC) Nairobi	artisan	Artisan Certificate in Plumbing	12	
+c207	Christian Industrial Training Centre (CITC) Mombasa	artisan	Artisan in Electrical Installation	12	
+c208	Christian Industrial Training Centre (CITC) Mombasa	artisan	Artisan in Motor Vehicle Mechanics	12	
+c209	Christian Industrial Training Centre (CITC) Mombasa	artisan	Grade III-I Electrical Wireman	15	
+c210	Christian Industrial Training Centre (CITC) Mombasa	artisan	Grade III-I Garment Making	15	
+c211	Christian Industrial Training Centre (CITC) Mombasa	artisan	Grade III Welding	12	
+c212	Christian Industrial Training Centre (CITC) Mombasa	artisan	Grade III Hairdressing and Beauty Therapy	12	
+c213	YMCA National Training Institute, Shauri Moyo	artisan	Trade Test in Plumber Pipe Fitter	12	
+c214	YMCA National Training Institute, Shauri Moyo	artisan	Trade Test in Motor Vehicle Mechanics	12	
+c215	YMCA National Training Institute, Shauri Moyo	artisan	Trade Test in Electric Welding	12	
+c216	YMCA National Training Institute, Shauri Moyo	artisan	Trade Test in Hairdressing and Beauty	12	
+c217	St. Kizito Vocational Training Institute	artisan	Artisan in Carpentry and Joinery	24	
+c218	St. Kizito Vocational Training Institute	artisan	Artisan in Plumbing	24	
+c219	St. Kizito Vocational Training Institute	artisan	Artisan in Electrical Installation	24	
+c220	St. Kizito Vocational Training Institute	artisan	Artisan in Automotive Engineering	24	
+c221	St. Kizito Vocational Training Institute	artisan	Artisan in Computer Studies	12	
+c253	Kilifi Saidia College	artisan	Trade Test Grade III in Carpentry and Joinery (NITA)	12	
+c254	Kilifi Saidia College	artisan	Trade Test Grade III in Tailoring and Dressmaking (NITA)	12	
+c361	Kenya Airways Pride Centre	diploma	Diploma in Cabin Crew Operations	12	
+c362	Kenya Airways Pride Centre	certificate	Certificate in Passenger Service and Ground Handling	6	
+c363	Kenya Airways Pride Centre	certificate	Certificate in Flight Dispatch	12	
+c364	Kenya Airways Pride Centre	certificate	Certificate in Aviation Security (AVSEC)	6	
+c367	Kenya Red Cross Training Institute	certificate	Certificate in Emergency Medical Technician (Paramedic)		
+c375	Harmonics Air Centre	diploma	Diploma in Aircraft Maintenance Engineering	30	
+c399	Baraka Agricultural College	diploma	Diploma in Sustainable Agriculture and Rural Development (CDACC Level 6)	24	
+c400	Baraka Agricultural College	diploma	Diploma in Animal Production (CDACC Level 6)	24	
+c401	Baraka Agricultural College	diploma	Diploma in Agriculture and Extension (CDACC Level 6)	24	
+c402	Baraka Agricultural College	certificate	Certificate in Agriculture and Community Development (CDACC Level 5)	12	
+c431	College of Insurance	certificate	Certificate of Proficiency in Insurance (COP)	6	
+c432	College of Insurance	certificate	Craft Course in Insurance (CCI)	12	
+c502	Sagana Technical Training Institute	artisan	Artisan in Electrical Installation	12	
+c503	Sagana Technical Training Institute	artisan	Artisan in Motor Vehicle Mechanics	12	
+c504	Sagana Technical Training Institute	artisan	Artisan in Welding and Fabrication	12	
+c505	Sagana Technical Training Institute	artisan	Artisan in Carpentry and Joinery	12	
+c506	Sagana Technical Training Institute	artisan	Artisan in Masonry	12	
+c1084	AIC Kijabe College of Health Sciences	diploma	Diploma in Kenya Registered Community Health Nursing (KRCHN)	42	has_reported_figure
+c1085	Tenwek Hospital College of Health Sciences	diploma	Diploma in Kenya Registered Community Health Nursing (KRCHN)	42	has_reported_figure
+c1086	Tenwek Hospital College of Health Sciences	diploma	Diploma in Clinical Medicine and Surgery		has_reported_figure
+c1087	Clive Irvine College of Health Sciences (PCEA Chogoria)	diploma	Diploma in Kenya Registered Community Health Nursing (KRCHN)	36	has_reported_figure
+c1088	Methodist College of Health Sciences, Maua	diploma	Diploma in Kenya Registered Community Health Nursing (KRCHN)	36	has_reported_figure
+c1089	PCEA Kikuyu Hospital School of Nursing	diploma	Diploma in Community Health Nursing	36	has_reported_figure
+c1090	Catherine McAuley Nursing School (The Mater Hospital)	diploma	Diploma in Kenya Registered Nursing (KRN)	36	has_reported_figure
+c1283	Christian Industrial Training Centre (CITC) Mombasa	artisan	Grade III-I Motor Vehicle Mechanics		
+c1320	Manna Bible Institute and School of Missions	certificate	Certificate in Bible and Theology		
+c1321	Manna Bible Institute and School of Missions	diploma	Diploma in Bible and Theology		
+c1322	Manna Bible Institute and School of Missions	diploma	Advanced Diploma in Bible and Theology		
+c1323	Moffat Bible College	certificate	Certificate in Bible and Theology	12	
+c1324	Moffat Bible College	diploma	Diploma in Bible	36	
+c1346	Carlile College (Church Army Africa)	certificate	Certificate in Christian Mission		
+c1424	Drone Space	short_course	Remote Pilot Licence (RPL) training - drones		
+c1432	Africa Digital Media Institute (ADMI)	diploma	Diploma in Animation and Motion Graphics		has_reported_figure
+c1449	AIC Kijabe College of Health Sciences	diploma	Diploma in Clinical Medicine and Surgery		has_reported_figure
+c1450	College of Insurance	diploma	Diploma in Insurance		has_reported_figure
+c1451	Thika School of Medical and Health Sciences (TSMHS)	diploma	Diploma in Nutrition and Dietetics		has_reported_figure
+c1452	Thika School of Medical and Health Sciences (TSMHS)	diploma	Diploma in Medical Laboratory Sciences		has_reported_figure
+c1511	Africa Digital Media Institute (ADMI)	diploma	Diploma in Music Production		has_reported_figure
+c1512	Africa Digital Media Institute (ADMI)	diploma	Diploma in Film and Television Production	24	has_reported_figure
+c1513	Africa Digital Media Institute (ADMI)	diploma	Diploma in Sound Engineering	24	has_reported_figure
+c1514	Africa Digital Media Institute (ADMI)	diploma	Diploma in Graphic Design	24	has_reported_figure
+c1561	Kenya Baptist Theological College	diploma	Diploma of Theology in Pastoral Ministry	24	
+c1562	Kenya Baptist Theological College	diploma	Diploma of Theology in Chaplaincy	24	
+c1563	Kenya Baptist Theological College	diploma	Diploma of Theology in Christian Worship	24	
+c1564	Kenya Baptist Theological College	diploma	Diploma of Theology in Children and Youth Ministry	24	

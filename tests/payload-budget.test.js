@@ -218,7 +218,10 @@ test('catalogue records do not get fatter as the catalogue grows', () => {
      guard wants enough room to tell a regression from a normal day. */
   /* Lowered 900 -> 870 on 27 November 2026 after repository-history sentences
      were cut from ~350 notes (mean 861 -> 819); the 50-character band stays. */
-  const MEAN_NOTE = 870;
+  /* Raised 870 -> 900 on 19 December 2026 for the school-fees sweep: 294 cards gained a
+   * sourced FEE FOUND line (source, date, period), new information rather than a
+   * repeated sentence. The template was trimmed first. */
+  const MEAN_NOTE = 900;
   const mean = COURSES.reduce((n, c) => n + c.verification_note.length, 0) / COURSES.length;
   assert.ok(mean <= MEAN_NOTE,
     `the mean verification note is ${mean.toFixed(0)} characters, over the ${MEAN_NOTE} `
@@ -236,7 +239,9 @@ test('catalogue records do not get fatter as the catalogue grows', () => {
      county and vocabulary the file has never seen, which the simulation above
      establishes is the expensive kind and is exactly the coverage this project
      values. A backstop wants room to tell a regression from a good day. */
-  const PER_COURSE = 145;
+  /* 145 -> 155 on 19 December 2026: the school-fees sweep added 294 sourced FEE FOUND
+   * lines (147.8 B/course) with both properties above holding, so it is novel text. */
+  const PER_COURSE = 155;
   const bytes = gz('data/courses.js');
   const per = bytes / COURSES.length;
   assert.ok(per <= PER_COURSE,

@@ -1,0 +1,283 @@
+id	institution	level	programme	duration_months	note
+c001	Pan Africa Christian University (PAC)	diploma	Diploma in Counselling Psychology	24	
+c011	KCA University	diploma	Diploma in Sales and Marketing	18	has_reported_figure
+c013	Strathmore University	degree	Bachelor of Commerce (Marketing option)	48	
+c015	KCA University	certificate	Certificate in E-commerce and Digital Business	9	has_reported_figure
+c020	KCA University	certificate	Certificate in Cybersecurity Fundamentals	9	has_reported_figure
+c021	KCA University	diploma	Diploma in Human Resource Management	24	has_reported_figure
+c025	KCA University	diploma	Diploma in Accountancy (CPA pathway)	24	has_reported_figure
+c042	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Data Science	48	has_reported_figure
+c044	Kenya Methodist University (KeMU)	degree	Bachelor of Commerce (Accounting)	48	has_reported_figure
+c049	Daystar University	degree	Bachelor of Arts in Communication and Public Relations	48	has_reported_figure
+c052	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c066	Zetech University	degree	Bachelor of Science in Information Technology	48	has_reported_figure
+c070	Riara University	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c071	St Paul's University	degree	Bachelor of Theology and Community Leadership	48	
+c072	Kabarak University	degree	Bachelor of Science in Nursing	48	
+c073	Africa Nazarene University (ANU)	degree	Bachelor of Arts in Mass Communication	48	has_reported_figure
+c365	Amref International University (AMIU)	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c366	Amref International University (AMIU)	diploma	Diploma in Community Health and Development	24	has_reported_figure
+c423	Umma University	degree	Bachelor of Science in Nursing	60	has_reported_figure
+c424	Umma University	degree	Bachelor of Business Management	48	has_reported_figure
+c425	Uzima University	diploma	Diploma in Clinical Medicine	36	
+c426	Uzima University	degree	Bachelor of Science in Nursing	48	
+c427	Uzima University	degree	Bachelor of Science in Clinical Medicine and Community Health	60	
+c512	Mount Kenya University	degree	Bachelor of Science in Information Technology	48	has_reported_figure
+c513	Mount Kenya University	degree	Bachelor of Commerce	48	has_reported_figure
+c514	Mount Kenya University	degree	Bachelor of Business Information Technology	48	has_reported_figure
+c515	Mount Kenya University	degree	Bachelor of Science in Public Health	48	has_reported_figure
+c516	Gretsa University	degree	Bachelor of Commerce	48	has_reported_figure
+c517	Gretsa University	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c518	Gretsa University	degree	Bachelor of Science in Hospitality Management	48	has_reported_figure
+c519	Gretsa University	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c520	Zetech University	degree	Bachelor of Business Administration and Management	48	has_reported_figure
+c521	Zetech University	degree	Bachelor of Purchasing and Supply Chain Management	48	has_reported_figure
+c522	Zetech University	degree	Bachelor of International Relations and Diplomacy	48	has_reported_figure
+c523	Zetech University	degree	Bachelor of Science in Software Engineering	48	has_reported_figure
+c524	Riara University	degree	Bachelor of Computer Science	48	
+c525	Riara University	degree	Bachelor of Business Administration	48	has_reported_figure
+c526	Riara University	degree	Bachelor of Education (Arts)	48	
+c528	Strathmore University	degree	Bachelor of Science in Hospitality Management	48	
+c529	University of Eastern Africa, Baraton	degree	Bachelor of Education (Science)	48	
+c530	Great Lakes University of Kisumu	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c531	Great Lakes University of Kisumu	degree	Bachelor of Clinical Medicine and Community Health	48	has_reported_figure
+c532	Great Lakes University of Kisumu	degree	Bachelor of Community Health and Development	48	has_reported_figure
+c533	Kenya Highlands University	degree	Bachelor of Business Management	48	has_reported_figure
+c534	Kenya Highlands University	degree	Bachelor of Library and Information Science	48	has_reported_figure
+c535	Kenya Highlands University	degree	Bachelor of Theology	48	has_reported_figure
+c536	Scott Christian University	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c537	Scott Christian University	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c644	Kabarak University	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c645	Kabarak University	diploma	Diploma in Law	24	
+c647	Kabarak University	degree	Bachelor of Science in Computer Science	48	
+c648	Kabarak University	degree	Bachelor of Science in Information Technology	48	
+c649	Kabarak University	degree	Bachelor of Science in Telecommunications	48	
+c653	Kabarak University	degree	Bachelor of Science in Environmental Science	48	
+c654	Kabarak University	degree	Bachelor of Science in Clinical Medicine	48	
+c655	Kabarak University	degree	Bachelor of Theology	48	
+c712	Management University of Africa (MUA)	degree	Bachelor of Commerce	48	has_reported_figure
+c713	Management University of Africa (MUA)	degree	Bachelor of Management and Leadership	48	has_reported_figure
+c714	Management University of Africa (MUA)	degree	Bachelor of Business Information Technology	48	has_reported_figure
+c715	Management University of Africa (MUA)	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c716	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Science in Computer Science	48	
+c717	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Business and Information Technology	48	
+c718	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Science in Business Administration	48	
+c719	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Economics and Finance	48	
+c720	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Procurement and Supplies Management	48	
+c721	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Community Development	48	
+c722	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Science in Hospitality Management	48	
+c723	Tangaza University	degree	Bachelor of Arts in Philosophy	48	has_reported_figure
+c724	Tangaza University	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c725	Tangaza University	degree	Bachelor of Arts in Social Communication	48	has_reported_figure
+c726	Tangaza University	degree	Bachelor of Arts in Leadership and Management	48	has_reported_figure
+c727	Tangaza University	degree	Bachelor of Arts in Child and Youth Studies	48	has_reported_figure
+c728	Tangaza University	degree	Bachelor of Education (Science)	48	has_reported_figure
+c729	Lukenya University	degree	Bachelor of Commerce	48	has_reported_figure
+c730	Lukenya University	degree	Bachelor of Science in Dryland Agriculture	48	has_reported_figure
+c731	Lukenya University	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c732	Lukenya University	degree	Bachelor of Education in Arts	48	has_reported_figure
+c733	Lukenya University	degree	Bachelor of Education in Science	48	has_reported_figure
+c734	Lukenya University	degree	Bachelor of Education in Early Childhood Education	48	has_reported_figure
+c735	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c736	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c737	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Commerce	48	has_reported_figure
+c738	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Laws	48	has_reported_figure
+c739	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Arts in Social Sciences	48	has_reported_figure
+c740	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in International Business Administration	36	has_reported_figure
+c741	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Applied Computer Technology	48	has_reported_figure
+c742	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Information Systems and Technology	48	has_reported_figure
+c743	United States International University - Africa (USIU-Africa)	degree	Bachelor of Arts in Psychology	48	has_reported_figure
+c744	United States International University - Africa (USIU-Africa)	degree	Bachelor of Arts in Journalism	48	has_reported_figure
+c745	Daystar University	degree	Bachelor of Commerce	48	has_reported_figure
+c746	Daystar University	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c747	Daystar University	degree	Bachelor of Arts in Psychology and Counseling	48	has_reported_figure
+c748	Daystar University	degree	Bachelor of Arts in Social Work	48	has_reported_figure
+c749	Daystar University	degree	Bachelor of Science in Applied Computer Science	48	has_reported_figure
+c750	Daystar University	degree	Bachelor of Education (Early Childhood Development)	48	has_reported_figure
+c751	Africa Nazarene University (ANU)	degree	Bachelor of Commerce	48	has_reported_figure
+c752	Africa Nazarene University (ANU)	degree	Bachelor of Business and Information Technology	48	has_reported_figure
+c753	Africa Nazarene University (ANU)	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c754	Africa Nazarene University (ANU)	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c755	Africa Nazarene University (ANU)	degree	Bachelor of Counseling Psychology	48	has_reported_figure
+c756	Africa Nazarene University (ANU)	degree	Bachelor of Science in International Business Management	48	has_reported_figure
+c757	Africa Nazarene University (ANU)	degree	Bachelor of Arts in Criminal Justice and Security Studies	48	has_reported_figure
+c758	Kenya Methodist University (KeMU)	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c759	Kenya Methodist University (KeMU)	degree	Bachelor of Education (Science)	48	has_reported_figure
+c760	Kenya Methodist University (KeMU)	degree	Bachelor of Education (Early Childhood Development)	48	has_reported_figure
+c761	Kenya Methodist University (KeMU)	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c762	Pan Africa Christian University (PAC)	degree	Bachelor of Commerce	48	has_reported_figure
+c763	Pan Africa Christian University (PAC)	degree	Bachelor of Business Leadership	48	has_reported_figure
+c764	Pan Africa Christian University (PAC)	degree	Bachelor of Business Information Technology	48	has_reported_figure
+c765	Pan Africa Christian University (PAC)	degree	Bachelor of Arts in Communication	48	has_reported_figure
+c766	Pan Africa Christian University (PAC)	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c767	Pan Africa Christian University (PAC)	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c768	St Paul's University	degree	Bachelor of Business Administration and Management	48	
+c769	St Paul's University	degree	Bachelor of Commerce	48	
+c770	St Paul's University	degree	Bachelor of Business and Information Technology	48	
+c771	St Paul's University	degree	Bachelor of Science in Computer Science	48	
+c772	St Paul's University	degree	Bachelor of Arts in Communication	48	
+c773	St Paul's University	degree	Bachelor of Arts in Social Work	48	
+c774	St Paul's University	degree	Bachelor of Education (Arts)	48	
+c775	St Paul's University	degree	Bachelor of Education (Special Needs)	48	
+c776	University of Eastern Africa, Baraton	degree	Bachelor of Commerce	48	has_reported_figure
+c777	University of Eastern Africa, Baraton	degree	Bachelor of Science in Agriculture	48	has_reported_figure
+c778	University of Eastern Africa, Baraton	degree	Bachelor of Science in Agri-Business	48	has_reported_figure
+c779	University of Eastern Africa, Baraton	degree	Bachelor of Science in Social Work	48	has_reported_figure
+c780	University of Eastern Africa, Baraton	degree	Bachelor of Arts in Counseling Psychology	48	has_reported_figure
+c781	University of Eastern Africa, Baraton	degree	Bachelor of Arts in Development Studies	48	has_reported_figure
+c782	University of Eastern Africa, Baraton	degree	Bachelor of Science in Hotel and Hospitality Management	48	has_reported_figure
+c783	University of Eastern Africa, Baraton	degree	Bachelor of Software Engineering	48	has_reported_figure
+c1072	Africa International University (AIU)	degree	Bachelor of Business Administration	48	
+c1073	Africa International University (AIU)	degree	Bachelor of Arts in Development Studies	48	
+c1074	Africa International University (AIU)	degree	Bachelor of Arts in Psychology and Counselling	48	
+c1075	KAG EAST University	degree	Bachelor of Arts in Biblical Studies	48	
+c1076	KAG EAST University	degree	Bachelor of Arts in Intercultural Studies	48	
+c1077	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Science in Computer Science	48	
+c1078	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Business Administration	48	
+c1079	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Arts in Communication and Journalism	48	
+c1080	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Hotel and Tourism Management	48	
+c1081	Islamic University of Kenya (IUK)	degree	Bachelor of Sharia	48	
+c1082	Islamic University of Kenya (IUK)	degree	Bachelor of Science in Information Technology	48	
+c1083	Islamic University of Kenya (IUK)	degree	Bachelor of Business Management	48	
+c1091	KCA University	degree	Bachelor of Commerce	48	has_reported_figure
+c1092	KCA University	degree	Bachelor of Business Information Technology (BBIT)	48	has_reported_figure
+c1093	KCA University	degree	Bachelor of Science in Information Technology and Software Development	48	has_reported_figure
+c1094	KCA University	degree	Bachelor of Science in Data Science	48	has_reported_figure
+c1095	KCA University	degree	Bachelor of Science in Information Security and Forensics	48	has_reported_figure
+c1096	KCA University	degree	Bachelor of Science in Actuarial Science	48	has_reported_figure
+c1097	KCA University	degree	Bachelor of Science in Criminology and International Relations	48	has_reported_figure
+c1098	KCA University	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c1141	Strathmore University	degree	Bachelor of Business Information Technology (BBIT)	48	has_reported_figure
+c1142	Strathmore University	degree	Bachelor of Commerce (Accounting option)	48	has_reported_figure
+c1143	Strathmore University	degree	Bachelor of Commerce (Finance option)	48	has_reported_figure
+c1144	Strathmore University	degree	Bachelor of Science in Electrical and Electronics Engineering	60	has_reported_figure
+c1145	Strathmore University	degree	Bachelor of Arts in Communication	48	has_reported_figure
+c1164	Mount Kenya University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	has_reported_figure
+c1165	Mount Kenya University	degree	Bachelor of Pharmacy	60	has_reported_figure
+c1166	Mount Kenya University	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1167	Mount Kenya University	degree	Bachelor of Science in Oral Health	48	has_reported_figure
+c1168	Mount Kenya University	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c1169	Mount Kenya University	degree	Bachelor of Science in Clinical Medicine and Community Health	48	has_reported_figure
+c1170	Mount Kenya University	degree	Bachelor of Education (Early Childhood Studies)	48	has_reported_figure
+c1171	Mount Kenya University	degree	Bachelor of Science in Enterprise Computing	48	has_reported_figure
+c1172	Mount Kenya University	degree	Bachelor of Science in Information Science and Knowledge Management	48	has_reported_figure
+c1173	Mount Kenya University	degree	Bachelor of Science in Hospitality Management	48	has_reported_figure
+c1174	Mount Kenya University	degree	Bachelor of Science in Travel and Tourism Management	48	has_reported_figure
+c1175	Kenya Methodist University (KeMU)	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	has_reported_figure
+c1176	Kenya Methodist University (KeMU)	degree	Bachelor of Pharmacy	60	has_reported_figure
+c1177	Kenya Methodist University (KeMU)	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1178	Kenya Methodist University (KeMU)	degree	Bachelor of Science in Clinical Medicine and Community Health	48	has_reported_figure
+c1209	Riara University	degree	Bachelor of Science in Information Technology	48	
+c1210	Riara University	degree	Bachelor of Arts in International Relations and Diplomacy	48	has_reported_figure
+c1211	Riara University	degree	Bachelor of Arts in Communication and Multimedia Journalism	48	
+c1212	Riara University	degree	Bachelor of Education (Early Childhood Development Education)	48	
+c1213	Riara University	degree	Bachelor of Business Administration (Supply Chain and Logistics option)	48	
+c1219	Amref International University (AMIU)	degree	Bachelor of Science in Community Health Practice	48	has_reported_figure
+c1220	Amref International University (AMIU)	degree	Bachelor of Science in Health Systems Management and Development	48	has_reported_figure
+c1221	Amref International University (AMIU)	degree	Bachelor of Science in Health Records and Information Management	48	has_reported_figure
+c1222	Gretsa University	degree	Bachelor of Arts in Community Development	48	has_reported_figure
+c1223	Gretsa University	degree	Bachelor of Science in Agricultural Management	48	has_reported_figure
+c1224	Gretsa University	degree	Bachelor of Science in Information Technology	48	has_reported_figure
+c1225	Gretsa University	degree	Bachelor of Business Administration	48	has_reported_figure
+c1226	Great Lakes University of Kisumu	degree	Bachelor of Science in Physiotherapy and Rehabilitative Medicine	48	has_reported_figure
+c1227	Great Lakes University of Kisumu	degree	Bachelor of Science in Agribusiness Management	48	has_reported_figure
+c1228	Uzima University	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)	72	has_reported_figure
+c1229	Uzima University	degree	Bachelor of Science in Microbiology	48	has_reported_figure
+c1230	Uzima University	degree	Bachelor of Science in Health Systems Management	48	has_reported_figure
+c1232	Kenya Highlands University	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1233	Kenya Highlands University	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c1234	Kenya Highlands University	degree	Bachelor of Business Information Technology	48	has_reported_figure
+c1235	Kenya Highlands University	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c1236	Kenya Highlands University	degree	Bachelor of Arts in Public Administration and Policy Development	48	has_reported_figure
+c1237	Kenya Highlands University	degree	Bachelor of Arts in Procurement and Supply Chain Management	48	has_reported_figure
+c1238	Kenya Highlands University	degree	Bachelor of Science in Records Management and Information Technology	48	has_reported_figure
+c1239	Scott Christian University	degree	Bachelor of Theology	48	has_reported_figure
+c1240	Scott Christian University	degree	Bachelor of Education (Early Childhood Development Education)	48	has_reported_figure
+c1241	Scott Christian University	degree	Bachelor of Arts in Counselling Psychology	48	has_reported_figure
+c1242	Scott Christian University	diploma	Diploma in Theology	24	has_reported_figure
+c1243	Scott Christian University	certificate	Certificate in Christian Ministry	12	has_reported_figure
+c1244	Management University of Africa (MUA)	degree	Bachelor of Arts in Development Studies	48	has_reported_figure
+c1245	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Science in Occupational Therapy	48	has_reported_figure
+c1246	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Arts in Criminology and Fraud Management	48	has_reported_figure
+c1247	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Arts in Safety and Security Management	48	has_reported_figure
+c1248	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Arts in Public Relations	48	has_reported_figure
+c1249	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Business Information Technology	48	has_reported_figure
+c1250	Presbyterian University of East Africa (PUEA)	degree	Bachelor of Education (Special Needs Education)	48	has_reported_figure
+c1251	Umma University	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c1252	Umma University	degree	Bachelor of Science in Information Technology	48	has_reported_figure
+c1253	Umma University	degree	Bachelor of Commerce	48	has_reported_figure
+c1254	Umma University	degree	Bachelor of Science in Islamic Banking and Finance	48	has_reported_figure
+c1255	Umma University	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c1256	Umma University	degree	Bachelor of Science in Community Health and Development	48	has_reported_figure
+c1257	KAG EAST University	degree	Bachelor of Counselling Psychology	48	has_reported_figure
+c1258	KAG EAST University	degree	Bachelor of Education	48	has_reported_figure
+c1259	KAG EAST University	diploma	Diploma in Education (Arts)	24	has_reported_figure
+c1260	KAG EAST University	certificate	Certificate in Counselling Psychology	12	has_reported_figure
+c1261	Africa International University (AIU)	degree	Bachelor of Arts in Communication, Translation and Linguistics	48	has_reported_figure
+c1262	Africa International University (AIU)	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c1263	Africa International University (AIU)	degree	Bachelor of Education	48	has_reported_figure
+c1264	Islamic University of Kenya (IUK)	degree	Bachelor of Education	48	has_reported_figure
+c1265	Islamic University of Kenya (IUK)	degree	Bachelor of Arts in Arabic Language and Islamic Studies	48	has_reported_figure
+c1285	Strathmore University	degree	Bachelor of Business Science in Actuarial Science	48	
+c1286	Strathmore University	degree	Bachelor of Business Science in Financial Economics	48	
+c1287	Strathmore University	degree	Bachelor of Business Science in Financial Engineering	48	
+c1288	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Accounting	48	has_reported_figure
+c1289	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Finance	48	has_reported_figure
+c1290	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Hotel and Restaurant Management	48	has_reported_figure
+c1291	United States International University - Africa (USIU-Africa)	degree	Bachelor of Science in Software Engineering	48	has_reported_figure
+c1292	United States International University - Africa (USIU-Africa)	degree	Bachelor of Pharmacy	60	has_reported_figure
+c1293	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1294	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Science in Community Health and Development	48	
+c1295	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Arts in Philosophy	48	
+c1296	Catholic University of Eastern Africa (CUEA)	degree	Bachelor of Science in Library and Information Science	48	
+c1297	Daystar University	degree	Bachelor of Science in Economics	48	has_reported_figure
+c1298	Daystar University	degree	Bachelor of Science in Actuarial Science	48	has_reported_figure
+c1299	Daystar University	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1300	Daystar University	degree	Bachelor of Science in Environmental Health	48	has_reported_figure
+c1301	Daystar University	degree	Bachelor of Science in Biomedical Science	48	has_reported_figure
+c1302	Daystar University	degree	Bachelor of Science in Physics	48	has_reported_figure
+c1303	Daystar University	degree	Bachelor of Arts in Music	48	has_reported_figure
+c1304	Daystar University	degree	Bachelor of Education (Music)	48	has_reported_figure
+c1305	Daystar University	degree	Bachelor of Education (Mathematics)	48	has_reported_figure
+c1306	Zetech University	degree	Bachelor of Science in Computer Science	48	has_reported_figure
+c1307	Zetech University	degree	Bachelor of Science in Data Science and Analytics	48	has_reported_figure
+c1308	Zetech University	degree	Bachelor of Arts in Journalism, Media and Digital Communication	48	has_reported_figure
+c1309	Zetech University	degree	Bachelor of Arts in Psychology	48	has_reported_figure
+c1310	Zetech University	degree	Bachelor of Science in Hospitality and Tourism Management	48	has_reported_figure
+c1311	Zetech University	degree	Bachelor of Commerce	48	has_reported_figure
+c1312	Zetech University	degree	Bachelor of Science in Accounting and Finance	48	has_reported_figure
+c1313	Zetech University	degree	Bachelor of Education (Arts)	48	has_reported_figure
+c1314	Zetech University	degree	Bachelor of Education (Science)	48	has_reported_figure
+c1315	Zetech University	degree	Bachelor of Science in Nursing	48	has_reported_figure
+c1316	Zetech University	degree	Bachelor of Laws (LLB)	48	has_reported_figure
+c1317	Amref International University (AMIU)	degree	Bachelor of Science in Midwifery and Reproductive Health	48	
+c1330	Great Lakes University of Kisumu	degree	Bachelor of Science in Public Health and Environmental Health	48	
+c1331	Great Lakes University of Kisumu	diploma	Diploma in Community Health and Development		
+c1332	Great Lakes University of Kisumu	diploma	Diploma in Clinical Medicine, Surgery and Community Health		
+c1334	Management University of Africa (MUA)	diploma	Diploma in Entrepreneurship		
+c1335	Management University of Africa (MUA)	diploma	Diploma in Management and Leadership		
+c1336	Management University of Africa (MUA)	diploma	Diploma in Supply Chain Management		
+c1343	KCA University	certificate	Certified Public Accountant (CPA)		
+c1344	KCA University	certificate	Certified Investment and Financial Analyst (CIFA)		
+c1345	KCA University	diploma	Accounting Technicians Diploma (ATD)		
+c1347	Strathmore University	certificate	Association of Chartered Certified Accountants (ACCA)		
+c1348	Strathmore University	certificate	Certified Public Accountant (CPA)		
+c1350	KCA University	certificate	Certified Secretaries (CS)		
+c1385	St Paul's University	degree	Bachelor of Science in Hotel and Restaurant Management	48	has_reported_figure
+c1384	Kiriri Women's University of Science and Technology (KWUST)	degree	Bachelor of Science (Mathematics)	48	
+c1415	International Leadership University (ILU)	degree	Bachelor of Theology		
+c1416	International Leadership University (ILU)	degree	Bachelor of Arts in Counselling Psychology		
+c1417	International Leadership University (ILU)	degree	Bachelor of Arts in Leadership and Management		
+c1431	United States International University - Africa (USIU-Africa)	degree	Bachelor of Arts in Animation		has_reported_figure
+c1459	Uzima University	certificate	Certificate in Counselling Psychology	24	
+c1460	Uzima University	certificate	Certificate in Health Records and Information Technology	24	has_reported_figure
+c1461	Uzima University	diploma	Diploma in Counselling Psychology		has_reported_figure
+c1462	Tangaza University	diploma	Diploma in Spirituality and Religious Formation		has_reported_figure
+c1518	Strathmore University	degree	Bachelor of Science in Computer Networks and Cyber Security	48	
+c1546	The East African University (TEAU)	degree	Bachelor of Computer Science and Information Technology		
+c1547	The East African University (TEAU)	degree	Bachelor of Business Information Technology		
+c1548	The East African University (TEAU)	degree	Bachelor of Business Management		
+c1549	The East African University (TEAU)	degree	Bachelor of Education (Arts)		
+c1550	The East African University (TEAU)	degree	Bachelor of Education (Science)		
+c1551	Aga Khan University (AKU)	degree	Bachelor of Medicine and Bachelor of Surgery (MBChB)		has_reported_figure
+c1552	Aga Khan University (AKU)	degree	Bachelor of Science in Nursing		has_reported_figure

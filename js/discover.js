@@ -492,43 +492,33 @@ function renderLabourMarketCard(primaryCluster) {
       ${typeof ENTERPRISE_CAPITAL !== 'undefined' ? (() => {
         const cap = ENTERPRISE_CAPITAL;
         return `
-        <div class="informal-note">
-          <p class="text-sm mb-1"><strong>If you will create your own work, the question is what you can raise.</strong> ${escapeHtml(cap.theMisconception)}</p>
-          <p class="text-sm"><strong>Start early:</strong> ${escapeHtml(cap.theAdvice)}</p>
-          <details class="inline-detail"><summary>What the Youth Enterprise Fund actually lends, and the Hustler Fund terms</summary>
-            <p class="text-sm">The <strong>${escapeHtml(cap.realCapital.name)}</strong> lends ${money(cap.realCapital.startupLoanKes)} to start, and from ${money(cap.realCapital.expansionFromKes)} up to ${money(cap.realCapital.expansionCeilingKes)} to expand, for ages ${cap.realCapital.ageRange[0]}–${cap.realCapital.ageRange[1]}. ${escapeHtml(cap.realCapital.interest)}</p>
-            <p class="text-sm mt-1"><strong>The gate:</strong> ${escapeHtml(cap.realCapital.theGate)} ${escapeHtml(cap.realCapital.whereToApply)}</p>
-            <p class="text-sm mt-1"><strong>Hustler Fund, in proportion:</strong> ${escapeHtml(cap.hustlerFund.reading)}</p>
-            <p class="text-sm mt-1"><strong>On the default rate you have seen:</strong> ${escapeHtml(cap.hustlerFund.defaultDispute)}</p>
-            <p class="text-sm mt-1"><strong>Expect this to move:</strong> ${escapeHtml(cap.honestLimit)}</p>
-          </details>
-        </div>
-      `; })() : ''}
+        <details class="inline-detail mt-1">
+          <summary>Starting your own work? — Youth Enterprise Fund &amp; Hustler Fund reality</summary>
+          <p class="text-sm mb-1">${escapeHtml(cap.theMisconception)} <strong>Start early:</strong> ${escapeHtml(cap.theAdvice)}</p>
+          <p class="text-sm">The <strong>${escapeHtml(cap.realCapital.name)}</strong> lends ${money(cap.realCapital.startupLoanKes)} to start, and from ${money(cap.realCapital.expansionFromKes)} up to ${money(cap.realCapital.expansionCeilingKes)} to expand, for ages ${cap.realCapital.ageRange[0]}–${cap.realCapital.ageRange[1]}. ${escapeHtml(cap.realCapital.interest)}</p>
+          <p class="text-sm mt-1"><strong>The gate:</strong> ${escapeHtml(cap.realCapital.theGate)} ${escapeHtml(cap.realCapital.whereToApply)}</p>
+          <p class="text-sm mt-1"><strong>Hustler Fund, in proportion:</strong> ${escapeHtml(cap.hustlerFund.reading)}</p>
+          <p class="text-sm mt-1"><strong>On the default rate:</strong> ${escapeHtml(cap.hustlerFund.defaultDispute)}</p>
+          <p class="text-sm mt-1"><strong>Expect this to move:</strong> ${escapeHtml(cap.honestLimit)}</p>
+        </details>`; })() : ''}
 
       ${typeof ATTACHMENT !== 'undefined' && ATTACHMENT.clusters.includes(primaryCluster) ? `
-        <div class="absorption-note">
-          <span class="caption">The step inside your course that most people plan for too late</span>
-          <p class="text-sm mt-1 mb-1">${escapeHtml(ATTACHMENT.isMandatory)}</p>
-          <p class="text-sm"><strong>Do this early:</strong> ${escapeHtml(ATTACHMENT.theAdvice)}</p>
-          <details class="inline-detail"><summary>Where to register, and why it is contested</summary>
-            <p class="text-sm">${escapeHtml(ATTACHMENT.whereToApply)}</p>
-            <p class="text-sm mt-1">${escapeHtml(ATTACHMENT.theCompetition)} ${escapeHtml(ATTACHMENT.scale)} ${escapeHtml(ATTACHMENT.honestLimit)}</p>
-          </details>
-        </div>
+        <details class="inline-detail mt-1">
+          <summary>Mandatory industrial attachment — plan it early</summary>
+          <p class="text-sm mb-1">${escapeHtml(ATTACHMENT.isMandatory)} <strong>Do this early:</strong> ${escapeHtml(ATTACHMENT.theAdvice)}</p>
+          <p class="text-sm">${escapeHtml(ATTACHMENT.whereToApply)}</p>
+          <p class="text-sm mt-1">${escapeHtml(ATTACHMENT.theCompetition)} ${escapeHtml(ATTACHMENT.scale)} ${escapeHtml(ATTACHMENT.honestLimit)}</p>
+        </details>
       ` : ''}
 
       ${mobility ? `
-        <div class="absorption-note">
-          <span class="caption">Working abroad — start with the number that is wrong</span>
-          <p class="text-sm mt-1 mb-1">${escapeHtml(LABOUR_MOBILITY.theNumberYouHeard)}</p>
-          <p class="text-sm mb-1"><strong>What is real:</strong> ${escapeHtml(LABOUR_MOBILITY.whatIsRealInIt)}</p>
-          <p class="text-sm"><strong>The actual gate:</strong> ${escapeHtml(LABOUR_MOBILITY.theRealGate)}</p>
-          <details class="inline-detail"><summary>What clearing that gate actually involves</summary>
-            <p class="text-sm">${escapeHtml(LABOUR_MOBILITY.theGateDetail)}</p>
-            <p class="text-sm mt-1">${escapeHtml(LABOUR_MOBILITY.theOpening)}</p>
-            <p class="text-sm mt-1">${escapeHtml(LABOUR_MOBILITY.honestReading)}</p>
-          </details>
-        </div>
+        <details class="inline-detail mt-1">
+          <summary>Working abroad — what is real and what the actual gate is</summary>
+          <p class="text-sm mb-1">${escapeHtml(LABOUR_MOBILITY.theNumberYouHeard)} <strong>What is real:</strong> ${escapeHtml(LABOUR_MOBILITY.whatIsRealInIt)}</p>
+          <p class="text-sm mb-1"><strong>The actual gate:</strong> ${escapeHtml(LABOUR_MOBILITY.theRealGate)}</p>
+          <p class="text-sm">${escapeHtml(LABOUR_MOBILITY.theGateDetail)}</p>
+          <p class="text-sm mt-1">${escapeHtml(LABOUR_MOBILITY.theOpening)} ${escapeHtml(LABOUR_MOBILITY.honestReading)}</p>
+        </details>
       ` : ''}
 
       <details class="evidence-more">
@@ -577,7 +567,7 @@ function renderLabourMarketCard(primaryCluster) {
 
       </div>
 
-      <p class="text-muted text-sm mt-2">Earnings: ${escapeHtml(LABOUR_MARKET_ANCHORS.source)}. Minimum wage: ${escapeHtml(MINIMUM_WAGE.source)}. Skills outlook: ${escapeHtml(FUTURE_OF_WORK.source)} (global scope). Figures were cross-checked across independent reports rather than read from the primary releases — see Methodology in Help.</p>
+      <p class="text-muted text-sm mt-2">Earnings: ${escapeHtml(LABOUR_MARKET_ANCHORS.source)}. Minimum wage: ${escapeHtml(MINIMUM_WAGE.source)}. Skills outlook: ${escapeHtml(FUTURE_OF_WORK.source)} (global scope). Figures were cross-checked across independent reports rather than read from the primary releases — see <a href="./methodology/">Methodology</a>.</p>
     </div>
   `;
 }
@@ -619,14 +609,6 @@ function renderDiscoverResults(el) {
         <p class="cluster-tags-label">Fields this cluster points toward</p>
         <div class="cluster-tags">${primaryC.paths.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</div>
         ${(() => {
-          /* The tags above are aspirational and stay that way — a learner
-             should hear that their type leads toward architecture even while
-             Njia holds no architecture course. What was dishonest was letting
-             them read as an offer. This line is the measured other half:
-             what the catalogue can actually train you for, counted from it.
-             Where the two disagree — creator points at Graphic Design and
-             Journalism, and holds hairdressing and catering — the learner now
-             sees the gap instead of discovering it in the Decide module. */
           const roles = CATALOGUE_ROLES[primary] || [];
           if (!roles.length) return '';
           const places = COURSES.filter((c) => c.cluster === primary).length;
@@ -648,12 +630,6 @@ function renderDiscoverResults(el) {
             : `<p class="confidence-line confidence-${conf.level}"><strong>Signal strength:</strong> <span class="num">+${conf.marginPts} pts</span> (${conf.marginPct}%) over your secondary cluster — ${confCopy}</p>`;
         })()}
         ${(() => {
-          /* Sits directly under the margin line because the two answer
-             different questions and are easy to confuse. Margin says how far
-             ahead the winner finished; this says whether the winner survives
-             re-scoring without each answer in turn. A learner can have a wide
-             margin and an unstable result, or a narrow margin that never
-             flips — which is exactly why one number was not enough. */
           const st = stability;
           if (!st) return '';
           const copy = {
@@ -674,7 +650,7 @@ function renderDiscoverResults(el) {
       </div>
 
       <div class="card">
-        <h2 class="mb-2">Four Elements — Clarity Scores</h2>
+        <h2 class="mb-2">Four Elements — Clarity &amp; Constraints</h2>
         ${Object.entries(elementScores).map(([key, score]) => `
           <div class="score-row">
             <div class="score-label"><span>${elementLabels[key]}</span><span class="num">${score}%</span></div>
@@ -682,7 +658,11 @@ function renderDiscoverResults(el) {
             <p class="text-muted text-sm mt-1" style="font-size:0.75rem">${elementDescs[key]}</p>
           </div>
         `).join('')}
-        <p class="text-muted text-sm mt-1">The fourth Element, Necessity, is shown below as your actual constraints rather than a clarity score.</p>
+        ${constraintRows ? `
+          <h3 class="mt-2 mb-1">Necessity — Your Constraints</h3>
+          <p class="text-muted text-sm mb-2">Feeds the Decide module's course matcher directly.</p>
+          <div class="meta-grid">${constraintRows}</div>
+        ` : ''}
       </div>
 
       <div class="card">
@@ -710,12 +690,10 @@ function renderDiscoverResults(el) {
           <li><strong>Alignment often dips right at the decision point.</strong> Research on students tracks interest–choice alignment rising through school and then dropping in the final year, under the pressure of imminent applications. If your result feels less certain than you expected, that is a documented pattern, not a personal failing.</li>
           <li><strong>Fit only pays off with action.</strong> Congruence predicts good outcomes when people act on it — informational interviews, prototypes, applications. The Connect and Track modules exist for that reason.</li>
         </ul>
-        <p class="text-muted text-sm mt-2">Sources: Tsabari, Tziner &amp; Meir (2005) meta-analysis of congruence and satisfaction; Low, Yoon, Roberts &amp; Rounds (2005) on interest stability; Nye, Su, Rounds &amp; Drasgow (2012) on interests and performance; Super's stages of vocational development (crystallisation 14–18, specification 18–21). See Methodology for how these shape the Njia Method.</p>
+        <p class="text-muted text-sm mt-2">Sources: Tsabari, Tziner &amp; Meir (2005); Low, Yoon, Roberts &amp; Rounds (2005); Nye, Su, Rounds &amp; Drasgow (2012); Super's stages of vocational development. See <a href="./methodology/">Methodology</a>.</p>
       </div>
 
       ${renderLabourMarketCard(primary)}
-
-      ${constraintRows ? `<div class="card"><h2 class="mb-1">Necessity — Your Constraints</h2><p class="text-muted text-sm mb-2">The fourth Element. These feed the Decide module's course matcher directly.</p><div class="meta-grid">${constraintRows}</div></div>` : ''}
 
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="navigateTo('design')">Build Odyssey Plan →</button>
@@ -1133,10 +1111,13 @@ function buildReportSummary() {
     lines.push('', '📚 Courses I\'m considering:', ...savedCourseNames);
   }
 
-  if (AppState.okrs.length) {
-    const doneCount = countDoneOkrs();
-    lines.push('', `📈 Progress: ${doneCount}/${AppState.okrs.length} goals completed so far.`);
+  const progressBits = [];
+  if (AppState.okrs.length) progressBits.push(`${countDoneOkrs()}/${AppState.okrs.length} goals done`);
+  if (AppState.applications.length) {
+    const doneApps = AppState.applications.filter((a) => (typeof applicationStatus === 'function' ? applicationStatus(a) === 'complete' : Array.isArray(a.steps) && a.steps.length > 0 && a.steps.every((s) => s.done))).length;
+    progressBits.push(`${doneApps}/${AppState.applications.length} applications completed`);
   }
+  if (progressBits.length) lines.push('', `📈 Progress: ${progressBits.join(' · ')}.`);
 
   lines.push('', '_Built with Njia — a free career-exploration tool for Kenyan youth._');
   return lines.join('\n');

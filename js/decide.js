@@ -376,6 +376,18 @@ function decideNotesHtml() {
           <p class="text-sm mb-1"><strong>How to use this.</strong> ${escapeHtml(ONLINE_LEARNING.howToUseThis)}</p>
           <p class="text-muted text-sm">${escapeHtml(ONLINE_LEARNING.source)}</p>
         </details>` : ''}
+        ${typeof RESTRICTED_ENTRY_INSTITUTIONS !== 'undefined' ? `
+        <details class="inline-detail mt-1">
+          <summary>Kenya School of Government, the Defence College, the Intelligence University — why these are not listed</summary>
+          <p class="text-secondary text-sm mb-1">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.intro)}</p>
+          <ul class="mt-1 mb-1">
+            ${RESTRICTED_ENTRY_INSTITUTIONS.institutions.map((i) => `
+              <li class="text-secondary text-sm mb-1">• <strong>${escapeHtml(i.name)}</strong> — <em>${escapeHtml(i.status)}.</em> ${escapeHtml(i.why)}</li>
+            `).join('')}
+          </ul>
+          <p class="text-sm mb-1"><strong>What to do instead.</strong> ${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.whatToDoInstead)}</p>
+          <p class="text-muted text-sm">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.source)}</p>
+        </details>` : ''}
       </div>
   `;
 }
@@ -384,37 +396,11 @@ function renderDecidePage() {
   const el = document.getElementById('page-decide');
   if (!el) return;
 
-  const counties = new Set(INSTITUTIONS.filter((i) => COURSE_INSTITUTION_IDS.has(i.id)).map((i) => i.county));
-  const levels = new Set(COURSES.map((c) => c.level));
-  // Only over published fees: Math.min(x, null) is 0, which would have
-  // advertised the catalogue's cheapest course as free.
-  const cheapest = COURSES.reduce((min, c) => (c.total_fees_kes == null ? min : Math.min(min, c.total_fees_kes)), Infinity);
-
   el.innerHTML = `
-    <div class="module-header">
-      <div class="module-header-main">
-        <div class="module-hero">
-        <p class="page-eyebrow">Module 03 · Decide</p>
-        <h1 class="mb-1">Decide</h1>
-        <p class="text-secondary mb-2">Every recommendation answers three questions: Do I qualify? Can I afford it? Will it lead to work I care about?</p>
-        </div>
-      </div>
-      <aside class="module-header-aside">
-        <p class="decide-rail-title">Catalogue coverage</p>
-        <div class="coverage-grid">
-          <div><span class="coverage-num num">${DISTINCT_PROGRAMMES}</span><span class="coverage-label">distinct programmes</span></div>
-          <div><span class="coverage-num num">${COURSES.length}</span><span class="coverage-label">places to apply</span></div>
-          <div><span class="coverage-num num">${COURSE_INSTITUTION_IDS.size}</span><span class="coverage-label">institutions</span></div>
-          <div><span class="coverage-num num">${counties.size}</span><span class="coverage-label">counties</span></div>
-          <div><span class="coverage-num num">${levels.size}</span><span class="coverage-label">qualification levels</span></div>
-          <div><span class="coverage-num num">${FUNDING_SOURCES.length}</span><span class="coverage-label">funding sources</span></div>
-          ${/* Two OUK short courses genuinely cost nothing. Rendering that as
-                a bare "0" reads as missing data rather than as the useful fact
-                it is, so it says Free. */''}
-          <div><span class="coverage-num num">${cheapest === 0 ? 'Free' : formatKes(cheapest).replace('Ksh ', '')}</span><span class="coverage-label">${cheapest === 0 ? 'lowest tuition in the catalogue' : 'lowest tuition (Ksh)'}</span></div>
-        </div>
-        <p class="coverage-note">Every figure computed from the dataset this build ships.</p>
-      </aside>
+    <div class="module-hero">
+      <p class="page-eyebrow">Module 03 · Decide</p>
+      <h1 class="mb-1">Decide</h1>
+      <p class="text-secondary mb-2">Every recommendation answers three questions: Do I qualify? Can I afford it? Will it lead to work I care about?</p>
     </div>
     <div class="odyssey-tabs" role="tablist" aria-label="Decide sections" onkeydown="handleTablistKeydown(event)">
       <button type="button" id="decide-tab-courses" class="odyssey-tab ${AppState.decideFilters.activeTab === 'courses' ? 'active' : ''}" role="tab" aria-selected="${AppState.decideFilters.activeTab === 'courses' ? 'true' : 'false'}" tabindex="${AppState.decideFilters.activeTab === 'courses' ? '0' : '-1'}" onclick="setDecideTab('courses')">${icon('grad-cap')}Courses</button>
@@ -778,8 +764,7 @@ function jipangeHandoff(course) {
   if (!(typeof fee === 'number' && isFinite(fee) && fee > 0)) return '';
   if (!JIPANGE_HANDOFF_BASES.has(feeBasis(course))) return '';
   const url = `https://jipangefinance.org/planners/education?amount=${Math.round(fee)}&years=1&from=njia`;
-  return `<p class="text-sm mb-2"><a href="${url}" target="_blank" rel="noopener noreferrer">Plan saving for this fee in JiPange<span aria-hidden="true"> \u2197</span></a>
-    <span class="text-muted">It opens with this tuition filled in; take off any bursary or loan you expect, and add living costs there. Only the fee travels in the link, and JiPange, our free sister tool, sells nothing.</span></p>`;
+  return `<p class="text-sm mb-2"><a href="${url}" target="_blank" rel="noopener noreferrer">Plan saving for this fee in JiPange<span aria-hidden="true"> \u2197</span></a> <span class="text-muted">(free sister tool — opens with this tuition only; adjust for bursaries &amp; upkeep there)</span></p>`;
 }
 
 function regulatoryLine(institution) {
@@ -1052,6 +1037,21 @@ function countActiveDecideFilters() {
     f.county !== 'all', f.budgetMax != null, !!grade].filter(Boolean).length;
 }
 
+function decideFilterPredicates() {
+  const f = AppState.decideFilters;
+  const ownership = f.ownership || 'all';
+  return {
+    f,
+    ownership,
+    matchesCluster: (c) => f.cluster === 'all' || c.cluster === f.cluster,
+    matchesMode: (c) => f.mode === 'any' || c.mode === f.mode,
+    matchesLevel: (c) => f.level === 'all' || c.level === f.level,
+    matchesCounty: (c) => f.county === 'all' || institutionById(c.institution_id)?.county === f.county,
+    matchesSaved: (c) => !f.savedOnly || AppState.savedCourses.includes(c.id),
+    matchesOwnership: (c) => ownership === 'all' || institutionById(c.institution_id)?.ownership === ownership
+  };
+}
+
 function renderActiveFilterChipsHtml() {
   const f = AppState.decideFilters;
   const ownership = f.ownership || 'all';
@@ -1069,22 +1069,14 @@ function renderActiveFilterChipsHtml() {
   return `
     <div class="active-filters-bar" role="region" aria-label="Active filters">
       ${chips.map((ch) => `<button type="button" class="active-filter-chip" onclick="${ch.action}" aria-label="Remove ${escapeHtml(ch.label)} filter">${escapeHtml(ch.label)} <span aria-hidden="true">×</span></button>`).join('')}
-      <button type="button" class="active-filter-clear" onclick="clearDecideFilters()">Clear all</button>
+      <button type="button" class="active-filter-clear" onclick="clearDecideFilters()">Reset filters</button>
     </div>
   `;
 }
 
 function buildDecideResultsHtml() {
-  const f = AppState.decideFilters;
-  const ownership = f.ownership || 'all';
+  const { f, ownership, matchesCluster, matchesMode, matchesLevel, matchesCounty, matchesOwnership } = decideFilterPredicates();
   const grade = getEffectiveGrade();
-
-  const matchesCluster = (course) => f.cluster === 'all' || course.cluster === f.cluster;
-  const matchesMode = (course) => f.mode === 'any' || course.mode === f.mode;
-  const matchesLevel = (course) => f.level === 'all' || course.level === f.level;
-  const matchesCounty = (course) => f.county === 'all' || institutionById(course.institution_id)?.county === f.county;
-  const matchesSaved = (course) => !f.savedOnly || AppState.savedCourses.includes(course.id);
-  const matchesOwnership = (course) => ownership === 'all' || institutionById(course.institution_id)?.ownership === ownership;
 
   const filtered = currentDecideResults();
   const gradeOpenPct = grade
@@ -1140,7 +1132,7 @@ function buildDecideResultsHtml() {
          * two registries that hold what Njia does not. */''}
     ${countyThinnessNotice()}
     ${filtered.length === 0
-      ? emptyState('search', 'No matching courses', emptyMessage, 'Clear Filters', 'clearDecideFilters()')
+      ? emptyState('search', 'No matching courses', emptyMessage, 'Reset filters', 'clearDecideFilters()')
       : `<p class="decide-caveat text-muted text-sm">Cost-of-attendance totals below are illustrative and vary by town — plan against them, don't rely on them. <span class="decide-caveat-grade">*A listed grade is a preliminary screen, not a placement offer. Confirm programme requirements, current cutoffs and availability with KUCCPS or the institution. Funding requires a separate application.</span></p>
          <div class="results-grid">${filtered.slice(0, visible).map(({ course, match }) => renderCourseCard(course, match)).join('')}</div>
          ${filtered.length > visible
@@ -1218,7 +1210,7 @@ function renderCourseMatcher(container) {
     <aside class="decide-rail" aria-label="Course filters">
     <div class="decide-rail-head">
       <p class="decide-rail-title">Filter the catalogue</p>
-      <button type="button" data-clear-rail-btn class="decide-rail-clear" onclick="clearDecideFilters()" ${activeFilterCount === 0 && !AppState.decideFilters.savedOnly ? 'hidden' : ''}>Reset all</button>
+      <button type="button" data-clear-rail-btn class="decide-rail-clear" onclick="clearDecideFilters()" ${activeFilterCount === 0 && !AppState.decideFilters.savedOnly ? 'hidden' : ''}>Reset filters</button>
     </div>
     <!-- Rendered unconditionally and hidden when empty, so saving your first
          course toggles an attribute instead of re-rendering the catalogue. -->
@@ -1271,13 +1263,13 @@ function renderCourseMatcher(container) {
 
     <div class="card decide-filters-extra">
       <div class="flex justify-between items-center mb-1">
-        <label class="caption" for="decide-budget-range">Max budget (2 yrs, Ksh)</label>
+        <label class="caption" for="decide-budget-range">Max budget (scores fit, Ksh)</label>
         <span class="text-sm num" data-budget-label>${AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit'}</span>
       </div>
       <input id="decide-budget-range" type="range" min="0" max="750000" step="10000" value="${AppState.decideFilters.budgetMax != null ? AppState.decideFilters.budgetMax : 750000}"
         oninput="setDecideBudgetFilter(this.value)" aria-label="Maximum budget">
       <div class="flex justify-between items-center mb-1 mt-2">
-        <label class="caption" for="decide-grade-select">Your grade (for eligibility)</label>
+        <label class="caption" for="decide-grade-select">Your grade (scores eligibility)</label>
       </div>
       <select id="decide-grade-select" class="form-control" onchange="setDecideGradeFilter(this.value)" style="width:100%">
         <option value="">Not set</option>
@@ -1300,18 +1292,8 @@ function renderCourseMatcher(container) {
  * these two ever diverged, "Show more" would append cards from a different
  * ordering than the ones already on screen. */
 function currentDecideResults() {
-  const f = AppState.decideFilters;
-  const ownership = f.ownership || 'all';
-  const matchesCluster = (c) => f.cluster === 'all' || c.cluster === f.cluster;
-  const matchesMode = (c) => f.mode === 'any' || c.mode === f.mode;
-  const matchesLevel = (c) => f.level === 'all' || c.level === f.level;
-  const matchesCounty = (c) => f.county === 'all' || institutionById(c.institution_id)?.county === f.county;
-  const matchesSaved = (c) => !f.savedOnly || AppState.savedCourses.includes(c.id);
-  const matchesOwnership = (c) => ownership === 'all' || institutionById(c.institution_id)?.ownership === ownership;
+  const { f, matchesCluster, matchesMode, matchesLevel, matchesCounty, matchesSaved, matchesOwnership } = decideFilterPredicates();
 
-  // Mirrors renderDecideTabContent's sorters — no outcome-based ordering.
-  // If these two ever drift, "Show more" appends from a different ordering
-  // than the one on screen.
   const sorters = {
     match: (a, b) => b.match.score - a.match.score,
     fees_low: (a, b) => byFee(a.course, b.course, 'asc'),
@@ -1428,7 +1410,6 @@ function renderCourseCard(course, match) {
           /* 'unknown' is said once, by the fee line below. */
           if (!feas || feas.level === 'unknown') return '';
           const copy = {
-            unknown: 'Fee not published',
             within: 'Within budget',
             stretch: `Stretch · <span class="num">+${formatKes(feas.overBy)}</span>`,
             over: `Over budget · <span class="num">+${formatKes(feas.overBy)}</span>`
@@ -1471,8 +1452,7 @@ function renderCourseCard(course, match) {
       ${(() => {
         const rate = tierBenchmark(course, inst);
         if (!rate) return '';
-        return `<p class="text-muted text-sm mb-2">${escapeHtml(absencePhrase(course))}
-          <strong class="num">${formatKes(rate.median)}</strong> is the typical total for
+        return `<p class="text-muted text-sm mb-2"><strong class="num">${formatKes(rate.median)}</strong> is the typical total for
           ${escapeHtml(inst.ownership)} ${escapeHtml(course.level)} courses Njia has sourced
           (${rate.sample} of them) &mdash; a guide to the order of magnitude, not this course's
           price. Ask the institution for its own figure.</p>`;
@@ -1487,35 +1467,10 @@ function renderCourseCard(course, match) {
           : `<strong class="num">${formatKes(totalCostOfAttendance)}</strong> tuition only — this course is online, so no relocation or accommodation cost is assumed.`
       }</p></details>
       ${jipangeHandoff(course)}` : `
-      ${/* THE COPY THAT WAS WRITTEN FOR ONE AUDIENCE AND SHOWN TO EVERY OTHER.
-             This branch used to be unconditional county-VTC advice — cheapest
-             option, ring the registrar, mind the NITA trade test — because when
-             it was written the only fee-less records WERE county VTCs. Nulling
-             eighteen invented university fees pushed CUE-chartered degrees into
-             it, so DeKUT was telling readers it was a village polytechnic and
-             to budget for a Grade III trade test on a BSc. Wrong in every
-             particular, and only visible by opening the page.
-
-             It now asks what kind of place this is. The three cases give
-             genuinely different advice, which is the point: a VTC needs a phone
-             call, a university needs an understanding of how its fees are now
-             set, and everyone else needs to be told the figure is simply
-             absent. */''}
       ${isVocationalCentre(inst) ? `
-      <p class="text-muted text-sm mb-2"><strong>This centre does not publish its fees.</strong> County vocational training centres are usually the cheapest formal training available and often the only option without relocating — but you have to ring them to find out what it costs. Ask for the fee per term, what the county capitation covers, and whether tools or exam fees are separate. The Grade III trade test is charged by NITA on top of tuition.</p>`
-      : inst && inst.fee_regime === 'public_university' ? `
-      <p class="text-muted text-sm mb-2"><strong>Njia does not have a fee for this course.</strong> Public universities do publish fees, but there is no longer a single per-programme price to quote: what you pay is set from your assessed household means, and the model is being changed again by Parliament. Ask the university what your intake is being billed and under which model — in writing.</p>`
-      : `
-      <p class="text-muted text-sm mb-2"><strong>Njia does not have a fee for this course.</strong> This institution sets its own fees and none could be verified from a source Njia can reach. Ring or email the admissions office and ask for the full cost per year, what it includes, and what is charged separately — accommodation, exams and materials usually are.</p>`}
+      <p class="text-muted text-sm mb-2"><strong>This centre does not publish its fees.</strong> County vocational training centres are usually the cheapest formal training available and often the only option without relocating — ring them to confirm the fee per term, county capitation, and whether tools or the NITA Grade III trade test are charged separately.</p>` : ''}
       ${regulatoryLine(inst)}
       ${collapseFeeGuidance(feeGuidance(course, inst))}
-      ${/* ONE STANDING INSTRUCTION, RENDERED ONCE RATHER THAN STORED 399 TIMES.
-             Every degree placed through KUCCPS needs the same sentence, and it
-             was being written into the notes - in six slightly different
-             wordings, which is how a standing instruction becomes six claims
-             free to drift. It is a property of the placement system, not of the
-             course, so it belongs here. The notes keep whatever is specific to
-             the institution. */''}
       ${inst && inst.type === 'university' && course.level === 'degree' ? `
       <p class="text-muted text-sm mb-2">Confirm the programme code and the current cluster cut-off on the <a href="https://students.kuccps.net">KUCCPS portal</a> for the cycle you are applying in &mdash; the cut-off moves each year with the competition.</p>` : ''}
       `}
@@ -1887,9 +1842,11 @@ function renderFundingFinder(container) {
    * below this notice — every deadline, every award — is described under a
    * model that may not govern the intake they are about to join. */
   const transition = typeof UNIVERSITY_FUNDING_TRANSITION !== 'undefined' ? UNIVERSITY_FUNDING_TRANSITION : null;
+  const fundingVerified = FUNDING_SOURCES.filter((f) => f.verified).length;
+  const todayIso = new Date().toISOString().slice(0, 10);
 
   container.innerHTML = `
-    ${decideNotesHtml()}
+    <p class="text-muted text-sm mb-2"><strong class="num">${fundingVerified}</strong> of <span class="num">${FUNDING_SOURCES.length}</span> funding sources checked against a named public source — deadlines shift each cycle, so confirm directly with the funder before applying.</p>
     ${transition ? `
     <div class="data-disclaimer data-disclaimer-alert">
       <span aria-hidden="true">!</span>
@@ -1899,43 +1856,21 @@ function renderFundingFinder(container) {
       <br><strong>What to do:</strong> ${escapeHtml(transition.whatToDo.split('. ').slice(0, 2).join('. '))}.
       <span class="text-muted">${escapeHtml(transition.source)}</span></span>
     </div>` : ''}
-    <div class="card">
-      <h2 class="mb-1">${icon('calendar')} Key Application Windows</h2>
-      <p class="text-muted text-sm mb-2">Deadlines vary by funder and change yearly — always confirm the current cycle directly before your window closes.</p>
+    <details class="inline-detail mb-2">
+      <summary>${icon('calendar')} Key application windows (${FUNDING_SOURCES.length} funders)</summary>
+      <p class="text-muted text-sm mb-2">Deadlines vary by funder and change yearly — confirm the current cycle directly before your window closes.</p>
       <div class="cluster-secondary-list">
-        ${(() => {
-          const todayIso = new Date().toISOString().slice(0, 10);
-          return FUNDING_SOURCES.map((f) => {
-            const expired = fundingIsExpired(f, todayIso);
-            const label = f.application_deadline || 'Rolling';
-            return `
+        ${FUNDING_SOURCES.map((f) => {
+          const expired = fundingIsExpired(f, todayIso);
+          const label = f.application_deadline || 'Rolling';
+          return `
           <div class="cluster-row">
             <span>${escapeHtml(f.name)}</span>
             <span class="text-muted text-sm">${escapeHtml(label)}${expired ? ` (closed ${escapeHtml(f.valid_until)})` : ''}</span>
-          </div>
-        `;
-          }).join('');
-        })()}
+          </div>`;
+        }).join('')}
       </div>
-    </div>
-
-    ${/* Placed on the funding tab rather than the course list because it is a
-         reference note, not a result. A reader looking for the Kenya School of
-         Government in a course search finds nothing and concludes Njia's
-         catalogue is thin; this tells them it is not an omission, it is a door
-         that does not open from school. */''}
-    ${typeof RESTRICTED_ENTRY_INSTITUTIONS !== 'undefined' ? `
-    <details class="inline-detail mb-2">
-      <summary>Kenya School of Government, the Defence College, the Intelligence University — why these are not listed</summary>
-      <p class="text-secondary text-sm mb-1">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.intro)}</p>
-      <ul class="mt-1 mb-1">
-        ${RESTRICTED_ENTRY_INSTITUTIONS.institutions.map((i) => `
-          <li class="text-secondary text-sm mb-1">• <strong>${escapeHtml(i.name)}</strong> — <em>${escapeHtml(i.status)}.</em> ${escapeHtml(i.why)}</li>
-        `).join('')}
-      </ul>
-      <p class="text-sm mb-1"><strong>What to do instead.</strong> ${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.whatToDoInstead)}</p>
-      <p class="text-muted text-sm">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.source)}</p>
-    </details>` : ''}
+    </details>
 
     <div class="filter-row">
       <select class="form-control" aria-label="Filter by funding type" onchange="setFundingTypeFilter(this.value)" style="width:100%;max-width:220px">

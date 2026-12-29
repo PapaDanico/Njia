@@ -35,17 +35,14 @@ function renderTrackPage() {
 
   const doneApplications = AppState.applications.filter((a) => applicationStatus(a) === 'complete').length;
   const doneOkrs = AppState.okrs.filter((o) => okrStatus(o) === 'done').length;
+  const heroHtml = `<div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p><h1 class="mb-1">Track</h1><p class="text-secondary mb-2">Plans mean nothing without follow-through.</p></div>`;
 
   /* Nothing to track yet: say so in plain words and point at the one action
    * that creates something here, instead of an empty stats row, two tabs and
    * the word "OKRs". Setting a goal stays one tap away. */
   if (AppState.okrs.length === 0 && AppState.applications.length === 0) {
     el.innerHTML = `
-      <div class="module-rail">
-      <div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p>
-      <h1 class="mb-1">Track</h1>
-      <p class="text-secondary mb-2">Plans mean nothing without follow-through.</p></div>
-      </div>
+      <div class="module-rail">${heroHtml}</div>
       <div class="empty-state track-empty">
         <div class="icon-disc" aria-hidden="true">${icon('clipboard')}</div>
         <h2>Nothing tracked yet</h2>
@@ -60,13 +57,10 @@ function renderTrackPage() {
 
   el.innerHTML = `
     <div class="module-rail">
-    <div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p>
-    <h1 class="mb-1">Track</h1>
-    <p class="text-secondary mb-2">Plans mean nothing without follow-through.</p></div>
+    ${heroHtml}
 
     <div class="stats-row">
-      <div class="stat"><div class="value" data-stat="okrs-total">${AppState.okrs.length}</div><div class="label">OKRs</div></div>
-      <div class="stat"><div class="value" data-stat="okrs-done">${doneOkrs}</div><div class="label">OKRs Done</div></div>
+      <div class="stat"><div class="value" data-stat="okrs-done">${doneOkrs}/${AppState.okrs.length}</div><div class="label">OKRs Done</div></div>
       <div class="stat"><div class="value" data-stat="apps-done">${doneApplications}/${AppState.applications.length}</div><div class="label">Apps Done</div></div>
     </div>
     </div>
@@ -92,8 +86,7 @@ function syncTrackStats() {
     const node = document.querySelector(`#page-track [data-stat="${key}"]`);
     if (node) node.textContent = text;
   };
-  setVal('okrs-total', String(AppState.okrs.length));
-  setVal('okrs-done', String(doneOkrs));
+  setVal('okrs-done', `${doneOkrs}/${AppState.okrs.length}`);
   setVal('apps-done', `${doneApps}/${AppState.applications.length}`);
   return true;
 }
@@ -127,14 +120,6 @@ function renderTrackTabContent() {
 }
 
 /* ---------- OKRs ---------- */
-/* An OKR with no key results is not on track — there is nothing to track.
- *
- * The creation form requires at least one key result, so this only arises from
- * state saved before `keyResults` existed, which normalizeState() repairs to an
- * empty array. Without this guard such an OKR reports "on-track", can never
- * reach "done" because there is nothing to complete, and silently flips to
- * "at-risk" after 30 days with nothing the user can do to move it. Same shape
- * as the empty-steps application bug, on its sibling. */
 function okrStatus(okr) {
   const keyResults = Array.isArray(okr.keyResults) ? okr.keyResults : [];
   if (keyResults.length === 0) return 'needs-key-results';
@@ -168,6 +153,7 @@ function renderOkrsTab(container) {
   }
 
   container.innerHTML = `
+    ${AppState.okrs.length > 0 ? `
     <div class="filter-row" style="margin-bottom:1rem;display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center">
       <label class="caption" style="margin:0;font-weight:500" for="okr-status-filter">Filter:</label>
       <select id="okr-status-filter" class="form-control" onchange="setOkrStatusFilter(this.value)">
@@ -182,10 +168,7 @@ function renderOkrsTab(container) {
         <option value="recent" ${sortBy === 'recent' ? 'selected' : ''}>Most Recent</option>
         <option value="progress" ${sortBy === 'progress' ? 'selected' : ''}>Progress (High to Low)</option>
       </select>
-    </div>
-    <!-- Hidden when the list itself is empty, because the empty state below
-         carries the same "+ New OKR" button. When a status filter hides
-         existing OKRs, show a filter-specific empty state with a reset action. -->
+    </div>` : ''}
     ${filtered.length === 0 ? '' : '<button type="button" class="btn btn-primary mb-2" onclick="openOkrModal()">+ New OKR</button>'}
     ${AppState.okrs.length === 0
       ? emptyState('target', 'No goals set yet', 'An OKR is a goal for the next few months plus two or three steps that show you are getting there — for example, “Get into a diploma course” with “Shortlist 5 colleges”.', '+ New OKR', 'openOkrModal()')

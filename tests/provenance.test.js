@@ -1094,9 +1094,11 @@ test('a course with no published fee never claims to be affordable', () => {
   assert.doesNotMatch(decide, /fees_low: \(a, b\) => a\.course\.total_fees_kes - b\.course\.total_fees_kes/,
     'raw subtraction reintroduces NaN ordering for unpublished fees');
 
-  // "Cheapest in catalogue" must skip nulls: Math.min(x, null) is 0.
-  assert.match(decide, /c\.total_fees_kes == null \? min : Math\.min/,
-    'the cheapest-course figure must ignore unpublished fees');
+  // Any cheapest-course calculation in decide.js must skip nulls: Math.min(x, null) is 0.
+  if (/Math\.min\([^)]*total_fees_kes/.test(decide)) {
+    assert.match(decide, /c\.total_fees_kes == null \? min : Math\.min/,
+      'any cheapest-course figure must ignore unpublished fees');
+  }
 
   // The comparison table must not crown an unpublished fee as best value.
   assert.match(decide, /courses\.map\(row\.raw\)\.filter\(\(v\) => v != null\)/,

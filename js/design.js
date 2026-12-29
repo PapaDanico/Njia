@@ -122,18 +122,14 @@ const ODYSSEY_CONFIDENCE_LABELS = { low: 'Low — still a sketch', medium: 'Medi
 function renderOdysseyAnchors(plan) {
   const clusterOptions = Object.keys(CLUSTERS);
   const savedSet = new Set(AppState.savedCourses);
-  // Filter courses to the plan's anchor cluster when one is chosen, but
-  // never filter out the currently-selected course; saved courses sort
-  // first (starred) since they're the likeliest anchors.
+  // Show courses matching the chosen anchor cluster (plus saved courses and
+  // any currently selected course). When no cluster is chosen, show saved
+  // courses only instead of dumping ~680+ options three times into the DOM.
   const courseOptions = COURSES
-    .filter((c) => !plan.cluster || c.cluster === plan.cluster || c.id === plan.courseId)
+    .filter((c) => (plan.cluster ? c.cluster === plan.cluster : savedSet.has(c.id)) || c.id === plan.courseId)
     .slice()
     .sort((a, b) => (savedSet.has(b.id) ? 1 : 0) - (savedSet.has(a.id) ? 1 : 0));
 
-  // Course names are not unique across the catalogue: KMTC teaches the same
-  // programmes at every campus, so "Diploma in KRCHN" is 44 separate records.
-  // Labelling options by name alone rendered 44 identical lines and made the
-  // choice blind — the institution is the only thing distinguishing them.
   const instById = new Map(INSTITUTIONS.map((i) => [i.id, i]));
   const optionLabel = (c) => {
     const home = instById.get(c.institution_id);
@@ -142,15 +138,21 @@ function renderOdysseyAnchors(plan) {
 
   const course = plan.courseId ? COURSES.find((c) => c.id === plan.courseId) : null;
   const inst = course ? INSTITUTIONS.find((i) => i.id === course.institution_id) : null;
+  const basis = course
+    ? (course.total_fees_kes == null ? 'unpublished' : course.fee_observed === true ? 'published' : course.fees_confidence === 'verified' ? 'derived' : 'illustrative')
+    : null;
   const feeSummary = course ? (
     course.total_fees_kes == null
       ? 'fee not shown (check Decide for funding bands or institution schedule)'
-      : course.fee_observed === true
+      : basis === 'published'
         ? `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (published schedule)`
-        : course.fees_confidence === 'verified'
+        : basis === 'derived'
           ? `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (from sourced rate)`
           : `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (illustrative — confirm with institution)`
   ) : '';
+  const coursePlaceholder = !plan.cluster && courseOptions.length === 0
+    ? 'Pick a cluster or save a course in Decide first'
+    : 'Not set';
 
   return `
     <div class="odyssey-anchor-row">
@@ -164,7 +166,7 @@ function renderOdysseyAnchors(plan) {
       <div>
         <label class="caption" for="odyssey-course-${plan.id}">Anchor course</label>
         <select id="odyssey-course-${plan.id}" class="form-control" style="width:100%;margin-top:0.3rem" onchange="updateOdysseyCourse('${plan.id}', this.value)">
-          <option value="">Not set</option>
+          <option value="">${coursePlaceholder}</option>
           ${courseOptions.map((c) => `<option value="${c.id}" ${plan.courseId === c.id ? 'selected' : ''}>${savedSet.has(c.id) ? '★ ' : ''}${escapeHtml(optionLabel(c))}</option>`).join('')}
         </select>
       </div>
@@ -181,21 +183,14 @@ function renderOdysseyAnchors(plan) {
 }
 
 
-/* ---------- Suggestion menus ----------
+/* ---------- Suggestion hints ----------
  * Odyssey is a life-DESIGN exercise, so the year fields stay free text —
  * picking three futures off a fixed menu would not be designing one.
- * What the menus do is kill the blank page: they offer a concrete
- * starting phrase, drawn from the plan's own anchor course and cluster
- * where it has them, which lands in the field still fully editable.
- * Fast on a phone, and the words remain the user's own. */
+ * Native <datalist> hints kill the blank page without adding 15 extra
+ * <select> controls to the screen: learners can pick a concrete starting
+ * phrase drawn from their anchor course/cluster or type freely. */
 
-/* "a" or "an", decided by how the word is *said* rather than how it starts.
- * The roles these wrap are real job titles from the catalogue, and several
- * are initialisms: "an HR Assistant" and "an ICT Support Technician" are
- * correct because the letters are pronounced aitch and eye, while "a KMTC
- * placement" is correct because that one is said as letters beginning with
- * a consonant sound. Getting this wrong is small, but it lands in a plan
- * the learner is meant to read back as their own words. */
+/* "a" or "an", decided by how the word is *said* rather than how it starts. */
 function articleFor(noun) {
   const first = String(noun).trim().split(/\s+/)[0] || '';
   const isInitialism = /^[A-Z&]{2,}$/.test(first);
@@ -207,35 +202,11 @@ function articleFor(noun) {
 function odysseySuggestions(plan, yearIndex) {
   const course = plan.courseId ? COURSES.find((c) => c.id === plan.courseId) : null;
   const inst = course ? INSTITUTIONS.find((i) => i.id === course.institution_id) : null;
-  /* The role comes from CATALOGUE_ROLES, not CLUSTERS[x].paths. The paths
-   * are field names a learner cannot be shadowed by or employed as — this
-   * line used to produce "working as a Accounting" — and worse, they are
-   * aspirational, so a numbers learner planned five years around accounting
-   * when the catalogue's accounting supply is two courses. These are the
-   * job titles the catalogue can actually lead to, most-available first. */
   const roles = (plan.cluster && CATALOGUE_ROLES[plan.cluster]) || [];
-  /* 'the field' is the fallback before a cluster is chosen, which is the state
-   * every learner opens this module in. It reads correctly after a preposition
-   * — "related to the field", "an attachment in the field" — and breaks the
-   * moment an article is put in front of it: the year-4 and year-5 suggestions
-   * rendered "Working my first job as a the field" and "Established as a the
-   * field" on first open, for everyone.
-   *
-   * asRole() keeps the article for a real job title and switches to a
-   * preposition for the generic case, so both readings are English. */
   const GENERIC_ROLE = 'the field';
-  const roles_ = roles;
-  const role = roles_[0]?.role || GENERIC_ROLE;
-  const role2 = roles_[1]?.role || role;
+  const role = roles[0]?.role || GENERIC_ROLE;
+  const role2 = roles[1]?.role || role;
   const asRole = (r) => (r === GENERIC_ROLE ? 'in the field' : `as ${articleFor(r)} ${r}`);
-  /* Two more sites needed the same treatment and did not get it the first time.
-   * asRole() was written for the year-4 and year-5 lines, where the break was
-   * loudest, and the year-1 and year-2 lines went on calling articleFor(role)
-   * directly — so "Volunteer or shadow a the field to test the fit" and "Talk to
-   * two people already working as a the field" were still rendering, to every
-   * learner who opens Design before picking a course, which is all of them.
-   *
-   * aRole() is the noun-phrase form: something you can shadow. */
   const aRole = (r) => (r === GENERIC_ROLE ? 'someone working in the field' : `${articleFor(r)} ${r}`);
   const courseName = course ? course.name : 'the course I choose';
   const where = inst ? inst.name.replace(/\s*\(.*\)\s*/, '') : 'my chosen institution';
@@ -276,17 +247,6 @@ function odysseySuggestions(plan, yearIndex) {
   return byYear[yearIndex] || byYear[byYear.length - 1];
 }
 
-function applyOdysseySuggestion(planId, yearIndex, value, selectEl) {
-  if (!value) return;
-  const plan = AppState.odysseyPlans.find((p) => p.id === planId);
-  if (!plan) return;
-  plan.years[yearIndex] = value;
-  saveState();
-  const input = document.getElementById(`odyssey-year-${planId}-${yearIndex}`);
-  if (input) { input.value = value; input.focus(); }
-  if (selectEl) selectEl.selectedIndex = 0;   // menu is a filler, not a state
-}
-
 const GRAVITY_REFRAMES = [
   'Take the certificate route first, then ladder into the diploma once I am earning',
   'Study part-time or online so I can keep working while I qualify',
@@ -304,12 +264,7 @@ function applyGravityReframe(value, selectEl) {
   if (selectEl) selectEl.selectedIndex = 0;
 }
 
-/* THE EMPTY STATE NAMES THE STEP BEFORE THIS ONE.
- * With no Discover results and nothing written, the tab used to open on three
- * blank plans of "Not set" selects and an anchor list of every course in the
- * catalogue - a form with no reason to fill it. Until there is something to
- * build on, it says what to do first and offers one button. A reader who wants
- * to sketch anyway can, and once any plan holds a word the plans always show. */
+/* THE EMPTY STATE NAMES THE STEP BEFORE THIS ONE. */
 let odysseySketchAnyway = false;
 function odysseyHasContent() {
   return (AppState.odysseyPlans || []).some((p) => p.cluster || p.courseId || p.confidence
@@ -323,32 +278,16 @@ function renderOdysseyTab(container) {
         <div class="icon-disc" aria-hidden="true">${icon('map')}</div>
         <h2>Start with Discover</h2>
         <p>Your three plans build on what Discover finds about you, so do that first — it takes about 20 minutes.</p>
-        <button type="button" class="btn btn-primary" onclick="navigateTo('discover')">Start Discover</button>
+        <button type="button" class="btn btn-primary" onclick="navigateTo('discover')">Start Discovery</button>
         <p class="text-muted text-sm mt-2"><button type="button" class="link-btn" onclick="odysseySketchAnyway = true; renderDesignTabContent()">Or sketch your plans now</button></p>
       </div>`;
     return;
   }
   ensureOdysseyPlans();
-  // Colour resolves from the template, not the persisted plan — plans saved
-  // before a palette change would otherwise keep stale colours forever.
   container.innerHTML = `<div class="odyssey-plan-grid">` + AppState.odysseyPlans.map((plan) => `
     <div class="card">
       <span class="caption" style="color:${(ODYSSEY_TEMPLATE.find((t) => t.id === plan.id) || plan).color}">${plan.label}</span>
       <h2 class="mb-1">${escapeHtml(plan.subtitle)}</h2>
-      ${/* KEEPING A PROMISE THE QUESTIONNAIRE ALREADY MADE.
-            ho_2 asks "If money and image were not a factor at all, what would
-            you do?" and its placeholder tells the reader, in those words, that
-            it "feeds your Life Three Odyssey Plan". It fed nothing: the answer
-            was stored and never read, and this plan — same question, same
-            subtitle — opened blank, so the reader retyped what they had just
-            written. That is the "Backup downloaded." defect in a different
-            place: a claim the interface makes and does not keep.
-
-            Echoed rather than written into the year fields. Those are a design
-            exercise the reader authors; putting their questionnaire sentence
-            into one as though they had typed it there is presumptuous, and it
-            would make a five-year plan out of an offhand answer. Showing it
-            where they are writing is what "feeds" honestly means. */''}
       ${plan.id === 'life3' && questionnaireText('ho_2') ? `
         <div class="odyssey-echo">
           <span class="caption">In Discovery you wrote</span>
@@ -359,13 +298,11 @@ function renderOdysseyTab(container) {
         <div class="odyssey-year-row">
           <div class="odyssey-year-badge">Y${i + 1}</div>
           <div class="odyssey-year-field">
-          <input type="text" id="odyssey-year-${plan.id}-${i}" maxlength="200" value="${escapeHtml(val)}" placeholder="What happens in year ${i + 1}?"
-            oninput="updateOdysseyYear('${plan.id}', ${i}, this.value)" aria-label="${plan.label} year ${i + 1}">
-            <select class="odyssey-suggest form-control" aria-label="Insert a suggestion for ${plan.label} year ${i + 1}"
-              onchange="applyOdysseySuggestion('${plan.id}', ${i}, this.value, this)">
-              <option value="">Stuck? Insert a starting point…</option>
-              ${odysseySuggestions(plan, i).map((sug) => `<option value="${escapeHtml(sug)}">${escapeHtml(sug)}</option>`).join('')}
-            </select>
+            <input type="text" id="odyssey-year-${plan.id}-${i}" list="odyssey-sug-${plan.id}-${i}" maxlength="200" value="${escapeHtml(val)}" placeholder="Year ${i + 1} — type or pick a starter…"
+              oninput="updateOdysseyYear('${plan.id}', ${i}, this.value)" aria-label="${plan.label} year ${i + 1}">
+            <datalist id="odyssey-sug-${plan.id}-${i}">
+              ${odysseySuggestions(plan, i).map((sug) => `<option value="${escapeHtml(sug)}"></option>`).join('')}
+            </datalist>
           </div>
         </div>
       `).join('')}
@@ -512,6 +449,7 @@ function renderPrototypeTab(container) {
       <h2 class="mb-1">${icon('mail')} Prototype Conversations</h2>
       <p class="text-muted text-sm mb-2">Before committing years and money, talk to people already doing it.</p>
       ${renderList(conversations)}
+      <button type="button" class="btn btn-secondary btn-sm mt-2" onclick="navigateTo('connect')">Draft an outreach message in Connect →</button>
     </div>
     <div class="card">
       <h2 class="mb-1">${icon('compass')} Prototype Experiences</h2>

@@ -3370,3 +3370,38 @@ h1, h2, h3, .landing-h1, .landing-h2 { font-weight: 600; letter-spacing: -0.015e
 .active-filter-chip:hover, .active-filter-chip:focus-visible { border-color: var(--primary); color: var(--primary-dark); }
 .q-heading { font-size: var(--text-lg-fluid); line-height: 1.25; }
 .comparison-scroll:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* PR 2 components (token-only, light + dark safe, >= 12px floor). */
+.shared-device-banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--space-2); padding: var(--space-2) var(--space-4);
+  background: var(--bg-card); border-bottom: 2px solid var(--primary);
+  color: var(--text-primary); font-size: var(--fs-sm);
+}
+.shared-device-banner.hidden { display: none; }
+.shared-device-banner-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.readiness-inputs-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+}
+.readiness-field { display: flex; flex-direction: column; gap: 0.25rem; }
+.readiness-results { display: grid; gap: var(--space-2); }
+.readiness-row {
+  padding: var(--space-3); border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--bg-card);
+}
+.readiness-row.readiness-met { border-left: 3px solid var(--success, #2E6B3E); }
+.readiness-row.readiness-missed { border-left: 3px solid var(--primary); }
+.readiness-row-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+.readiness-badge { font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
+.hef-estimator-summary { cursor: pointer; font-size: var(--fs-md); }
+.compare-picker { display: grid; gap: var(--space-1); }
+.compare-pick-item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); cursor: pointer; padding: 0.2rem 0; }
+.outreach-log-list { display: grid; gap: var(--space-2); }
+.outreach-log-item {
+  padding: var(--space-3); border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--bg-surface, var(--bg-card));
+}
+.guide-checklist { display: grid; gap: var(--space-1); }
+@media print { .shared-device-banner, .readiness-panel, .hef-estimator { display: none !important; } }
+

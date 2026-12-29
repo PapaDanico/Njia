@@ -7,7 +7,7 @@
  * data — bump CACHE_VERSION on every deploy that changes cached files.
  */
 
-const CACHE_VERSION = 'njia-v372';
+const CACHE_VERSION = 'njia-v373';
 const ICON_ASSETS = [
   './icons/icon-192x192.png', './icons/icon-512x512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
@@ -29,6 +29,9 @@ const CACHE_ASSETS = [
   './js/discover.js',
   './js/design.js',
   './js/decide.js',
+  './js/readiness.js',
+  './js/tools-guides.js',
+  './js/counsellor.js',
   './js/connect.js',
   './js/track.js',
   './js/help.js',
@@ -43,6 +46,7 @@ const CACHE_ASSETS = [
   './data/labour-market.js',
   './data/sectors.js',
   './data/regulators.js',
+  './data/subject-rules.js',
   ...ICON_ASSETS
 ];
 

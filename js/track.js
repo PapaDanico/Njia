@@ -372,6 +372,7 @@ function renderApplicationsTab(container) {
         <option value="progress" ${sortBy === 'progress' ? 'selected' : ''}>Progress (High to Low)</option>
         <option value="name" ${sortBy === 'name' ? 'selected' : ''}>Course Name (A-Z)</option>
       </select>
+      <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto" onclick="exportDeadlinesIcs()">${icon('calendar')} Export Deadlines (.ics)</button>
     </div>
   ` : '';
 
@@ -397,6 +398,14 @@ function setApplicationSortBy(sortBy) {
   document.getElementById('app-sort-filter')?.focus();
 }
 
+function setApplicationTargetDate(appId, value) {
+  const app = AppState.applications.find((a) => a.id === appId);
+  if (!app) return;
+  app.targetDate = value || '';
+  saveState();
+  showToast(value ? `Target deadline set to ${value}.` : 'Target deadline cleared.', 'info');
+}
+
 function renderApplicationTimeline(app) {
   const doneCount = app.steps.filter((s) => s.done).length;
   const instName = app.institutionName || '';
@@ -409,6 +418,10 @@ function renderApplicationTimeline(app) {
           ${instName ? `<p class="text-muted text-sm">${escapeHtml(instName)}${county ? ` · ${escapeHtml(county)}` : ''}</p>` : ''}
         </div>
         <span class="text-muted text-sm">${doneCount}/${app.steps.length}</span>
+      </div>
+      <div class="flex items-center gap-1 mt-1 mb-1" style="flex-wrap:wrap">
+        <label class="caption" for="app-deadline-${escapeHtml(app.id)}" style="margin:0">Target deadline:</label>
+        <input type="date" id="app-deadline-${escapeHtml(app.id)}" class="form-control" style="width:auto;padding:0.25rem 0.5rem;font-size:0.85rem" value="${escapeHtml(app.targetDate || '')}" onchange="setApplicationTargetDate('${app.id}', this.value)">
       </div>
       <div class="timeline mt-2">
         ${app.steps.map((step, i) => `

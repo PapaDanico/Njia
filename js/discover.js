@@ -1082,6 +1082,7 @@ function openReportPreviewModal() {
     <div class="btn-row mt-3">
       <button type="button" class="btn btn-secondary btn-sm" onclick="downloadReportPDF()">${icon('file')} PDF</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="shareReportWhatsApp()">${icon('phone')} WhatsApp</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="copyParentSummary()">${icon('users')} Copy Parent/SMS Brief</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="shareDiscoverResult()">${icon('link')} Copy / Share</button>
     </div>
   `);
@@ -1095,6 +1096,58 @@ function openReportPreviewModal() {
  * channel that matters most for this audience, so it was also the costliest
  * place to have it wrong. */
 const NJIA_SITE_URL = 'https://njiacareerpathways.work/';
+
+function buildParentSummary() {
+  const results = AppState.questionnaire.results;
+  if (!results) return null;
+  const primaryC = CLUSTERS[results.primary];
+  const secondaryC = CLUSTERS[results.secondary];
+  const effectiveGrade = typeof getEffectiveGrade === 'function' ? getEffectiveGrade() : results.constraints?.grade;
+  const saved = AppState.savedCourses.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean).slice(0, 4);
+
+  const lines = [
+    'NJIA CAREER PATHWAY SUMMARY (FOR FAMILY DISCUSSION)',
+    `Direction: ${resultTie().length ? resultNames() + ' (tie)' : primaryC.name} (also aligned: ${secondaryC.name})`,
+    effectiveGrade ? `KCSE Grade Used: ${effectiveGrade}` : 'KCSE Grade: Not set yet'
+  ];
+
+  if (saved.length) {
+    lines.push('', 'Shortlisted Courses:');
+    saved.forEach((c) => {
+      const inst = INSTITUTIONS.find((i) => i.id === c.institution_id);
+      const fee = c.total_fees_kes == null ? 'Fee not published (confirm with college)' : `Ksh ${c.total_fees_kes.toLocaleString('en-KE')}`;
+      const reg = typeof matchRegulator === 'function' ? matchRegulator(c) : null;
+      lines.push(`- ${c.name} | ${inst ? inst.name : 'Institution'}${inst?.county ? ` (${inst.county})` : ''} | ${fee}${reg ? ` | Regulated by ${reg.name}` : ''}`);
+    });
+  } else {
+    lines.push('', 'No courses shortlisted yet — open Decide together on Njia to compare local colleges, tuition evidence and funding.');
+  }
+
+  lines.push(
+    '',
+    'Key Checks Before Paying Any Deposit:',
+    '1. Confirm official programme entry & cut-offs on students.kuccps.net (or directly with the college/KMTC).',
+    '2. Apply for HEF funding (portal.hef.co.ke) plus County & NG-CDF bursaries.',
+    '3. Remember: no genuine scholarship asks for an application fee.',
+    '',
+    `Explore free & offline at ${NJIA_SITE_URL}`
+  );
+  return lines.join('\n');
+}
+
+function copyParentSummary() {
+  const text = buildParentSummary();
+  if (!text) return;
+  if (typeof copyTextWithFallback === 'function') {
+    copyTextWithFallback(text, 'Parent/SMS summary copied — ready to paste into WhatsApp or SMS.');
+    return;
+  }
+  navigator.clipboard?.writeText(text).then(() => {
+    showToast('Parent/SMS summary copied — ready to paste into WhatsApp or SMS.', 'success');
+  }).catch(() => {
+    showToast('Could not copy automatically — try again.', 'error');
+  });
+}
 
 function buildReportSummary() {
   const results = AppState.questionnaire.results;

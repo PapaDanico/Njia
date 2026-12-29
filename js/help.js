@@ -209,12 +209,14 @@ function renderHelpPage() {
 
     <div class="odyssey-tabs" role="tablist" aria-label="Help sections" onkeydown="handleTablistKeydown(event)">
       <button type="button" id="help-tab-faq" class="odyssey-tab ${tab === 'faq' ? 'active' : ''}" role="tab" aria-selected="${tab === 'faq' ? 'true' : 'false'}" tabindex="${tab === 'faq' ? '0' : '-1'}" onclick="setHelpTab('faq')">${icon('info')}Questions</button>
+      <button type="button" id="help-tab-guides" class="odyssey-tab ${tab === 'guides' ? 'active' : ''}" role="tab" aria-selected="${tab === 'guides' ? 'true' : 'false'}" tabindex="${tab === 'guides' ? '0' : '-1'}" onclick="setHelpTab('guides')">${icon('compass')}Interactive Guides</button>
       <button type="button" id="help-tab-tutorials" class="odyssey-tab ${tab === 'tutorials' ? 'active' : ''}" role="tab" aria-selected="${tab === 'tutorials' ? 'true' : 'false'}" tabindex="${tab === 'tutorials' ? '0' : '-1'}" onclick="setHelpTab('tutorials')">${icon('map')}Tutorials</button>
       <button type="button" id="help-tab-glossary" class="odyssey-tab ${tab === 'glossary' ? 'active' : ''}" role="tab" aria-selected="${tab === 'glossary' ? 'true' : 'false'}" tabindex="${tab === 'glossary' ? '0' : '-1'}" onclick="setHelpTab('glossary')">${icon('file')}Glossary</button>
     </div>
 
     <div id="help-tab-content" role="tabpanel" aria-labelledby="help-tab-${tab}">${
-      tab === 'tutorials' ? renderHelpTutorials()
+      tab === 'guides' && typeof renderInteractiveGuidesTab === 'function' ? renderInteractiveGuidesTab()
+      : tab === 'tutorials' ? renderHelpTutorials()
       : tab === 'glossary' ? renderHelpGlossary()
       : renderHelpFaq()
     }</div>
@@ -235,7 +237,8 @@ function setHelpTab(tab) {
       btn.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
     panel.setAttribute('aria-labelledby', `help-tab-${tab}`);
-    panel.innerHTML = tab === 'tutorials' ? renderHelpTutorials()
+    panel.innerHTML = tab === 'guides' && typeof renderInteractiveGuidesTab === 'function' ? renderInteractiveGuidesTab()
+      : tab === 'tutorials' ? renderHelpTutorials()
       : tab === 'glossary' ? renderHelpGlossary()
       : renderHelpFaq();
     replayFadeIn(panel);

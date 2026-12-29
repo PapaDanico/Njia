@@ -187,11 +187,11 @@ const page = `<!doctype html>
 <link rel="icon" href="/icons/icon-192x192.png">
 <link rel="stylesheet" href="/css/styles.css">
 <style>${SITE_SHELL_CSS}
-  body { max-width: 62rem; margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
+  body { max-width: min(110rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .94rem; }
   th, td { text-align: left; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
   .n { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; text-align: right; width: 4em; padding-right: .8rem; }
-  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: .5rem;
+  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: var(--radius-sm, 3px);
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   code { font-family: var(--mono); font-size: .9em; }
   /* The app stylesheet zeroes paragraph margins and strips list markers,
@@ -199,21 +199,21 @@ const page = `<!doctype html>
      spacing. A plain document page has no such component, so without these it
      renders as one unbroken slab with headings touching the line above and
      bullets that are not bullets. */
-  p { margin: 0 0 .9rem; }
+  p { margin: 0 0 .9rem; max-width: 72ch; }
   h1 { margin: .3rem 0 .6rem; }
   h2 { margin: 2rem 0 .6rem; }
-  ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+  ul { margin: 0 0 .9rem; padding-left: 1.3rem; max-width: 72ch; }
   li { list-style: disc; margin-bottom: .45rem; }
   .lede { font-size: 1.08rem; }
   .back { display: inline-block; margin-bottom: .5rem; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--text-muted); }
 
   .brief-head { display: flex; align-items: center; gap: .75rem; padding-bottom: .8rem;
                 margin-bottom: 1.2rem; border-bottom: 2px solid var(--border); }
   .brief-mark svg { width: 2.4rem; height: 2.4rem; display: block; }
   .brief-word { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; }
-  .brief-tag { font-size: .8rem; opacity: .75; }
-  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; opacity: .8; }
+  .brief-tag { font-size: .8rem; color: var(--text-muted); }
+  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; color: var(--text-muted); }
   @media (max-width: 30rem) {
     .brief-head { flex-wrap: wrap; }
     .brief-meta { margin-left: 0; text-align: left; width: 100%; }

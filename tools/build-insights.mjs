@@ -136,7 +136,7 @@ const page = `<!doctype html>
 <link rel="icon" href="/icons/icon-192x192.png">
 <link rel="stylesheet" href="/css/styles.css">
 <style>${SITE_SHELL_CSS}
-  body { max-width: min(90rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1rem, 2.5vw, 2.25rem) 4rem; }
+  body { max-width: min(110rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1rem, 2.5vw, 2.25rem) 4rem; }
   p { margin: 0 0 .9rem; }
   main p, main li, .dek { max-width: var(--prose-max, 68ch); }
   h1 { margin: .3rem 0 .6rem; }
@@ -149,15 +149,15 @@ const page = `<!doctype html>
                 margin-bottom: 1.2rem; border-bottom: 2px solid var(--border); }
   .brief-mark svg { width: 2.4rem; height: 2.4rem; display: block; }
   .brief-word { font-weight: 800; font-size: 1.15rem; }
-  .brief-tag { font-size: var(--fs-sm, .8125rem); opacity: .8; }
-  .brief-meta { margin-left: auto; text-align: right; font-size: var(--fs-sm, .8125rem); opacity: .85; }
+  .brief-tag { font-size: var(--fs-sm, .8125rem); color: var(--text-muted); }
+  .brief-meta { margin-left: auto; text-align: right; font-size: var(--fs-sm, .8125rem); color: var(--text-muted); }
   @media screen { .brief-head { display: none; } }
   .limit { border-left: 4px solid var(--primary, #8B2500); background: rgba(139,37,0,.06);
            padding: .9rem 1.1rem; margin: 1.2rem 0 1.6rem; border-radius: 0 .5rem .5rem 0; }
   .limit p:last-child { margin-bottom: 0; }
   .toc li { list-style: decimal; }
   .brief { border-top: 1px solid var(--border); padding-top: 1.6rem; margin-top: 2rem; }
-  .dek { font-size: 1.05rem; opacity: .9; margin-bottom: 1.1rem; }
+  .dek { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.1rem; }
   .fig-inline { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .now { font-weight: 500; }
   .notes { margin: 1rem 0 0; max-width: var(--prose-max, 68ch); }

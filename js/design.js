@@ -36,6 +36,10 @@ const PROTOTYPE_SUGGESTIONS = {
     conversations: ['Ask an accountant about the KASNEB/CPA pathway', 'Talk to a bank officer about entry-level requirements'],
     experiences: ['Build a simple personal budget or business ledger', 'Complete a free intro course in bookkeeping or Excel']
   },
+  maker: {
+    conversations: ['Talk to a certified electrician, plumber, or mechanic about how they got licensed', 'Ask a workshop or site supervisor what practical skills they test first'],
+    experiences: ['Visit a local TVET or vocational training centre workshop on an open day', 'Shadow a certified tradesperson or technician for half a day']
+  },
   general: {
     conversations: ['Talk to two people in careers you\'re considering', 'Ask someone doing what you might want: "What surprised you?"'],
     experiences: ['Attend one open day at an institution you\'re considering', 'Shadow someone at work for half a day']
@@ -45,6 +49,7 @@ const PROTOTYPE_SUGGESTIONS = {
 function renderDesignPage() {
   const el = document.getElementById('page-design');
   if (!el) return;
+  const activeTab = AppState.viewFilters.designActiveTab || 'odyssey';
 
   el.innerHTML = `
     <div class="module-rail">
@@ -52,12 +57,12 @@ function renderDesignPage() {
       <h1 class="mb-1">Design</h1>
       <p class="text-secondary mb-2">Design multiple viable futures, not just one — a life-design approach built for exploring options before committing.</p></div>
     </div>
-    <div class="odyssey-tabs" role="tablist">
+    <div class="odyssey-tabs" role="tablist" aria-label="Design tools" onkeydown="handleTablistKeydown(event)">
       ${[['odyssey', 'map', 'Odyssey'], ['portfolio', 'scale', 'Portfolio'], ['prototype', 'check-circle', 'Prototype'], ['gravity', 'mountain', 'Gravity']].map(([key, ic, label]) => `
-        <button type="button" class="odyssey-tab ${AppState.viewFilters.designActiveTab === key ? 'active' : ''}" role="tab" onclick="setDesignTab('${key}')">${icon(ic)}${label}</button>
+        <button type="button" id="design-tab-${key}" class="odyssey-tab ${activeTab === key ? 'active' : ''}" role="tab" aria-selected="${activeTab === key ? 'true' : 'false'}" tabindex="${activeTab === key ? '0' : '-1'}" onclick="setDesignTab('${key}')">${icon(ic)}${label}</button>
       `).join('')}
     </div>
-    <div id="design-tab-content"></div>
+    <div id="design-tab-content" role="tabpanel" aria-labelledby="design-tab-${activeTab}"></div>
   `;
 
   renderDesignTabContent();
@@ -66,6 +71,20 @@ function renderDesignPage() {
 function setDesignTab(tab) {
   AppState.viewFilters.designActiveTab = tab;
   saveState();
+  const page = document.getElementById('page-design');
+  const tabs = page?.querySelectorAll('.odyssey-tabs [role="tab"]');
+  const panel = document.getElementById('design-tab-content');
+  if (tabs && tabs.length && panel) {
+    tabs.forEach((btn) => {
+      const isSelected = btn.id === `design-tab-${tab}`;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+    panel.setAttribute('aria-labelledby', `design-tab-${tab}`);
+    renderDesignTabContent();
+    return;
+  }
   renderDesignPage();
 }
 
@@ -123,6 +142,15 @@ function renderOdysseyAnchors(plan) {
 
   const course = plan.courseId ? COURSES.find((c) => c.id === plan.courseId) : null;
   const inst = course ? INSTITUTIONS.find((i) => i.id === course.institution_id) : null;
+  const feeSummary = course ? (
+    course.total_fees_kes == null
+      ? 'fee not shown (check Decide for funding bands or institution schedule)'
+      : course.fee_observed === true
+        ? `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (published schedule)`
+        : course.fees_confidence === 'verified'
+          ? `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (from sourced rate)`
+          : `<span class="num">${formatKes(course.total_fees_kes)}</span> tuition (illustrative — confirm with institution)`
+  ) : '';
 
   return `
     <div class="odyssey-anchor-row">
@@ -148,7 +176,7 @@ function renderOdysseyAnchors(plan) {
         </select>
       </div>
     </div>
-    ${course ? `<p class="text-muted text-sm mb-2">${icon('pin')} ${escapeHtml(inst ? inst.name : 'Unknown institution')} · <span class="num">${course.duration_months == null ? 'Duration not published' : course.duration_months + ' mo'}</span> · <span class="num">${formatKes(course.total_fees_kes)}</span> tuition · min grade <span class="num">${escapeHtml(course.min_grade || 'None')}</span> — figures from the Decide catalogue, illustrative pending verification.</p>` : ''}
+    ${course ? `<p class="text-muted text-sm mb-2">${icon('pin')} ${escapeHtml(inst ? inst.name : 'Unknown institution')} · <span class="num">${course.duration_months == null ? 'Duration not published' : course.duration_months + ' mo'}</span> · ${feeSummary} · min grade <span class="num">${escapeHtml(course.min_grade || 'None')}</span>.</p>` : ''}
   `;
 }
 
@@ -332,7 +360,7 @@ function renderOdysseyTab(container) {
           <div class="odyssey-year-badge">Y${i + 1}</div>
           <div class="odyssey-year-field">
           <input type="text" id="odyssey-year-${plan.id}-${i}" maxlength="200" value="${escapeHtml(val)}" placeholder="What happens in year ${i + 1}?"
-            onchange="updateOdysseyYear('${plan.id}', ${i}, this.value)" aria-label="${plan.label} year ${i + 1}">
+            oninput="updateOdysseyYear('${plan.id}', ${i}, this.value)" aria-label="${plan.label} year ${i + 1}">
             <select class="odyssey-suggest form-control" aria-label="Insert a suggestion for ${plan.label} year ${i + 1}"
               onchange="applyOdysseySuggestion('${plan.id}', ${i}, this.value, this)">
               <option value="">Stuck? Insert a starting point…</option>
@@ -384,10 +412,10 @@ function updateOdysseyConfidence(planId, value) {
 
 /* ---------- Life Portfolio Visualiser ---------- */
 const PORTFOLIO_GAUGES = [
-  { key: 'health', label: 'Health', icon: '💪', color: '#55802d' },
-  { key: 'work', label: 'Work', icon: '💼', color: '#0e7ba6' },
-  { key: 'play', label: 'Play', icon: '🎮', color: '#8a5310' },
-  { key: 'love', label: 'Love', icon: '❤️', color: '#c0326f' }
+  { key: 'health', label: 'Health', icon: 'check-circle', color: 'var(--secondary)' },
+  { key: 'work', label: 'Work', icon: 'target', color: 'var(--primary)' },
+  { key: 'play', label: 'Play', icon: 'compass', color: 'var(--accent-ink)' },
+  { key: 'love', label: 'Love', icon: 'users', color: 'var(--primary-dark)' }
 ];
 
 function renderPortfolioTab(container) {
@@ -396,7 +424,7 @@ function renderPortfolioTab(container) {
       <p class="text-secondary text-sm mb-2">Drag each slider to reflect how much time and energy that area of your life gets <em>right now</em> — not how you wish it were.</p>
       ${PORTFOLIO_GAUGES.map((g) => `
         <div class="portfolio-gauge">
-          <div class="gauge-label"><span>${g.icon} ${g.label}</span><span id="gauge-val-${g.key}" class="num">${AppState.portfolio[g.key]}%</span></div>
+          <div class="gauge-label"><span>${icon(g.icon)} ${g.label}</span><span id="gauge-val-${g.key}" class="num">${AppState.portfolio[g.key]}%</span></div>
           <input type="range" min="0" max="100" value="${AppState.portfolio[g.key]}" style="accent-color:${g.color}"
             oninput="updatePortfolioGauge('${g.key}', this.value)" aria-label="${g.label} level">
         </div>
@@ -404,7 +432,7 @@ function renderPortfolioTab(container) {
     </div>
     <div class="card">
       <h2 class="mb-1">Reading your portfolio</h2>
-      <p class="text-secondary text-sm">${portfolioInsight()}</p>
+      <p id="portfolio-insight" class="text-secondary text-sm">${portfolioInsight()}</p>
     </div>
   `;
 }
@@ -413,6 +441,8 @@ function updatePortfolioGauge(key, value) {
   AppState.portfolio[key] = Number(value);
   const label = document.getElementById(`gauge-val-${key}`);
   if (label) label.textContent = `${value}%`;
+  const insight = document.getElementById('portfolio-insight');
+  if (insight) insight.textContent = portfolioInsight();
   saveState();
 }
 
@@ -472,18 +502,19 @@ function renderPrototypeTab(container) {
 
   container.innerHTML = `
     <div class="card">
-      <span class="caption">Explore suggestions for</span>
-      <select class="form-control" onchange="setPrototypeCluster(this.value)" style="width:100%;max-width:260px;margin-top:0.4rem">
+      <label class="caption" for="prototype-cluster-select">Explore suggestions for</label>
+      <select id="prototype-cluster-select" class="form-control" onchange="setPrototypeCluster(this.value)" style="width:100%;max-width:260px;margin-top:0.4rem">
+        <option value="general" ${activeCluster === 'general' ? 'selected' : ''}>General (before Discovery)</option>
         ${clusterOptions.map((c) => `<option value="${c}" ${activeCluster === c ? 'selected' : ''}>${CLUSTERS[c].name}</option>`).join('')}
       </select>
     </div>
     <div class="card">
-      <h2 class="mb-1">💬 Prototype Conversations</h2>
+      <h2 class="mb-1">${icon('mail')} Prototype Conversations</h2>
       <p class="text-muted text-sm mb-2">Before committing years and money, talk to people already doing it.</p>
       ${renderList(conversations)}
     </div>
     <div class="card">
-      <h2 class="mb-1">🔬 Prototype Experiences</h2>
+      <h2 class="mb-1">${icon('compass')} Prototype Experiences</h2>
       <p class="text-muted text-sm mb-2">Short, low-risk tastes of the work itself.</p>
       ${renderList(experiences)}
     </div>

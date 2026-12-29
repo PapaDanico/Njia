@@ -44,19 +44,23 @@ const MERGED_STATE_CONTAINERS = ['questionnaire', 'portfolio', 'decideFilters', 
 
 let AppState = loadState();
 
+function restoreStateFromObject(parsed) {
+  const defaults = defaultState();
+  const merged = Object.assign(defaults, parsed);
+  MERGED_STATE_CONTAINERS.forEach((key) => {
+    if (parsed[key] && typeof parsed[key] === 'object') {
+      merged[key] = Object.assign(defaultState()[key], parsed[key]);
+    }
+  });
+  return normalizeState(merged);
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    const defaults = defaultState();
-    const merged = Object.assign(defaults, parsed);
-    MERGED_STATE_CONTAINERS.forEach((key) => {
-      if (parsed[key] && typeof parsed[key] === 'object') {
-        merged[key] = Object.assign(defaultState()[key], parsed[key]);
-      }
-    });
-    return normalizeState(merged);
+    return restoreStateFromObject(parsed);
   } catch (err) {
     console.warn('Njia: could not read saved state, starting fresh.', err);
     return defaultState();
@@ -198,10 +202,20 @@ function resetState() {
 /* ---------- Routing ---------- */
 const PAGES = ['home', 'discover', 'design', 'decide', 'connect', 'track', 'help'];
 
-function navigateTo(pageId) {
+function navigateTo(pageId, opts = {}) {
   if (!PAGES.includes(pageId)) return;
   AppState.currentPage = pageId;
   saveState();
+  if (!opts.fromHistory && typeof history !== 'undefined' && typeof history.pushState === 'function') {
+    const currentHash = window.location.hash.replace('#', '');
+    const targetHash = pageId === 'home' ? '' : pageId;
+    if (currentHash !== targetHash) {
+      try {
+        const nextUrl = targetHash ? `#${targetHash}` : `${window.location.pathname}${window.location.search}`;
+        history.pushState({ page: pageId }, '', nextUrl);
+      } catch (_) { /* opaque/file origins may restrict pushState */ }
+    }
+  }
   // focusHeading: true only for user-triggered navigation, not the initial
   // render — stealing focus on first load would be surprising, not helpful.
   renderRoute({ focusHeading: true });
@@ -215,23 +229,50 @@ const PAGE_LABELS = { home: '', discover: 'Discover', design: 'Design', decide: 
 function updateTrackBadge() {
   const needsAttention = AppState.savedCourses.length > 0 && AppState.applications.length === 0;
   document.querySelector('.nav-item[data-page="track"]')?.classList.toggle('has-badge', needsAttention);
+  const savedLink = document.getElementById('mobile-saved-link');
+  if (savedLink) {
+    const n = AppState.savedCourses.length;
+    savedLink.textContent = n > 0 ? `Saved courses (${n})` : 'Saved courses';
+  }
 }
 
-// The header/mobile-menu CTA mirrors the hero CTA's completed-state
-// wording — both live outside renderHomePage's innerHTML (header is
-// static app-shell markup), so they need their own sync point.
+// The header/mobile-menu CTA mirrors the hero CTA's state wording — both live
+// outside renderHomePage's innerHTML, so they need their own sync point.
 function updateHeaderCta() {
-  const text = AppState.questionnaire.completed ? 'Revisit Discovery' : 'Start Discovery';
+  const answeredCount = Object.keys(AppState.questionnaire?.answers || {}).length;
+  const text = AppState.questionnaire.completed
+    ? 'Revisit Discovery'
+    : answeredCount > 0 ? 'Resume Discovery' : 'Start Discovery';
   const headerBtn = document.getElementById('header-cta-btn');
   if (headerBtn) headerBtn.textContent = text;
   const mobileBtn = document.getElementById('mobile-menu-cta-btn');
   if (mobileBtn) mobileBtn.textContent = `${text} →`;
 }
 
+/* Shared WAI-ARIA tablist keyboard navigation (ArrowLeft/Right/Home/End). */
+function handleTablistKeydown(event) {
+  const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+  if (!keys.includes(event.key)) return;
+  const list = event.currentTarget;
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx === -1 || !tabs.length) return;
+  event.preventDefault();
+  let next = idx;
+  if (event.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+  else if (event.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = tabs.length - 1;
+  tabs[next].focus();
+  tabs[next].click();
+}
+
 /* ---------- Header: grouped nav dropdowns + mobile menu ---------- */
-function closeNavDropdowns() {
+function closeNavDropdowns(restoreFocus = false) {
+  const openBtn = restoreFocus ? document.querySelector('.landing-nav-dropdown-btn[aria-expanded="true"]') : null;
   document.querySelectorAll('.landing-nav-dropdown-menu.open').forEach((m) => m.classList.remove('open'));
   document.querySelectorAll('.landing-nav-dropdown-btn[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  if (openBtn) openBtn.focus();
 }
 
 function toggleNavDropdown(btn) {
@@ -246,7 +287,7 @@ function toggleNavDropdown(btn) {
 }
 
 // Kept as an alias — navigateTo() and the document click handler call it.
-function closeModulesDropdown() { closeNavDropdowns(); }
+function closeModulesDropdown(restoreFocus = false) { closeNavDropdowns(restoreFocus); }
 
 /* Learn-menu links target landing sections; from a module page, go home
  * first and scroll once the landing has rendered. */
@@ -280,12 +321,15 @@ function toggleMobileMenu() {
   }
 }
 
-function closeMobileMenu() {
+function closeMobileMenu(restoreFocus = false) {
   const menu = document.getElementById('mobile-menu');
   const toggle = document.getElementById('nav-toggle');
   if (!menu || !menu.classList.contains('open')) return;
   menu.classList.remove('open');
-  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) toggle.focus();
+  }
 }
 
 function navigateAndCloseMenu(page) {
@@ -296,11 +340,12 @@ function navigateAndCloseMenu(page) {
 function scrollAndCloseMenu(id) {
   const wasOpen = document.getElementById('mobile-menu')?.classList.contains('open');
   closeMobileMenu();
+  if (AppState.currentPage !== 'home') navigateTo('home');
   // Let the drawer's close transition (and the overflow:hidden release)
   // settle before scrolling, so the anchor lands where expected instead
   // of the mid-close layout shift throwing scrollIntoView off.
   if (wasOpen) setTimeout(() => scrollToLanding(id), 150);
-  else scrollToLanding(id);
+  else requestAnimationFrame(() => scrollToLanding(id));
 }
 
 /* ---------- Page modules, loaded on demand ----------
@@ -588,9 +633,13 @@ function openModal(contentHtml) {
     dialog.removeAttribute('aria-labelledby');
   }
 
-  modalPreviouslyFocused = document.activeElement;
+  if (!overlay.classList.contains('open')) {
+    modalPreviouslyFocused = document.activeElement;
+  }
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
+  const appRoot = document.getElementById('app');
+  if (appRoot) appRoot.inert = true;
   // Without this the page behind the sheet scrolls under the user's finger on
   // a phone, which reads as the modal having lost its place.
   document.body.classList.add('modal-open');
@@ -604,8 +653,10 @@ function closeModal() {
   if (!overlay) return;
   overlay.classList.remove('open');
   overlay.setAttribute('aria-hidden', 'true');
+  const appRoot = document.getElementById('app');
+  if (appRoot) appRoot.inert = false;
   document.body.classList.remove('modal-open');
-  if (modalPreviouslyFocused && typeof modalPreviouslyFocused.focus === 'function') {
+  if (modalPreviouslyFocused && modalPreviouslyFocused.isConnected && typeof modalPreviouslyFocused.focus === 'function') {
     modalPreviouslyFocused.focus({ preventScroll: true });
   }
   modalPreviouslyFocused = null;
@@ -664,7 +715,7 @@ function replayFadeIn(el) {
  * data-theme is stamped pre-paint by the inline script in index.html;
  * this manager keeps the toggle button, meta theme-color and system-
  * preference changes in sync with it. */
-const THEME_COLORS = { light: '#FAF9F5', dark: '#16130f' };
+const THEME_COLORS = { light: '#FAF9F5', dark: '#241002' };
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -1140,7 +1191,10 @@ function renderHomePage() {
   const el = document.getElementById('page-home');
   if (!el) return;
   const completed = AppState.questionnaire.completed;
-  const primaryCluster = AppState.questionnaire.results?.primary;
+  const answeredCount = Object.keys(AppState.questionnaire?.answers || {}).length;
+  const inProgress = !completed && answeredCount > 0;
+  const ctaLabel = completed ? 'Revisit Discover' : inProgress ? 'Resume Discover' : 'Start Discover';
+  const ctaNote = inProgress ? `${answeredCount} answered so far` : 'about 20 minutes';
 
   el.innerHTML = `
     <div class="landing">
@@ -1150,13 +1204,13 @@ function renderHomePage() {
           <p class="landing-hero-eyebrow">For Kenyan school-leavers</p>
           <h1 class="landing-h1">What to study after KCSE, what it costs, <span class="hl-gold">and who helps pay.</span></h1>
           <p class="landing-sub">Find the courses your grade opens, the fees each institution publishes, and the funding you can apply for. Free, no sign-up, and your answers stay on this device.</p>
-          <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${completed ? 'Revisit Discover' : 'Start Discover'} <span class="landing-cta-note">about 20 minutes</span> →</button>
+          <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${ctaLabel} <span class="landing-cta-note">${ctaNote}</span> →</button>
           <ul class="landing-secondary" aria-label="Other ways in">
             <li><a href="./#decide" onclick="navigateTo('decide');return false">Browse courses and fees</a></li>
             <li><a href="./after-kcse/">Got your KCSE results? What to do next</a></li>
             <li><a href="./help/">Questions and answers</a></li>
           </ul>
-          ${completed ? `<p class="landing-result">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong>${escapeHtml(resultNames())}</strong>.</p>` : ''}
+          ${completed ? `<p class="landing-result">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong>${escapeHtml(resultNames())}</strong> · <a href="./#decide" onclick="navigateTo('decide');return false">See matched courses →</a></p>` : ''}
         </div>
         <div class="landing-hero-aside">
           ${renderApplicationClock()}
@@ -1173,8 +1227,8 @@ function renderHomePage() {
       ${AppState.savedCourses.length > 0 ? (() => {
         const savedCount = AppState.savedCourses.length;
         const hasApplication = AppState.applications.length > 0;
-        const onclick = hasApplication ? "navigateTo('track');return false" : "goToSavedCourses();return false";
-        const cta = hasApplication ? 'View your progress →' : 'Pick one and start →';
+        const onclick = hasApplication ? "AppState.viewFilters.trackActiveTab='applications';navigateTo('track');return false" : "goToSavedCourses();return false";
+        const cta = hasApplication ? 'View your applications →' : 'Compare and start →';
         return `
         <section class="landing-block-tight">
           <div class="landing-teaser-box">
@@ -1350,9 +1404,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!e.target.closest('.landing-nav-dropdown')) closeModulesDropdown();
   });
   document.addEventListener('keydown', (e) => {
+    const openMenu = document.querySelector('.landing-nav-dropdown-menu.open');
+    if (openMenu && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const items = Array.from(openMenu.querySelectorAll('[role="menuitem"]'));
+      if (items.length) {
+        e.preventDefault();
+        const idx = items.indexOf(document.activeElement);
+        const next = e.key === 'ArrowDown'
+          ? (idx < 0 ? 0 : (idx + 1) % items.length)
+          : (idx <= 0 ? items.length - 1 : idx - 1);
+        items[next].focus();
+      }
+      return;
+    }
     if (e.key !== 'Escape') return;
-    closeMobileMenu();
-    closeModulesDropdown();
+    closeMobileMenu(true);
+    closeModulesDropdown(true);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -1371,25 +1438,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (focusables.length === 0) { e.preventDefault(); return; }
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    const outsideOrDialog = document.activeElement === dialog || !dialog.contains(document.activeElement);
+    if (e.shiftKey && (document.activeElement === first || outsideOrDialog)) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && (document.activeElement === last || outsideOrDialog)) {
       e.preventDefault();
       first.focus();
     }
   });
 
-  // Respect a deep-link hash (e.g. from manifest.json shortcuts) on first
-  // load only — in-app tab navigation deliberately doesn't touch the URL.
+  // Respect a deep-link hash (e.g. from manifest.json shortcuts) on first load
+  // and keep hashchange / browser Back-Forward navigation in sync.
   const hashPage = window.location.hash.replace('#', '');
   if (PAGES.includes(hashPage)) AppState.currentPage = hashPage;
-  // A hash changed on an already-open page (a pasted /#decide, a link from
-  // outside the app shell) fires no load, so route it here as well.
-  window.addEventListener('hashchange', () => {
-    const page = window.location.hash.replace('#', '');
-    if (PAGES.includes(page) && page !== AppState.currentPage) navigateTo(page);
-  });
+  const syncFromLocation = () => {
+    const page = window.location.hash.replace('#', '') || 'home';
+    if (PAGES.includes(page) && page !== AppState.currentPage) navigateTo(page, { fromHistory: true });
+  };
+  window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
 
   renderRoute();
 
@@ -1525,7 +1593,7 @@ function showUpdateAvailableToast(registration) {
   toast.className = 'toast info';
   toast.setAttribute('data-update-toast', '');
   toast.innerHTML = `
-    <span aria-hidden="true">⬆️</span>
+    <span aria-hidden="true">${icon('download')}</span>
     <span>A new version of Njia is ready.</span>
     <button type="button" class="btn btn-ghost btn-sm" style="width:auto;padding:0.3rem 0.7rem">Reload</button>
   `;

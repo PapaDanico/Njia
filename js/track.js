@@ -56,6 +56,8 @@ function renderTrackPage() {
     return;
   }
 
+  const activeTab = AppState.viewFilters.trackActiveTab || 'okrs';
+
   el.innerHTML = `
     <div class="module-rail">
     <div class="module-hero"><p class="page-eyebrow">Module 05 · Track</p>
@@ -63,25 +65,56 @@ function renderTrackPage() {
     <p class="text-secondary mb-2">Plans mean nothing without follow-through.</p></div>
 
     <div class="stats-row">
-      <div class="stat"><div class="value">${AppState.okrs.length}</div><div class="label">OKRs</div></div>
-      <div class="stat"><div class="value">${doneOkrs}</div><div class="label">OKRs Done</div></div>
-      <div class="stat"><div class="value">${doneApplications}/${AppState.applications.length}</div><div class="label">Apps Done</div></div>
+      <div class="stat"><div class="value" data-stat="okrs-total">${AppState.okrs.length}</div><div class="label">OKRs</div></div>
+      <div class="stat"><div class="value" data-stat="okrs-done">${doneOkrs}</div><div class="label">OKRs Done</div></div>
+      <div class="stat"><div class="value" data-stat="apps-done">${doneApplications}/${AppState.applications.length}</div><div class="label">Apps Done</div></div>
     </div>
     </div>
 
-    <div class="odyssey-tabs">
-      <button type="button" class="odyssey-tab ${AppState.viewFilters.trackActiveTab === 'okrs' ? 'active' : ''}" onclick="setTrackTab('okrs')">${icon('target')}OKRs</button>
-      <button type="button" class="odyssey-tab ${AppState.viewFilters.trackActiveTab === 'applications' ? 'active' : ''}" onclick="setTrackTab('applications')">${icon('clipboard')}Applications</button>
+    <div class="odyssey-tabs" role="tablist" aria-label="Track sections" onkeydown="handleTablistKeydown(event)">
+      <button type="button" id="track-tab-okrs" class="odyssey-tab ${activeTab === 'okrs' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'okrs' ? 'true' : 'false'}" tabindex="${activeTab === 'okrs' ? '0' : '-1'}" onclick="setTrackTab('okrs')">${icon('target')}OKRs</button>
+      <button type="button" id="track-tab-applications" class="odyssey-tab ${activeTab === 'applications' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'applications' ? 'true' : 'false'}" tabindex="${activeTab === 'applications' ? '0' : '-1'}" onclick="setTrackTab('applications')">${icon('clipboard')}Applications</button>
     </div>
-    <div id="track-tab-content"></div>
+    <div id="track-tab-content" role="tabpanel" aria-labelledby="track-tab-${activeTab}"></div>
   `;
 
   renderTrackTabContent();
 }
 
+function syncTrackStats() {
+  if (AppState.okrs.length === 0 && AppState.applications.length === 0) {
+    renderTrackPage();
+    return false;
+  }
+  const doneOkrs = AppState.okrs.filter((o) => okrStatus(o) === 'done').length;
+  const doneApps = AppState.applications.filter((a) => applicationStatus(a) === 'complete').length;
+  const setVal = (key, text) => {
+    const node = document.querySelector(`#page-track [data-stat="${key}"]`);
+    if (node) node.textContent = text;
+  };
+  setVal('okrs-total', String(AppState.okrs.length));
+  setVal('okrs-done', String(doneOkrs));
+  setVal('apps-done', `${doneApps}/${AppState.applications.length}`);
+  return true;
+}
+
 function setTrackTab(tab) {
   AppState.viewFilters.trackActiveTab = tab;
   saveState();
+  const page = document.getElementById('page-track');
+  const tabs = page?.querySelectorAll('.odyssey-tabs [role="tab"]');
+  const panel = document.getElementById('track-tab-content');
+  if (tabs && tabs.length && panel) {
+    tabs.forEach((btn) => {
+      const isSelected = btn.id === `track-tab-${tab}`;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+    panel.setAttribute('aria-labelledby', `track-tab-${tab}`);
+    renderTrackTabContent();
+    return;
+  }
   renderTrackPage();
 }
 
@@ -150,15 +183,15 @@ function renderOkrsTab(container) {
         <option value="progress" ${sortBy === 'progress' ? 'selected' : ''}>Progress (High to Low)</option>
       </select>
     </div>
-    <!-- Hidden when the list is empty, because the empty state below carries the
-         same "+ New OKR" button. Both rendered at once put two identical primary
-         actions 296px apart in a view whose only job is to get you to press one
-         — and the empty state's is the better of the two, since it arrives with
-         a sentence explaining what an OKR is for. -->
+    <!-- Hidden when the list itself is empty, because the empty state below
+         carries the same "+ New OKR" button. When a status filter hides
+         existing OKRs, show a filter-specific empty state with a reset action. -->
     ${filtered.length === 0 ? '' : '<button type="button" class="btn btn-primary mb-2" onclick="openOkrModal()">+ New OKR</button>'}
-    ${filtered.length === 0
+    ${AppState.okrs.length === 0
       ? emptyState('target', 'No goals set yet', 'An OKR is a goal for the next few months plus two or three steps that show you are getting there — for example, “Get into a diploma course” with “Shortlist 5 colleges”.', '+ New OKR', 'openOkrModal()')
-      : filtered.map((okr) => renderOkrItem(okr)).join('')
+      : filtered.length === 0
+        ? emptyState('search', 'No OKRs match this filter', 'Try switching the status filter back to All OKRs.', 'Show All OKRs', "setOkrStatusFilter('all')")
+        : filtered.map((okr) => renderOkrItem(okr)).join('')
     }
   `;
 }
@@ -212,7 +245,7 @@ function openOkrModal() {
         <option value="">Stuck? Insert an objective…</option>
         ${OKR_TEMPLATES.map((t) => `<option value="${escapeHtml(t.objective)}">${escapeHtml(t.objective)}</option>`).join('')}
       </select>
-    <label class="caption">Key Results (one per line, 2–3 recommended)</label>
+    <label class="caption" for="okr-key-results">Key Results (one per line, 2–3 recommended)</label>
     <textarea class="q-input mt-1" id="okr-key-results" maxlength="800" placeholder="Shortlist 5 institutions&#10;Sit and pass entrance requirements&#10;Submit HELB application"></textarea>
     <button type="button" class="btn btn-primary mt-2" onclick="createOkr()">Create OKR</button>
   `);
@@ -238,7 +271,7 @@ function toggleKeyResult(okrId, index) {
   if (!okr) return;
   okr.keyResults[index].done = !okr.keyResults[index].done;
   saveState();
-  renderOkrsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) renderOkrsTab(document.getElementById('track-tab-content'));
 }
 
 /* CONFIRM FIRST. Deleting an OKR took one tap, removed it immediately and
@@ -272,7 +305,7 @@ function deleteOkrConfirmed(okrId) {
   saveState();
   closeModal();
   showToast('OKR deleted.', 'success');
-  renderOkrsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) renderOkrsTab(document.getElementById('track-tab-content'));
 }
 
 /* ---------- Applications ---------- */
@@ -371,7 +404,7 @@ function toggleApplicationStep(appId, stepIndex) {
   if (!app) return;
   app.steps[stepIndex].done = !app.steps[stepIndex].done;
   saveState();
-  renderApplicationsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) renderApplicationsTab(document.getElementById('track-tab-content'));
 }
 
 /* Same rule as deleteOkr above, and the loss here is larger: an application
@@ -399,7 +432,7 @@ function deleteApplicationConfirmed(appId) {
   saveState();
   closeModal();
   showToast('Application removed.', 'success');
-  renderApplicationsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) renderApplicationsTab(document.getElementById('track-tab-content'));
 }
 
 function setOkrStatusFilter(status) {

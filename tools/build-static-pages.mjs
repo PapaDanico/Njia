@@ -207,7 +207,7 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
      screen outright and the second line is pure waste. */
   @media (min-width: 48rem) { .tok { white-space: nowrap; } }
   .open { font-weight: 700; }
-  .muted { opacity: .7; }
+  .muted { color: var(--text-muted); }
   /* tabindex="0" is not decoration. A table wider than the viewport scrolls
      sideways inside this box, and a scroll container that cannot take focus
      cannot be scrolled by keyboard — so at 390px a keyboard-only reader could
@@ -228,8 +228,8 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
     table.stack tr { display: flex; flex-wrap: wrap; gap: .15rem .9rem; padding: .5rem 0; border-bottom: 1px solid var(--rule, rgba(0,0,0,.15)); }
     table.stack th[scope="row"], table.stack td { border: 0; padding: 0; white-space: normal; }
     table.stack th[scope="row"], table.stack td:not(.tok) { flex: 1 1 100%; }
-    table.stack td:not(.tok) { opacity: .85; }
-    table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
+    table.stack td:not(.tok) { color: var(--text-secondary); }
+    table.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
   }
   /* County and grade pages group their rows in <details>: an institution on
      a county page, a county on a grade page. The summary is the heading and a
@@ -237,14 +237,14 @@ const SHELL_CSS = `${SITE_SHELL_CSS}
   details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
   details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
   details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
-  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .15rem; }
   details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
   details.grp table { margin: .3rem 0 1rem; }
-  .grp-note { font-size: .88rem; opacity: .85; }
-  .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
+  .grp-note { font-size: .88rem; color: var(--text-secondary); }
+  .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: var(--radius-sm, 3px);
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--text-muted); }
   /* column-width rather than a column COUNT: a fixed count set at one breakpoint
      is wrong at every other width, and these lists run from 1 item to 47. */
   ul.cols { columns: 15rem; column-gap: 2rem; }
@@ -1150,7 +1150,7 @@ ${glossary.map(([term, def]) => `  <dt id="${slug(term)}">${esc(term)}</dt>\n  <
   const body = groups.map((g) => `
 <section>
 <h2 id="${slug(g.group)}">${esc(g.group)}</h2>
-${g.items.map(([q, a]) => `<div class="faq">
+${g.items.map(([q, a]) => `<div class="faq"${q.includes('public university shows no fee') ? ' id="scfm"' : ''}>
   <h3 id="${slug(q).slice(0, 60)}">${esc(q)}</h3>
   <div>${a}</div>
 </div>`).join('\n')}

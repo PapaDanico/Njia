@@ -20,7 +20,7 @@ const HELP_TUTORIALS = [
       'Some questions ask about constraints (grade band, budget, obligations, how soon you need income). These are not judgements; they are what makes the course list affordable and reachable rather than a wish list.',
       'For written questions you can tap the microphone and speak instead. Your speech is turned into text on the device; no audio is stored or sent.',
       'You can close the app mid-way. Your answers and your position are saved, so reopening puts you back where you stopped.',
-      'At the end you get a primary and secondary cluster, a signal-strength reading, the full six-cluster spread, and your constraints — all of which flow straight into Decide.'
+      'At the end you get a primary and secondary cluster, a signal-strength reading, the full seven-cluster spread, and your constraints — all of which flow straight into Decide.'
     ]
   },
   {
@@ -46,7 +46,7 @@ const HELP_TUTORIALS = [
       'Open <strong>Decide</strong>. Set your grade and your maximum budget in the filter rail first — every score below re-computes against them.',
       'Read the match percentage together with the “Why N% match?” expander. The score explains itself factor by factor; a number you cannot interrogate is not evidence.',
       'Watch the budget chip: <em>within budget</em>, <em>stretch</em> (up to 25% over, often closable with funding) or <em>over budget</em>. Stretch options are shown deliberately rather than hidden.',
-      'Look for the ✓ <strong>Verified</strong> badge. It means that record’s fee has been cross-checked against a public source, with the source named. Everything else is illustrative and must be confirmed with the institution.',
+      'Check each card’s fee evidence label: fees are marked as <strong>published</strong> (read off the institution’s own schedule), <strong>derived</strong> from a published national rate, <strong>illustrative</strong>, or <strong>not shown</strong> with the reason stated. Always confirm with the institution.',
       'Save the courses you are serious about, then use <strong>Compare Saved</strong> — the best value in each measurable row is shaded so you are not squinting at digits.',
       'Switch to the <strong>Funding</strong> tab and work the deadlines. HEF/HELB applies to public universities and TVETs; bursaries and scholarships stack on top.'
     ]
@@ -72,7 +72,7 @@ const HELP_TUTORIALS = [
     steps: [
       'Open <strong>Track</strong> and create an OKR: one objective for the quarter with two or three measurable key results.',
       'Good key results are countable — “submit three applications”, “speak to two nurses”, “save Ksh 15,000 toward fees”.',
-      'Add each application you send and move it through its stages so nothing is lost between intakes.',
+      'Tap <strong>Start Application</strong> on any course in Decide to add an application checklist to Track, then move it through its stages so nothing is lost between intakes.',
       'Check in weekly. The plan only works if it survives contact with the term calendar.'
     ]
   }
@@ -131,7 +131,7 @@ const HELP_FAQ = [
     items: [
       ['How is this different from a personality quiz?', 'Two ways. First, it is built on career-psychology and life-design research rather than a personality label. Second, every recommendation is checked against real Kenyan grade requirements, fees and funding — a quiz tells you who you are, Njia tells you what you can actually apply to.'],
       ['How much should I trust my cluster result?', 'It is a strong starting point, not a verdict — and the results screen says so with the evidence. Interest profiles predict what people choose and stay with far better than how satisfied they end up; the correlation with job satisfaction is around r = .17. Treat it as a shortlist generator.'],
-      ['Two of my clusters are almost tied. Which one is right?', 'Possibly both, and that is genuinely useful information. The results screen shows the full six-cluster spread and flags a close call. When clusters are close, prototype both in the Design module rather than forcing a pick.'],
+      ['Two of my clusters are almost tied. Which one is right?', 'Possibly both, and that is genuinely useful information. The results screen shows the full seven-cluster spread and flags a close call. When clusters are close, prototype both in the Design module rather than forcing a pick.'],
       ['Why does it ask me to design three futures instead of just telling me one answer?', 'Because at 17–20 your interests are still crystallising — they only reach adult stability around 25–30. Committing hard to a single path at this age is betting on a profile that is still forming. Designing three futures is the life-design approach to that uncertainty.'],
       ['Is the Njia diagnostic a validated psychological test?', 'No. It is an exploration aid designed by Njia, not a validated psychological test. It has no published reliability or validity figures, it does not predict success or satisfaction, and it never ranks you against other people. Its job is to turn your answers into a shortlist of directions worth investigating against real courses, fees and funding, and you can explore any direction whatever the result says. <a href="/diagnostic/">What it measures, and what it does not</a>.'],
       ['Is there a free interest inventory I can try as well?', 'The U.S. Department of Labor publishes the O*NET Interest Profiler free of charge at onetcenter.org. It is a well-documented interest inventory, but it describes U.S. occupations, and we found no study validating it for Kenyan school-leavers; research on the Holland model it rests on also finds mixed evidence across cultures. Use it as a second opinion for exploration, not as a verdict. Njia does not copy or adapt it: its licence allows unmodified copying only, and changes need a developer licence.'],
@@ -141,10 +141,10 @@ const HELP_FAQ = [
   {
     group: 'Courses, institutions and data quality',
     items: [
-      ['Is the course and fee data accurate?', 'Partly, and the app is explicit about which parts. Institution names are real. Records carrying the ✓ Verified badge have had their fee cross-checked against a named public source. Everything else is illustrative and must be confirmed with the institution before you make a financial decision. The Decide banner shows the live verified count.'],
+      ['Is the course and fee data accurate?', 'Njia shows a fee only where it has a source, and every course card states how its figure was obtained: published by the institution for that course, worked out from a published national rate, illustrative, or not available (with the reason stated). Figures can still change between intakes, so always confirm directly with the institution before making a financial decision. See the <a href="/methodology/">methodology page</a>.'],
       ['Are private universities and colleges included?', 'Yes. The directory covers public and private universities, national polytechnics, technical training institutes and private colleges, and every institution is labelled public or private — the single biggest driver of what you will pay.'],
       ['Can I study online?', 'Yes, and it may be the best option if you cannot relocate or you are already working. The Open University of Kenya — the country’s first fully virtual public university — is in the catalogue with its published fees, alongside other institutions offering online and evening modes. Filter by Online in Decide.'],
-      ['Employment rates and salaries — where are those from?', 'They are illustrative at present. No Kenyan institution in this catalogue publishes a graduate tracer study we could verify against, so those figures carry no verified badge and should be read as rough context only, never as a promise.'],
+      ['Employment rates and salaries — where are those from?', 'No course record in Njia carries an employment rate or a median salary. Kenya does not publish per-course graduate tracer outcomes, so Njia leaves those fields blank rather than inventing numbers. Where national sector pay context is shown on Discover results, it comes from published national sources (KNBS and ILO) and is labelled as sector-wide context, not a promise for any individual course.'],
       ['I found a data error — how do I report it?', 'Use “Give Feedback” in the footer, or <a href="https://wa.me/message/GPPIKMENXJVWO1">message Danico Ventures Ltd on WhatsApp</a>, and describe what looks wrong. Reports directly shape what gets verified next.'],
       ['Is Njia affiliated with KUCCPS, HELB, or any institution?', 'No. Njia is independent and unaffiliated. Institution and funder names appear because they are real, publicly known Kenyan bodies — not because of any partnership, sponsorship or endorsement.']
     ]
@@ -190,7 +190,7 @@ const HELP_GLOSSARY = [
   ['KRCHN', 'Kenya Registered Community Health Nurse — the core nursing diploma qualification recognised across Kenyan health facilities.'],
   ['NG-CDF', 'National Government Constituency Development Fund — the constituency-level fund whose bursary your local office administers.'],
   ['Intake', 'The month a course cohort starts. Missing an intake usually means waiting for the next one, which is why deadlines matter more than they look.'],
-  ['Cluster', 'In Njia, one of six career families (Carer, Creator, Business, Tech, People Leader, Numbers) your answers point toward.'],
+  ['Cluster', 'In Njia, one of seven career families (Carer, Creator, Business, Tech, People Leader, Numbers, Maker) your answers point toward.'],
   ['Odyssey Plan', 'A life-design exercise: sketch three different plausible five-year lives, rather than defending a single plan.'],
   ['Gravity problem', 'A constraint you cannot solve directly — like fees you genuinely cannot raise this year. The move is to design around it, not to grind against it.'],
   ['OKR', 'Objective and Key Results — one goal plus two or three countable measures of progress.']
@@ -219,13 +219,13 @@ function renderHelpPage() {
       </aside>
     </div>
 
-    <div class="odyssey-tabs" role="tablist">
-      <button type="button" class="odyssey-tab ${tab === 'faq' ? 'active' : ''}" role="tab" onclick="setHelpTab('faq')">${icon('info')}Questions</button>
-      <button type="button" class="odyssey-tab ${tab === 'tutorials' ? 'active' : ''}" role="tab" onclick="setHelpTab('tutorials')">${icon('map')}Tutorials</button>
-      <button type="button" class="odyssey-tab ${tab === 'glossary' ? 'active' : ''}" role="tab" onclick="setHelpTab('glossary')">${icon('file')}Glossary</button>
+    <div class="odyssey-tabs" role="tablist" aria-label="Help sections" onkeydown="handleTablistKeydown(event)">
+      <button type="button" id="help-tab-faq" class="odyssey-tab ${tab === 'faq' ? 'active' : ''}" role="tab" aria-selected="${tab === 'faq' ? 'true' : 'false'}" tabindex="${tab === 'faq' ? '0' : '-1'}" onclick="setHelpTab('faq')">${icon('info')}Questions</button>
+      <button type="button" id="help-tab-tutorials" class="odyssey-tab ${tab === 'tutorials' ? 'active' : ''}" role="tab" aria-selected="${tab === 'tutorials' ? 'true' : 'false'}" tabindex="${tab === 'tutorials' ? '0' : '-1'}" onclick="setHelpTab('tutorials')">${icon('map')}Tutorials</button>
+      <button type="button" id="help-tab-glossary" class="odyssey-tab ${tab === 'glossary' ? 'active' : ''}" role="tab" aria-selected="${tab === 'glossary' ? 'true' : 'false'}" tabindex="${tab === 'glossary' ? '0' : '-1'}" onclick="setHelpTab('glossary')">${icon('file')}Glossary</button>
     </div>
 
-    <div id="help-tab-content">${
+    <div id="help-tab-content" role="tabpanel" aria-labelledby="help-tab-${tab}">${
       tab === 'tutorials' ? renderHelpTutorials()
       : tab === 'glossary' ? renderHelpGlossary()
       : renderHelpFaq()
@@ -236,6 +236,23 @@ function renderHelpPage() {
 function setHelpTab(tab) {
   AppState.viewFilters.helpTab = tab;
   saveState();
+  const page = document.getElementById('page-help');
+  const tabs = page?.querySelectorAll('.odyssey-tabs [role="tab"]');
+  const panel = document.getElementById('help-tab-content');
+  if (tabs && tabs.length && panel) {
+    tabs.forEach((btn) => {
+      const isSelected = btn.id === `help-tab-${tab}`;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+    panel.setAttribute('aria-labelledby', `help-tab-${tab}`);
+    panel.innerHTML = tab === 'tutorials' ? renderHelpTutorials()
+      : tab === 'glossary' ? renderHelpGlossary()
+      : renderHelpFaq();
+    replayFadeIn(panel);
+    return;
+  }
   renderHelpPage();
   replayFadeIn(document.getElementById('help-tab-content'));
 }
@@ -260,7 +277,7 @@ function renderHelpFaq() {
         <section class="card help-group" style="--i:${i}">
           <span class="caption">${escapeHtml(g.group)}</span>
           ${g.items.map(([q, a]) => `
-            <details class="help-qa">
+            <details class="help-qa"${q.includes('public university shows no fee') ? ' id="scfm"' : ''}>
               <summary>${escapeHtml(q)}</summary>
               <p>${a}</p>
             </details>

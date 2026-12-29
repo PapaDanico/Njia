@@ -42,10 +42,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, loadFeeBasis } from './site-shell.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
@@ -53,26 +52,8 @@ const require = createRequire(path.join(root, '/'));
 const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
 
-const SITE = 'https://njiacareerpathways.work';
 const OUT = path.join(root, 'open-data');
-
-/* Lifted verbatim from js/decide.js so the export cannot drift from the badge
- * the app renders. Same reader as the test suite uses. */
-function extractFn(source, name) {
-  const at = source.indexOf(`function ${name}(`);
-  if (at === -1) throw new Error(`${name}() not found in decide.js`);
-  let depth = 0;
-  for (let i = source.indexOf('{', at); i < source.length; i++) {
-    if (source[i] === '{') depth++;
-    else if (source[i] === '}') {
-      depth--;
-      if (depth === 0) return source.slice(at, i + 1);
-    }
-  }
-  throw new Error(`unbalanced braces reading ${name}() out of decide.js`);
-}
-const decideSource = fs.readFileSync(path.join(root, 'js', 'decide.js'), 'utf8');
-const feeBasis = vm.runInNewContext(`${extractFn(decideSource, 'feeBasis')}; feeBasis`);
+const feeBasis = loadFeeBasis();
 
 const BASIS_MEANING = {
   published: 'The institution publishes this figure for this course.',
@@ -144,30 +125,6 @@ fs.writeFileSync(path.join(OUT, 'njia-catalogue.json'), json);
 
 const basisCounts = rows.reduce((a, r) => { a[r.fee_basis] = (a[r.fee_basis] || 0) + 1; return a; }, {});
 const order = ['published', 'derived', 'illustrative', 'unpublished', 'unsourced'];
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/* Dated for the same reason the county and analysis sheets are: this page is
-   printed and carried — by a county planner, a journalist or a researcher
-   checking the figures — and the catalogue behind it moves. An undated copy of
-   "683 courses, 14 published fees" never expires. Pinned to NJIA_BUILD_DATE so
-   CI's regenerate-and-diff stays byte-identical. */
-const BUILD_DATE = process.env.NJIA_BUILD_DATE || new Date().toISOString().slice(0, 10);
-const BUILD_DATE_LABEL = new Date(`${BUILD_DATE}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-});
-
-/* Inlined rather than linked, because the sheet is printed and browsers
-   routinely drop external images from print. */
-const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'utf8')
-  .replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
-
-const OG_IMAGE = (() => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const m = html.match(/<meta property="og:image" content="([^"]+)"/);
-  if (!m) throw new Error('index.html has no og:image — run tools/build-og-image.mjs first');
-  return m[1];
-})();
 
 const page = `<!doctype html>
 <html lang="en">

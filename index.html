@@ -321,7 +321,7 @@
             <a href="./counsellors/" role="menuitem"><span><strong>Counsellor kit</strong><small>A class session and three handouts</small></span></a>
           </div>
         </div>
-        <a href="#" class="landing-nav-link" onclick="goToSavedCourses();return false">Saved</a>
+        <a href="#" id="desktop-saved-link" class="landing-nav-link" onclick="goToSavedCourses();return false">Saved</a>
       </nav>
 
       <div class="header-actions">
@@ -336,13 +336,6 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile site menu">
       <a href="#" onclick="scrollAndCloseMenu('landing-evidence');return false">Why Njia</a>
       <a href="#" onclick="scrollAndCloseMenu('landing-process');return false">The Method</a>
-      <p class="mobile-menu-label">Find your path</p>
-      <a href="#" onclick="navigateAndCloseMenu('discover');return false"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span> Discover</a>
-      <a href="#" onclick="navigateAndCloseMenu('design');return false"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span> Design</a>
-      <p class="mobile-menu-label">Make it happen</p>
-      <a href="#" onclick="navigateAndCloseMenu('decide');return false"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span> Decide</a>
-      <a href="#" onclick="navigateAndCloseMenu('connect');return false"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span> Connect</a>
-      <a href="#" onclick="navigateAndCloseMenu('track');return false"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span> Track</a>
       <p class="mobile-menu-label">Explore</p>
       <a href="./after-kcse/">After KCSE results</a>
       <a href="./grades/">Courses by grade</a>
@@ -360,9 +353,7 @@
       <a href="#" id="mobile-saved-link" onclick="closeMobileMenu();goToSavedCourses();return false">Saved courses</a>
       <a href="#" onclick="navigateAndCloseMenu('help');return false">Help and glossary</a>
       <a href="./counsellors/">Counsellor kit</a>
-      <a href="#" onclick="closeMobileMenu();openFaqModal();return false">Quick FAQ</a>
       <a href="#" onclick="closeMobileMenu();openPrivacyModal();return false">Privacy &amp; Clear My Data</a>
-      <button type="button" class="btn btn-primary mt-2" id="mobile-menu-cta-btn" onclick="navigateAndCloseMenu('discover')">Start Discovery →</button>
     </nav>
 
     <section id="install-banner" class="install-banner hidden" aria-label="Install Njia">
@@ -475,7 +466,7 @@
         <p class="text-secondary text-sm mb-2"><strong>What we won't do.</strong> Charge for the core diagnostic, sell your data (we don't have it — see Privacy), or claim certainty the data doesn't support.</p>
         <p class="text-secondary text-sm mb-2">Want the full research basis? See Methodology. Want to help make the data real? See Products &amp; Partners.</p>
         <div class="btn-row mb-2">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openMethodologyModal()">Methodology</button>
+          <a class="btn btn-secondary btn-sm" href="./methodology/">Methodology</a>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openPartnersModal()">Partners</button>
         </div>
         <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
@@ -483,19 +474,11 @@
     }
     function openPrivacyModal() {
       openModal(`
-        <h3 class="mb-2">Your Data & Privacy</h3>
-        <p class="text-secondary text-sm mb-2">Everything you enter in Njia — questionnaire answers, plans, saved courses, OKRs — stays on this device in your browser's local storage. None of it is sent to a server or shared with anyone.</p>
-        <p class="text-secondary text-sm mb-2"><strong>The only thing you type that ever leaves:</strong> if you choose to submit the optional Feedback or Partner Inquiry form, whatever you type into that form is sent to us — that's the only data that ever leaves your device, and only if you actively submit it.</p>
-        <p class="text-secondary text-sm mb-2">Njia doesn't use cookies, trackers, or any third-party analytics — no Google, no Facebook, nothing from outside this app is loaded or told anything about you.</p>
-        <!-- This paragraph used to read "no analytics of any kind — nothing
-             running in the background collecting behaviour data". That stopped
-             being true the moment milestone counting shipped, and a promise
-             nobody updated is worse than one that was never made. The rule this
-             project applies to fee figures applies to its own claims. -->
-        <p class="text-secondary text-sm mb-2"><strong>The one thing Njia does count.</strong> When someone finishes the questionnaire, saves a course, starts an application or downloads a report, Njia asks its own server for a small file named after that step. All that gets recorded is that the step happened — <em>once more than yesterday</em>. Nothing about you goes with it: no name, no device or session number, no answers, not even which course. Two steps from you look exactly like one step from two different people, so there is no trail back to anybody. It is the same kind of record any website keeps of a page being opened.</p>
-        <p class="text-secondary text-sm mb-2">Why at all: without knowing how many young people actually reach the end, Njia cannot be funded or taken up by a school, and it goes out of date. If your browser sends "Do Not Track" or Global Privacy Control, Njia counts nothing. Offline, it counts nothing either.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Who is responsible and what you can ask.</strong> Njia is published by Danico Ventures Ltd. Under Kenya's Data Protection Act 2019 you can ask what we hold, and have anything you typed into a form corrected or deleted &mdash; see the <a href="./privacy/">privacy page</a> for how, and for the free complaint route to the Data Commissioner.</p>
-        <p class="text-secondary text-sm mb-2">Switching phones? Export a backup below and import it on the new device — nothing here syncs automatically.</p>
+        <h3 class="mb-2">Your Data &amp; Privacy</h3>
+        <p class="text-secondary text-sm mb-2">Everything you enter — answers, plans, saved courses, OKRs — stays in this browser&rsquo;s local storage. Nothing leaves your device unless you submit the optional Feedback or Partner form. No cookies, trackers, or third-party analytics.</p>
+        <!-- Milestone counting: plain marker file per completed step, no identifier attached. -->
+        <p class="text-secondary text-sm mb-2"><strong>What Njia does count:</strong> when someone finishes the questionnaire, saves a course, starts an application or downloads a report, Njia fetches a small marker file so we know the tool is used — no name, no device or session number, and no answers go with it. Respects Do Not Track, Global Privacy Control, and offline mode. Published by Danico Ventures Ltd; see the <a href="./privacy/">full privacy page</a> for Data Protection Act 2019 rights.</p>
+        <p class="text-secondary text-sm mb-2">Switching phones? Export or copy a backup below — nothing syncs automatically.</p>
         <div class="btn-row mb-2">
           <button type="button" class="btn btn-secondary" onclick="exportMyData()"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export Backup</button>
           <button type="button" class="btn btn-secondary" onclick="copyBackupText()"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg> Copy Backup Text</button>
@@ -503,7 +486,7 @@
         </div>
         <p class="text-secondary text-sm mb-2">If the WhatsApp, Facebook or Instagram browser blocks the download, <strong>Copy Backup Text</strong> works everywhere &mdash; paste it into a message to yourself.</p>
         <input type="file" id="import-file-input" accept="application/json" class="hidden" onchange="importMyData(this.files[0])">
-        <p class="text-secondary text-sm mb-2">If you're using a shared or borrowed phone, use "Clear My Data" below before handing it back — it wipes everything Njia stored on this device. It can't do anything about a Feedback or Partner Inquiry you already submitted, since that already left the device.</p>
+        <p class="text-secondary text-sm mb-2">Using a shared or borrowed phone? Tap <strong>Clear My Data</strong> below before handing it back to wipe everything stored on this device.</p>
         <button type="button" class="btn btn-danger" onclick="confirmClearAllData()">Clear My Data</button>
       `);
     }
@@ -615,27 +598,6 @@
       showToast('All data cleared.', 'success');
       navigateTo('home');
     }
-    function openMethodologyModal() {
-      openModal(`
-        <h3 class="mb-2">The Njia Method &amp; Data Sources</h3>
-        <p class="text-secondary text-sm mb-2"><strong>Career Psychology (Four Elements).</strong> Scores your Identity (strengths), Community (ideal environment), Necessity (real constraints) and Horizon (long-term vision). It is an exploration aid, not a validated psychological test.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Life Design (Odyssey Planning).</strong> Rather than forcing one linear plan, you sketch three: the path you're already on, the path you'd take if it disappeared, and the path you'd take if money were no object. Committing too early is a leading cause of career regret — prototyping multiple futures first is how design strategists avoid it.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Strategic Life Portfolio.</strong> The same rigour used in corporate strategy, applied to a life: auditing how your time and energy actually split across health, work, play and relationships, then making deliberate trade-offs instead of drifting.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Landing page statistics</strong> (KCSE candidates, KUCCPS placement rate, youth unemployment) are cited to KUCCPS, the Ministry of Education, and a World Bank/ILO modeled estimate — see the footer for full citations.</p>
-        <p class="text-secondary text-sm mb-2"><strong>In-app course, fee and funding data</strong> (Decide module): every fee is labelled by how it was obtained &mdash; published by the institution, worked out from a published rate, or not available. Where no source could be found, Njia leaves the figure out rather than guessing, and it holds no graduate employment or salary figures at all, because Kenya does not publish them per course. Entry grades are a preliminary screen. Always confirm directly with the institution before deciding &mdash; see the <a href="./methodology/">methodology page</a>.</p>
-        <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
-      `);
-    }
-    function openTermsModal() {
-      openModal(`
-        <h3 class="mb-2">Terms of Use</h3>
-        <p class="text-secondary text-sm mb-2">Njia is free and is published by Danico Ventures Ltd. It is information and an exploration aid, not career counselling, an admissions service, or financial or legal advice. It is independent: it is not affiliated with or endorsed by KUCCPS, HELB, KMTC, TVETA or any institution it lists.</p>
-        <p class="text-secondary text-sm mb-2">Every figure is either sourced or left out, and each fee says how it was obtained. Even so, it can be wrong or out of date: confirm the course, entry requirement, fee, accreditation and deadline with the institution, KUCCPS or the funder before you decide or pay anything.</p>
-        <p class="text-secondary text-sm mb-2">What you enter stays on your device. If you are under 18, involve a parent or guardian. These terms are governed by the laws of Kenya.</p>
-        <p class="text-secondary text-sm mb-2"><a href="./terms/">Read the full terms of use</a> &middot; <a href="./privacy/">Privacy</a></p>
-        <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
-      `);
-    }
     function openPartnersModal() {
       openModal(`
         <h3 class="mb-2">Products &amp; Partners</h3>
@@ -707,27 +669,6 @@
           if (btn) { btn.disabled = false; btn.textContent = 'Send Inquiry'; }
           showToast('Could not send — check your connection and try again.', 'error');
         });
-    }
-    function openFaqModal() {
-      openModal(`
-        <h3 class="mb-2">Frequently Asked Questions</h3>
-        <p class="text-secondary text-sm mb-2"><strong>Is Njia really free?</strong><br>Yes — completely free, no signup, no ads, no paywall.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Does my data leave my phone?</strong><br>No — your questionnaire answers, plans, saved courses and OKRs stay in your browser's local storage on your device only. The one exception is if you choose to submit the optional Feedback or Partner Inquiry form; whatever you type there is sent to us, and only then.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Do I need internet to use it?</strong><br>Only for your first visit. After that, Njia works fully offline.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Is the course and fee data accurate?</strong><br>Njia shows a figure only where it has a source, and each fee says how it was obtained: published by the institution, worked out from a published rate, or not available. It can still be wrong or out of date, so confirm directly with the institution before deciding. See the <a href="./methodology/">methodology page</a>.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Is Njia affiliated with KUCCPS, HELB, or any institution?</strong><br>No. Njia is independent and is published by Danico Ventures Ltd &mdash; institution and funder names appear because they're real, publicly known Kenyan bodies, not because of any partnership or endorsement. See the <a href="./terms/">terms of use</a>.</p>
-        <p class="text-secondary text-sm mb-2"><strong>What if my KCSE grade is not great?</strong><br>Discover and the Course Matcher are built around this — they surface certificate, artisan and TVET pathways too, not just university degrees, and adapt to your actual grade and budget. Set your real grade in the Course Matcher filters: guessing high hides the courses you can actually get into.</p>
-        <p class="text-secondary text-sm mb-2"><strong>I got an E. Is there anything for me?</strong><br>Yes — the artisan route. KUCCPS sets the minimum for an Artisan certificate (KNQF Level 4) at a mean grade of E, and opens Level 4 to everyone who scored C down to E. It runs about a year, and it is the entry point for the building and mechanical trades: masonry, carpentry and joinery, plumbing, electrical installation, motor vehicle mechanics, welding and fabrication, painting and decoration, refrigeration, hairdressing and beauty, food and beverage, and computer repair. Filter the Course Matcher to <strong>Artisan</strong> to see them, at a national polytechnic in Nairobi and at a county vocational training centre in Samburu. From there you can ladder up to a Craft certificate (Level 5) and then a Diploma (Level 6) without going back to Form Four. Some centres publish no fee structure at all; where that is true Njia says <strong>Not published</strong> rather than showing a guessed number, and you should ring the centre for the fee per term, what county capitation covers, and whether tools and the NITA trade-test fee are charged separately.</p>
-        <p class="text-secondary text-sm mb-2"><strong>I never sat KCSE, or I left before Form Four. Is anything open to me?</strong><br>Yes, but not through KUCCPS — its artisan minimum still assumes a KCSE grade of E. Faith-based and mission training centres are the route that does not. Five are in the Course Matcher — filter to <strong>Artisan</strong>. Christian Industrial Training Centre (Anglican Church of Kenya) admits to its KNEC artisan certificates on a <strong>KCPE certificate</strong>, at Pumwani and in Mombasa. YMCA's National Training Institute at Shauri Moyo, running since 1966, takes KCPE holders, KCSE D- and below, and anyone who left before Form Four. St. Kizito in Githurai, founded on Cardinal Otunga's initiative, teaches primary school leavers alongside secondary ones. Don Bosco Boys Technical Training Centre in Karen admits by interview and boards its trainees, though it takes <strong>boys only</strong>. None of them publishes a fee structure, so ring and ask what is charged and what is sponsored.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Is a trade actually worth it, or should I retake?</strong><br>Look at the numbers before you assume. Kenya has roughly 5,000 engineers and architects but fewer than 2,000 trained plumbers, painters and masons between them, and two-thirds of developers name skilled-worker shortage as the main brake on building. Certified artisans are reported at Ksh 2,500–3,000 a day, which compares well with what many diploma and degree holders start on. Two honest cautions: that is a day rate, not a salary — work is irregular and seasonal, with no employer pension, paid leave or sick pay — and it is the rate for <em>certified</em> artisans. Uncertified work pays a fraction of it, which is the whole argument for doing the certificate rather than just picking up the tools.</p>
-        <p class="text-secondary text-sm mb-2"><strong>How is this different from a personality quiz?</strong><br>It draws on three established career-development ideas — career psychology, life design and strategic life-portfolio planning (see Methodology). It is an exploration aid, not a validated test, and every recommendation is checked against real Kenyan grade requirements, fees and funding, not just a personality label.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Can I use this on a shared or borrowed phone?</strong><br>Yes — use "Clear My Data" (lock icon in the header) before handing the phone back.</p>
-        <p class="text-secondary text-sm mb-2"><strong>What happens if I uninstall Njia or clear my browser data?</strong><br>It's gone for good — since everything lives in this browser's local storage, uninstalling or clearing site data deletes it permanently. Export a backup first if you want to keep it (see Privacy &amp; your data).</p>
-        <p class="text-secondary text-sm mb-2"><strong>Can I use Njia if I'm not in Kenya?</strong><br>You can, but the course, fee and funding data is Kenya-specific — it won't be useful for education decisions outside Kenya's system.</p>
-        <p class="text-secondary text-sm mb-2"><strong>I found a data error — how do I report it?</strong><br>Use "Give Feedback" in the footer and describe what looks wrong. Reports help decide what to check next.</p>
-        <p class="text-secondary text-sm mb-2"><strong>Can I retake the questionnaire?</strong><br>Yes, any time, from the results screen.</p>
-        <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
-      `);
     }
     function openFeedbackModal() {
       selectedFeedbackRating = null;

@@ -23,28 +23,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, dateLabel, OG_IMAGE, BRAND_MARK, esc } from './site-shell.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, '/'));
 const { INSIGHTS, formatInsightStat } = require('./data/insights.js');
 
-const SITE = 'https://njiacareerpathways.work';
 const OUT = path.join(root, 'insights');
-
-/* Pinned to NJIA_BUILD_DATE so a regenerate-and-diff stays byte-identical. */
-const BUILD_DATE = process.env.NJIA_BUILD_DATE || new Date().toISOString().slice(0, 10);
-const dateLabel = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-});
-const BUILD_DATE_LABEL = dateLabel(BUILD_DATE);
 
 /* The sentence that keeps this page from being read as a catalogue finding.
    tests/insights.test.js requires it verbatim. */
 export const SCOPE_SENTENCE = 'The figures on this page describe Kenya as reported by the named authorities, not Njia’s catalogue. Njia’s own catalogue figures are on';
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const statById = new Map(INSIGHTS.stats.map((s) => [s.id, s]));
 
@@ -64,17 +53,6 @@ function fillLink(text, briefId) {
     return `<a href="${href}">${label}</a>`;
   });
 }
-
-const OG_IMAGE = (() => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const m = html.match(/<meta property="og:image" content="([^"]+)"/);
-  if (!m) throw new Error('index.html has no og:image — run tools/build-og-image.mjs first');
-  return m[1];
-})();
-
-/* Inlined, as on /analysis/, because browsers drop external images from print. */
-const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'utf8')
-  .replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
 
 const publishers = [...new Set(INSIGHTS.stats.map((s) => s.publisher))];
 

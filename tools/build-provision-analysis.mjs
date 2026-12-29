@@ -61,10 +61,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis } from './site-shell.mjs';
 import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,41 +72,10 @@ const require = createRequire(path.join(root, '/'));
 const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
 
-const SITE = 'https://njiacareerpathways.work';
-
-/* Dated for the same reason the county and grade briefs are: this is the page
-   most likely to be printed and carried into a room where nobody can check it
-   against the site. A table of 47 counties with 22 zeros in it is a claim about
-   a moving catalogue, and an undated copy of it never expires. Pinned to
-   NJIA_BUILD_DATE so CI's regenerate-and-diff stays byte-identical. */
-const BUILD_DATE = process.env.NJIA_BUILD_DATE || new Date().toISOString().slice(0, 10);
-const BUILD_DATE_LABEL = new Date(`${BUILD_DATE}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-});
 const OUT = path.join(root, 'analysis');
-
-/* feeBasis() is read out of js/decide.js rather than reimplemented, by the same
- * brace-matching reader tools/build-open-data.mjs and the test suite use. A
- * second copy of the rule could classify a fee one way in this brief and
- * another way on the card, and both would look right in isolation. */
-function extractFn(source, name) {
-  const at = source.indexOf(`function ${name}(`);
-  if (at === -1) throw new Error(`${name}() not found in decide.js`);
-  let depth = 0;
-  for (let i = source.indexOf('{', at); i < source.length; i++) {
-    if (source[i] === '{') depth++;
-    else if (source[i] === '}') { depth--; if (depth === 0) return source.slice(at, i + 1); }
-  }
-  throw new Error(`unbalanced braces reading ${name}() out of decide.js`);
-}
-const decideSource = fs.readFileSync(path.join(root, 'js', 'decide.js'), 'utf8');
-const feeBasis = vm.runInNewContext(`${extractFn(decideSource, 'feeBasis')}; feeBasis`);
+const feeBasis = loadFeeBasis();
 const { KUCCPS_YEAR1_COST } = require('./data/funding.js');
 
-/* Worst grade last, so a learner qualifies when their grade sits at or below
- * the course minimum in this list. Identical to build-static-pages.mjs. */
-const GRADE_ORDER = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E'];
-const rank = (g) => (g == null ? GRADE_ORDER.length : GRADE_ORDER.indexOf(g));
 const reaches = (grade, course) => rank(grade) <= rank(course.min_grade);
 
 const LEVELS = ['artisan', 'certificate', 'diploma', 'degree'];
@@ -115,8 +83,6 @@ const LEVEL_LABEL = {
   artisan: 'Artisan', certificate: 'Certificate', diploma: 'Diploma', degree: 'Degree'
 };
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* ---- the table --------------------------------------------------------- */
@@ -272,19 +238,6 @@ const csv = [
 ].join('\n') + '\n';
 
 /* ---- the page ---------------------------------------------------------- */
-
-const OG_IMAGE = (() => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const m = html.match(/<meta property="og:image" content="([^"]+)"/);
-  if (!m) throw new Error('index.html has no og:image — run tools/build-og-image.mjs first');
-  return m[1];
-})();
-
-/* Inlined rather than linked, for the same reason the county briefs inline it:
-   this sheet is printed and carried into a meeting, and browsers routinely drop
-   external images from print. */
-const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'utf8')
-  .replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
 
 /* Comma-separated for the long list, where it is a set being enumerated, and
    joined with "and" for the short one, where it is a sentence. "Kakamega, Siaya

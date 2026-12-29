@@ -57,7 +57,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { summariseCatalogue } from './catalogue-indicators.mjs';
-import { siteHeader, siteFooter, SITE_SHELL_CSS } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis } from './site-shell.mjs';
 import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,40 +82,7 @@ const { COURSES } = require('./data/courses.js');
 const { INSTITUTIONS } = require('./data/institutions.js');
 const SCFM = scfmCoverage(COURSES, INSTITUTIONS);
 
-/* Root-relative for assets and internal links, absolute only for canonical,
- * og:url and og:image. Absolute asset URLs looked tidy and meant the pages
- * rendered unstyled on every deploy preview and on the netlify.app host — the
- * stylesheet was being fetched from the production domain, which is not where
- * the page under review lives. Canonical and the social tags genuinely need
- * the real address, and nothing else does. */
-const SITE = 'https://njiacareerpathways.work';
 const OUT = path.join(root, 'counties');
-
-/* Declared up here rather than beside the sitemap, because briefHead() needs it
-   and a `const` read before its declaration is a temporal-dead-zone throw, not
-   an undefined. Same NJIA_BUILD_DATE the CI artefact job pins, so a rebuild on
-   an unchanged tree stays byte-identical instead of restamping 53 pages daily.
-   Two renderings of one value: ISO for <lastmod>, which is a machine format the
-   sitemap spec requires, and long-form for the printed sheet, which is read by
-   a person holding a piece of paper. */
-const BUILD_DATE = process.env.NJIA_BUILD_DATE || new Date().toISOString().slice(0, 10);
-const BUILD_DATE_LABEL = new Date(`${BUILD_DATE}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-});
-
-/* The share-card URL carries a content hash so social platforms refetch it when
- * the card changes, instead of a human being asked to re-scrape in the Facebook
- * debugger. It is read out of index.html rather than restated here, because two
- * places holding the same versioned URL is two places to drift — and a stale
- * hash on 54 pages would point every shared county link at a card the platform
- * has already cached under a different address. tools/build-og-image.mjs owns
- * the value; this reads it. */
-const OG_IMAGE = (() => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const m = html.match(/<meta property="og:image" content="([^"]+)"/);
-  if (!m) throw new Error('index.html has no og:image — run tools/build-og-image.mjs first');
-  return m[1];
-})();
 
 
 /* ONE SHELL, SHARED BY ALL FOUR PAGE TYPES.
@@ -378,16 +345,9 @@ const CLUSTER_LABEL = {
   carer: 'Caring and health', creator: 'Creative and making', maker: 'Technical trades',
   business: 'Business', tech: 'Technology', people: 'Working with people', numbers: 'Numbers and analysis'
 };
-/* Worst (highest index) first is the ORDER; a learner "qualifies" when their
- * grade sits at or below the course minimum in this list. */
-const GRADE_ORDER = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E'];
-const rank = (g) => (g == null ? GRADE_ORDER.length : GRADE_ORDER.indexOf(g));
-
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // "1 course" / "2 courses": a generated sentence must read right at every count.
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (n) => (n == null ? null : `Ksh ${n.toLocaleString('en-KE')}`);
 
 const instById = new Map(INSTITUTIONS.map((i) => [i.id, i]));
@@ -409,10 +369,6 @@ function floorSentence(county, rows) {
   if (open > 0) {
     return `${open} of these ${plural(rows.length, 'course', 'courses')} ${open === 1 ? 'lists' : 'list'} no minimum grade at all, so ${open === 1 ? 'it is' : 'they are'} open to any KCSE result.`;
   }
-  /* Only E clears it. D- reads like a low bar and is not one — a learner with
-   * an E cannot enter a D- course, so lumping the two together would tell
-   * exactly the wrong reader that a route exists for them. tests/seo.test.js
-   * caught this on Kakamega, where the lowest entry is Sigalagala's D-. */
   if (lowest === 'E') {
     return `The lowest entry requirement in ${county} is E, so there is a route here for a learner with any KCSE grade.`;
   }
@@ -420,23 +376,6 @@ function floorSentence(county, rows) {
     + `If you scored below that, nothing on this page is open to you — and that is a gap in this catalogue as much as in the county, `
     + `because every county in Kenya has public technical provision. Search the TVETA register for ${county} and ask what is running.`;
 }
-
-/* THE BRAND LOCKUP, INLINED RATHER THAN LINKED.
- *
- * A county page printed to PDF is a deliverable that leaves the site — it goes
- * to a career teacher, a bursary committee, a county education officer — so it
- * has to carry the mark. An <img src="/icons/logo-mark.svg"> would not reliably
- * do that: browsers routinely drop external images from print, and this project
- * has already shipped a PDF report whose logo never loaded. Inlined SVG cannot
- * fail that way.
- *
- * The comments are stripped on the way in. logo-mark.svg is 4.9KB and most of
- * it is prose explaining why the silhouette is a leaf and not a shield, which
- * is worth reading once in the source and not worth shipping 47 times. */
-const BRAND_MARK = fs.readFileSync(path.join(root, 'icons', 'logo-mark.svg'), 'utf8')
-  .replace(/<!--[\s\S]*?-->/g, '')
-  .replace(/\s+/g, ' ')
-  .trim();
 
 /* WHAT A DECISION-MAKER NEEDS THAT A COURSE TABLE DOES NOT GIVE THEM.
  *
@@ -833,7 +772,7 @@ function gradePage(grade, rows) {
       <td class="tok" data-label="Entry">${c.min_grade ? esc(c.min_grade) : '<span class="open">Open entry</span>'}</td>
       <td class="tok" data-label="Tuition">${c.total_fees_kes == null ? '<span class="muted">Not published</span>' : esc(money(c.total_fees_kes))}</td></tr>`).join('')}
     </tbody>
-  </table></div
+  </table></div>
   </details>`;
   }).join('');
 
@@ -932,7 +871,7 @@ ${groups}
 conflict — where they do, Njia shows the lower bar and tells you to confirm, because a reader
 told to check keeps their options and a reader shown nothing does not. Fees are tuition only.
 Confirm both with the institution before you decide.</p>
-
+</main>
 ${siteFooter(BUILD_DATE_LABEL)}
 </body>
 </html>
@@ -1169,7 +1108,7 @@ ${g.items.map(([q, a]) => `<div class="faq"${q.includes('public university shows
 <link rel="icon" href="/icons/icon-192x192.png">
 <meta property="og:title" content="Questions about courses, fees and applying in Kenya">
 <meta property="og:description" content="${total} plain answers for Kenyan school leavers — grades, fees, funding and applications.">
-<meta property="og:image" content="${SITE}/icons/og-image.jpg?v=${OG_IMAGE}">
+<meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:url" content="${SITE}/help/">
 <link rel="stylesheet" href="/css/styles.css">
 <style>${SHELL_CSS}
@@ -1194,7 +1133,6 @@ ${briefHead('Questions and answers', `${total} answers &middot; for career teach
 Nothing here needs an account and nothing you read is tracked. If your question is
 about a specific course or county, <a href="/counties/">browse by county</a> or
 <a href="/grades/">start from your KCSE grade</a>.</p>
-<p><a class="cta" href="/#discover">Take the 20-minute diagnostic</a></p>
 <ul class="toc">
 ${toc}
 </ul>
@@ -1456,7 +1394,7 @@ function guidancePage({ dir, title, description, h1, detail, body }) {
 <link rel="icon" href="/icons/icon-192x192.png">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/icons/og-image.jpg?v=${OG_IMAGE}">
+<meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:url" content="${SITE}/${dir}/">
 <link rel="stylesheet" href="/css/styles.css">
 <style>${SHELL_CSS}
@@ -1489,7 +1427,7 @@ ${briefHead(h1, detail)}
 <main id="main" class="cols">
 <h1>${esc(h1)}</h1>
 ${body}
-<p><a class="cta" href="/#discover">Take the 20-minute diagnostic</a></p>
+${['privacy', 'terms', 'accessibility', 'research/sources'].includes(dir) ? '' : '<p><a class="cta" href="/#discover">Take the 20-minute diagnostic</a></p>'}
 </main>
 ${siteFooter(BUILD_DATE_LABEL)}
 </body>
@@ -1968,17 +1906,7 @@ function methodologyPage() {
  * JavaScript, and a crawler, get the figures. They come from summariseCatalogue()
  * (tools/catalogue-indicators.mjs) with the app's own feeBasis(), read out of
  * js/decide.js, so this page cannot classify a fee differently from the card. */
-const RESEARCH = (() => {
-  const src = fs.readFileSync(path.join(root, 'js', 'decide.js'), 'utf8');
-  const at = src.indexOf('function feeBasis(');
-  let depth = 0, end = -1;
-  for (let i = src.indexOf('{', at); i < src.length; i++) {
-    if (src[i] === '{') depth++;
-    else if (src[i] === '}' && !--depth) { end = i + 1; break; }
-  }
-  const feeBasis = vm.runInNewContext(src.slice(at, end) + ';feeBasis');
-  return summariseCatalogue(COURSES, INSTITUTIONS, { feeBasis });
-})();
+const RESEARCH = summariseCatalogue(COURSES, INSTITUTIONS, { feeBasis: loadFeeBasis() });
 
 /* A proportional bar under a figure: the shape of the data at a glance, with the
  * number and the table still carrying the exact value. Decorative (aria-hidden)

@@ -554,11 +554,35 @@
       openModal(`
         <h2 class="mb-2">Your backup</h2>
         <p class="text-secondary text-sm mb-2">Select all of this and copy it somewhere you will still have after this phone — a message to yourself, or an email. To put it back later, save it as a <code>.json</code> file and use <strong>Import Backup</strong>.</p>
-        <textarea class="q-input" id="backup-text" readonly rows="8" style="width:100%">${escapeHtml(text)}</textarea>
+        <label class="caption" for="backup-text">Backup data (JSON)</label>
+        <textarea class="q-input mt-1" id="backup-text" readonly rows="8" style="width:100%">${escapeHtml(text)}</textarea>
       `);
       setTimeout(() => document.getElementById('backup-text')?.select(), 60);
     }
+    let pendingBackupImport = null;
+    function hasExistingUserData() {
+      return !!(AppState.questionnaire?.completed
+        || Object.keys(AppState.questionnaire?.answers || {}).length
+        || (AppState.savedCourses || []).length
+        || (AppState.applications || []).length
+        || (AppState.okrs || []).length
+        || (AppState.gravityProblems || []).length);
+    }
+    function applyImportedBackup(parsed) {
+      AppState = restoreStateFromObject(parsed);
+      saveState();
+      pendingBackupImport = null;
+      closeModal();
+      showToast('Backup restored.', 'success');
+      navigateTo('home');
+    }
+    function confirmOverwriteBackup() {
+      if (!pendingBackupImport) { closeModal(); return; }
+      applyImportedBackup(pendingBackupImport);
+    }
     function importMyData(file) {
+      const input = document.getElementById('import-file-input');
+      if (input) input.value = '';
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
@@ -569,15 +593,23 @@
           showToast('That file is not a valid Njia backup.', 'error');
           return;
         }
-        if (typeof parsed !== 'object' || parsed === null || !('questionnaire' in parsed)) {
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed) || !('questionnaire' in parsed)) {
           showToast('That file does not look like a Njia backup.', 'error');
           return;
         }
-        AppState = restoreStateFromObject(parsed);
-        saveState();
-        closeModal();
-        showToast('Backup restored.', 'success');
-        navigateTo('home');
+        if (hasExistingUserData()) {
+          pendingBackupImport = parsed;
+          openModal(`
+            <h3 class="mb-2">Replace your current Njia data?</h3>
+            <p class="text-secondary mb-3">Restoring this backup will overwrite the answers, saved courses, plans, OKRs and applications currently on this device.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="pendingBackupImport=null;closeModal()">Cancel</button>
+              <button type="button" class="btn btn-primary" onclick="confirmOverwriteBackup()">Replace &amp; Restore</button>
+            </div>
+          `);
+          return;
+        }
+        applyImportedBackup(parsed);
       };
       reader.onerror = () => showToast('Could not read that file.', 'error');
       reader.readAsText(file);

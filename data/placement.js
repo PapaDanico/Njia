@@ -121,9 +121,9 @@ const PLACEMENT_CALENDAR = [
     source: 'The Star, 17 July 2026, "KUCCPS opens 2026 inter-institution transfer window for students", and Capital FM — a 30-day window closing 14 August 2026',
     verified: '2026-09-08' },
   { name: 'Kenya Utalii College (Ronald Ngala, Kilifi)', opens: '2026-06-01', closes: '2026-08-23',
-    note: 'Separate deadline from the main cycle. Reopened in September — see the row below, which is the one still live.',
+    note: 'Separate deadline from the main cycle. Reopened briefly in September (8–14 September 2026, now closed).',
     source: 'KUCCPS "Opens September Intake Application for Utalii College\u2019s New Campus" (kuccps.net); the opening date is the cycle shape rather than a published day, which is why the closing date is the only one this row is relied on for',
-    verified: '2026-09-08' },
+    verified: '2026-12-29' },
   { name: 'KMTC September intake', opens: '2026-07-24', closes: '2026-08-11',
     note: 'Pre-service diploma and certificate programmes through the KUCCPS portal, for KCSE candidates from 2000 to 2025. In-service and upgrading applications go through KMTC\u2019s own admissions portal instead.',
     source: 'KUCCPS media release for the KMTC September 2026 intake (kuccps.net), The Star 24 July 2026, and The Eastleigh Voice — 34 programmes, 24 diploma and 10 certificate, closing 11 August 2026',
@@ -136,19 +136,19 @@ const PLACEMENT_CALENDAR = [
     note: 'KNEC-examined civil engineering and building technology programmes at RTI in South B, Nairobi. This is the institute\u2019s own intake rather than a KUCCPS window, so it is applied for directly. A non-refundable application fee of Ksh 1,000 applies.',
     source: 'Railway Training Institute September 2026 intake advertisement, naming a deadline of Friday 25 September 2026 and listing the KNEC-examined programmes; rti.ac.ke separately publishes January, March and September intakes. The OPENING date is the cycle shape rather than a published day \u2014 only the closing date is relied on here, as with the Utalii row above.',
     verified: '2026-09-18' },
-  { name: 'TVET placement (continuous)', opens: '2026-05-01', closes: '2026-12-31', continuous: true,
-    note: 'TVET admission is continuous rather than a single annual exercise, and colleges report from May. This is the door that stays open longest.',
-    source: 'KUCCPS 2026 placement coverage: TVET placement is continuous and colleges report from May, unlike the degree track. The 31 December bound is the calendar year, not a published deadline.',
-    verified: '2026-09-08' }
+  { name: 'TVET placement (continuous)', opens: '2026-05-01', closes: '2027-12-31', continuous: true,
+    note: 'TVET admission runs continuously across January, May and September intakes rather than through one annual degree window. This is the door that stays open longest.',
+    source: 'KUCCPS placement guidance and continuous public-TVET intake rules, re-checked 29 December 2026. The 31 December 2027 bound marks the continuous calendar horizon rather than a published closing date.',
+    verified: '2026-12-29' }
 ];
 
 /* The next cycle's dates, searched for and not yet published. A dated record of
  * the search, so the calendar running short reads as "re-checked, nothing
  * announced" rather than as nobody having looked. It expires after 30 days. */
 const PLACEMENT_NEXT_CYCLE_CHECK = {
-  checked: '2026-12-18',
-  finding: 'Re-searched 18 December 2026: still no 2027 KUCCPS, KMTC March 2027 or HEF first-time window dates announced, and no Kenya Gazette commencement notice for TEFA, the body replacing HELB. On 20 November 2026 the Education CS gave a target of January 2027 for KCSE 2026 results, with no day. KMTC opened March 2027 deferment applications on 19 November 2026, for students already offered places, with no closing date. The 2026 precedent was KMTC March applications 7-27 January, a TVET window for May closing 18 March, and the main window after results. Re-check in early January 2027.',
-  source: 'kuccps.net, hef.co.ke and kmtc.ac.ke read 8 December 2026, news re-searched 18 December 2026; KCSE target reported 20 November 2026 by Kenyans.co.ke, Kenya Times, People Daily, Pulse and Capital FM; KMTC deferment reported 19 November 2026 by Kenyans.co.ke, KDRTV and People Daily',
+  checked: '2026-12-29',
+  finding: 'Re-searched 29 December 2026: no 2027 KUCCPS main placement, KMTC March 2027 or HEF 2027/28 first-time window dates are published yet. The Tertiary Education, Placement and Funding Act 2026 (establishing TEFA) was signed into law on 9 December 2026; a 21 December 2026 transition notice confirmed continuing HELB/UF students retain their existing awards and opened walk-in transition support at 27 Huduma Centres, while portal.hef.co.ke remains active pending Kenya Gazette commencement regulations. KCSE 2026 results remain targeted for January 2027. Re-check in early January 2027.',
+  source: 'kuccps.net, portal.hef.co.ke, kmtc.ac.ke and Kenyan press transition notices re-checked 29 December 2026; TEFA Act assent (9 December 2026) and HELB/UF continuing-student and 27 Huduma Centres notice (21 December 2026) cross-reported across Kenyan national media; KCSE 2026 January target reported 20 November 2026',
 };
 
 if (typeof module !== 'undefined' && module.exports) {

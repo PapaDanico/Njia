@@ -82,25 +82,25 @@ const ECONOMY = {
   source: 'KNBS Economic Survey 2026 (figures for calendar year 2025), cross-reported August 2026.',
   /* Newer than the Survey, and dated so it can be seen going stale. Quarterly
    * GDP is not comparable to the annual figure above: it is one quarter against
-   * the same quarter a year earlier. Q2 2026 was not yet published when this
-   * was read (23 October 2026). Corroborated across People Daily, Kenyans.co.ke
-   * and Cytonn's Q1 note, which agree on every figure. */
+   * the same quarter a year earlier. Read directly from KNBS Quarterly GDP
+   * Report Second Quarter 2026 and corroborated by Cytonn and Reuters (October
+   * 2026); matches data/insights.js. */
   latestQuarter: {
-    period: 'Q1 2026', gdpGrowth: 5.3, sameQuarterLastYear: 4.9,
+    period: 'Q2 2026', gdpGrowth: 5.1, sameQuarterLastYear: 4.9,
     leaders: [
-      { label: 'accommodation and food service', growth: 14.7 },
-      { label: 'mining and quarrying', growth: 9.1 },
-      { label: 'construction', growth: 6.6 }
+      { label: 'electricity and water supply', growth: 7.7 },
+      { label: 'accommodation and food service', growth: 7.4 },
+      { label: 'information and communication', growth: 7.2 }
     ],
-    agriculture: 4.9,
-    source: 'KNBS Quarterly GDP, Q1 2026 (released 10 July 2026), cross-reported by People Daily, Kenyans.co.ke and Cytonn.'
+    agriculture: 3.5,
+    source: 'KNBS Quarterly Gross Domestic Product Report, Second Quarter 2026 (released October 2026), corroborated by Cytonn and Reuters.'
   },
-  /* A fee read in 2025 is not a 2026 price. Two outlets agree on the headline
-   * and the food figure; transport is reported as 15.7% and 15.6%, and the
-   * higher is kept because over-stating a cost leaves a reader prepared. */
+  /* A fee read in 2025 is not a late-2026 price. Read directly from KNBS
+   * Consumer Price Indices and Inflation Rates for November 2026 (released
+   * 30 November 2026); matches data/insights.js. */
   inflation: {
-    month: 'August 2026', rate: 6.6, prevRate: 6.5, food: 9.0, transport: 15.7,
-    source: 'KNBS CPI, August 2026, as reported by The Standard (31 August 2026) and TechEconomy.'
+    month: 'November 2026', rate: 7.6, prevRate: 7.3, food: 10.8, transport: 16.9,
+    source: 'KNBS Consumer Price Indices and Inflation Rates, November 2026 (knbs.or.ke, released 30 November 2026).'
   }
 };
 
@@ -189,7 +189,7 @@ const SECTORS = [
     id: 'admin',
     name: 'Administration, HR and public service',
     broad: 'services',
-    match: /human resource|office administration|public administration|international relations|diplomacy|humanitarian|disaster management|emergency management|peace and conflict|secretar|records|librar|information science|archiv|project management|project planning|development policy|spatial planning|urban planning|regional planning|arts in planning|governance|events management|security|emotional intelligence|leadership|disaster management|disaster risk|resilience|political science|criminolog|penolog|security studies|librar|information science|archiv|cctv|alarm/i,
+    match: /human resource|office administration|public administration|international relations|diplomacy|humanitarian|disaster management|emergency management|peace and conflict|secretar|records|librar|information science|archiv|project management|project planning|project development|development policy|spatial planning|urban planning|regional planning|arts in planning|governance|events management|security|emotional intelligence|leadership|disaster management|disaster risk|resilience|political science|criminolog|penolog|security studies|librar|information science|archiv|cctv|alarm/i,
     awardingBodies: ['TVET CDACC', 'IHRM'],
     knbs: { series: 'Public administration and defence', mapping: 'component', growth: 8.3 },
     caution: 'Growth in public administration is measured as government activity, and hiring into it is capped by the wage bill rather than by demand. Most administrative work is in the private sector, which this series does not cover.'
@@ -320,7 +320,7 @@ const SECTORS = [
     id: 'sciences',
     name: 'Physical sciences and research',
     broad: 'services',
-    match: /astronom|astrophys|meteorolog|\bphysics\b|optic|laser|photonic|physical science|pure science|research science|science \(general\)|general science|basic science|biotechnolog|biochemist|parasitolog|microbiolog/i,
+    match: /astronom|astrophys|meteorolog|\bphysics\b|optic|laser|photonic|physical science|pure science|research science|science \(general\)|\bbachelor of science\b|general science|basic science|biotechnolog|biochemist|parasitolog|microbiolog/i,
     awardingBodies: ['Commission for University Education'],
     knbs: { series: 'Professional, scientific and technical activities', mapping: 'unsourced' },
     caution: 'Njia holds no employment or earnings data for research careers in Kenya, and there is no TVET tier beneath these programmes - the route is a degree and then postgraduate study or a research institute. Read the absence of a figure here as an absence of published data, not as an absence of work.'
@@ -329,7 +329,7 @@ const SECTORS = [
     id: 'humanities',
     name: 'Languages, humanities and religious studies',
     broad: 'services',
-    match: /arabic|islamic studies|sharia|religious studies|theolog|biblical|\bbible\b|intercultural studies|church educational|christian ministr|christian mission|urban mission|chaplainc|divinity|spirituality|religious formation|linguistic|literature|\bfrench\b|kiswahili|language and communication|philosoph|ethic/i,
+    match: /arabic|islamic studies|sharia|religious studies|theolog|biblical|\bbible\b|intercultural studies|church educational|christian ministr|christian mission|urban mission|chaplainc|divinity|spirituality|religious formation|linguistic|literature|\bfrench\b|kiswahili|language and communication|philosoph|ethic|\bbachelor of arts\b/i,
     awardingBodies: ['Commission for University Education'],
     knbs: { series: 'Professional, scientific and technical activities', mapping: 'unsourced' },
     caution: 'These programmes most often lead into teaching, translation, media or further study, and Kenya publishes no graduate-outcome data for any of them. Where teaching is the intended destination, read the note on the education sector too - entry to the classroom runs through the TSC employment queue.'

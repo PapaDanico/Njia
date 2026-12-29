@@ -197,7 +197,7 @@ const COMPETITION_REALITY = {
  */
 const CBE_PATHWAYS = {
   source: 'Ministry of Education Grade 10 Selection and Placement System (selection.education.go.ke), KICD Basic Education Curriculum Framework and senior school curriculum designs, KNEC senior school placement material, and KUCCPS degree cluster documentation. Retrieved via search indexing of those publishers August 2026 — the documents themselves could not be read directly from this environment, so figures are attributed to the publisher rather than quoted from the PDF.',
-  liveFrom: 'January 2026 — the first Grade 10 cohort',
+  liveFrom: 'January 2026 (Cohort 1: 1,130,459 KJSEA 2025 learners) and January 2027 (Cohort 2: 1,202,720 KJSEA 2026 learners)',
   decisionPoint: 'Grade 10, at roughly age 14–15, on KJSEA results',
   pathways: [
     { name: 'STEM', covers: 'Science, technology, engineering and mathematics subjects', clusters: ['tech', 'numbers', 'maker'],
@@ -393,24 +393,18 @@ const ENTRY_PAY = [
  * the September 2026 intake. Njia says that plainly rather than picking a
  * winner — an app that guesses here would be guessing about somebody's debt. */
 const UNIVERSITY_FUNDING_TRANSITION = {
-  source: 'Tertiary Education, Placement and Funding Bill 2026, gazetted 24 July 2026 and sponsored by the National Assembly Majority Leader; presidential announcement July 2026 and subsequent official clarification; Kenyan education-sector reporting through mid-August 2026',
-  status: 'In transition and not yet settled. Treat every fee figure in this app as the sticker price, not as what you will be asked to pay.',
-  /* THE LEGISLATIVE STATE, CHECKED RATHER THAN ASSUMED.
-   *
-   * This record used to say only that Parliament "had not passed the Bill when
-   * this was written", which decays into uselessness the moment anyone reads it
-   * a month later. The stage is now named, so a reader can tell how far off a
-   * decision is — and so that the next person to check knows exactly what to
-   * check for. */
-  legislativeStage: 'Gazetted 24 July 2026 and read in the National Assembly, then committed to the Departmental Committee on Education for public participation. It is one of six education Bills moving together. It has NOT been voted on, and committee stage is several steps short of law.',
-  whatItCreates: 'A single Tertiary Education Funding Authority absorbing HELB, the Universities Fund and the TVET Funding Board. KUCCPS is strengthened as the placement body for every tertiary institution, and placement is separated from funding: you would be admitted on merit and apply for the money as a separate process.',
-  theTimingProblem: 'The September 2026 intake arrives before this can plausibly finish committee stage, public participation and both readings. That means first-year students are likely to be placed under one funding model and legislated into another partway through their course. Ask which model your intake is being billed under, and get it in writing.',
-  whatChanged: 'The 2023 model sorted students into need bands and split the cost between a government scholarship you keep, a HELB loan you repay, and a household contribution. The proposed replacement covers 100% of the cost for every placed student — and records all of it as a loan.',
-  theMisreading: '"Full funding" was widely reported as university becoming free. It is not free. Full funding means the state pays the institution now and you repay the state later. A grant is money you keep; this is money you owe.',
-  whatItMeansForYou: 'If the Bill passes as drafted, you will not be asked for fees at the gate — and you will graduate owing the full cost of your course rather than a means-tested share of it. For a student who would have been in the highest-need band, that is a larger debt than the old model, not a smaller one.',
-  theUncertainty: 'The Bill sits at committee stage, first-year students are due to report within weeks, and the institutions themselves do not know which model will govern the September 2026 intake. Anyone who tells you the answer with confidence today is guessing. Worth knowing how normal that is: this would be Kenya\'s fifth university funding system in forty years.',
-  whatToDo: 'Do not choose a course on the assumption that it is now free. Ask the institution what it is billing for your intake, ask whether you are being funded under the old model or the new one, and get the answer in writing before you commit. If any part of it is a loan, read LOAN_REALITY below — the repayment terms are the part nobody reads until it is too late.',
-  alsoAffectsTvet: 'This is not only a university story. The Bill folds the TVET Funding Board into the same authority, so the consolidated Ksh 67,189 TVET fee sits under the same reform.',
+  source: 'Tertiary Education, Placement and Funding Act, 2026 (passed National Assembly 3 December 2026, presidential assent 9 December 2026); Jamhuri Day transition directive (12 December 2026); HELB/Universities Fund continuing-student and 27 Huduma Centres transition notice (21 December 2026), cross-reported December 2026',
+  status: 'Act signed into law (9 December 2026); awaiting Kenya Gazette commencement and Clause 63 regulations. Treat every fee figure in this app as the sticker price, not as what you will be asked to pay.',
+  /* THE LEGISLATIVE STATE, CHECKED RATHER THAN ASSUMED. */
+  legislativeStage: 'Passed by Parliament on 3 December 2026 and signed into law on 9 December 2026 alongside five sister education Bills. Operational handover to TEFA awaits Kenya Gazette commencement notices and Clause 63 regulations; portal.hef.co.ke remains live in the meantime, with walk-in transition desks open at 27 Huduma Centres (21 December 2026 notice).',
+  whatItCreates: 'A single Tertiary Education Funding Authority (TEFA) absorbing HELB, the Universities Fund and the TVET Funding Board. KUCCPS remains an independent placement body for universities, TVETs, KMTC and TTCs, keeping merit-based placement separate from funding.',
+  theTimingProblem: 'Continuing HELB and Universities Fund beneficiaries were confirmed on 21 December 2026 to retain their existing awards under their original terms, while new 2027 entrants sit at the handover between the banded HEF model and TEFA regulations. Ask which model your intake is being billed under, and get the answer in writing.',
+  whatChanged: 'The 2023/25 banded HEF model sorted students into five need bands splitting costs across scholarship, loan and household share. The enacted December 2026 Act establishes TEFA with statutory borrower protections: a 4% annual interest cap, a 24-month post-completion grace period, a 15% monthly salary deduction cap, a Sharia-compliant financing option, and explicit coverage for universities, TVETs, KMTC and TTCs.',
+  theMisreading: '"Full funding" headlines are still misread as university becoming free. It is not free. Any loan portion is money you owe the state later — even with the 4% cap and 24-month grace period. Check how much of your package is non-repayable scholarship versus repayable loan.',
+  whatItMeansForYou: 'Under the enacted Act you gain clearer statutory borrower protections (4% interest cap, 24-month grace period, 15% salary cap, Sharia-compliant option), and private-university citizens remain eligible for loans under Clause 46(1). Do not assume zero household outlay until TEFA commencement regulations publish exact band or grant splits.',
+  theUncertainty: 'Although the Act is now law, operational regulations under Clause 63 and the Kenya Gazette commencement date have not yet been published (checked 29 December 2026). This is Kenya\'s fifth university funding framework in forty years — apply on portal.hef.co.ke as directed and keep copies of every fee statement.',
+  whatToDo: 'Do not choose a course on the assumption that it is free. Confirm what your institution bills for your intake, check portal.hef.co.ke or one of the 27 Huduma Centres if you are transitioning from HELB/UF, and read LOAN_REALITY below before signing any loan agreement.',
+  alsoAffectsTvet: 'This is not only a university story. The Act folds the TVET Funding Board into TEFA and expressly brings KMTC and teacher training colleges under the same authority alongside the consolidated Ksh 67,189 public-TVET fee.',
   clusters: ['carer', 'maker', 'creator', 'business', 'tech', 'people', 'numbers']
 };
 
@@ -839,14 +833,14 @@ const AUTOMATION_EXPOSURE = {
  * where they can go and read it themselves. */
 const METHOD_LINEAGE = [
   {
-    module: 'Discover — the six clusters and what they inherit',
+    module: 'Discover — the seven clusters and what they inherit',
     source: "Holland's RIASEC typology; du Toit & de Bruin (2002), 'The Structural Validity of Holland's R-I-A-S-E-C Model of Vocational Personality Types for Young Black South African Men and Women'",
-    note: "Njia's six clusters map recognisably onto Holland's six types — Carer to Social, Creator to Artistic, Business Builder to Enterprising, Tech Navigator to Investigative, Numbers Professional to Conventional. That inheritance brings RIASEC's evidence base and its limits together. The limit that matters most here: du Toit and de Bruin tested the circular-order structure on young Black South Africans and found it may not hold for that population. It is the closest published test to Njia's own users, and it says the six-type structure is not safely assumed in this context. Treat a cluster as a prompt for conversation, not a classification."
+    note: "Njia's seven clusters map recognisably onto Holland's six types — Carer to Social, Creator to Artistic, Business Builder to Enterprising, Tech Navigator to Investigative, Numbers Professional to Conventional, Practical Maker to Realistic, plus People & Leadership. That inheritance brings RIASEC's evidence base and its limits together. The limit that matters most here: du Toit and de Bruin tested the circular-order structure on young Black South Africans and found it may not hold for that population. It is the closest published test to Njia's own users, and it says the typology cannot be assumed safely in this context. Treat a cluster as a prompt for conversation, not a classification."
   },
   {
-    module: 'Discover — the type with no home',
-    source: "Holland's Realistic type, against Njia's cluster set",
-    note: "RIASEC's Realistic type — hands-on, practical, tools and machines — has no cluster of its own here, so the artisan trades sit under the Tech Navigator. A learner who is practical but not technological has no archetype that describes them, which is a live gap given that the trades are the fastest route into paid work for the lowest-scoring learners. Recorded rather than papered over: the cluster set is six because Holland's was six, not because six is right for Kenya."
+    module: 'Discover — the type that had no home (now Practical Maker)',
+    source: "Holland's Realistic type, resolved by adding the Practical Maker (maker) cluster",
+    note: "Early versions of Njia omitted Holland's Realistic type — hands-on, practical, tools and machines — forcing artisan trades under Tech Navigator. That gap has since been closed by adding Practical Maker (maker) as a full seventh cluster with its own scoring questions, course mappings and trade pathways, while retaining this note so the design history stays auditable."
   },
   {
     module: 'Design — planning for a system that does not place most applicants',

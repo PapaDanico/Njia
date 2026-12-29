@@ -66,13 +66,14 @@ const FUNDING_SOURCES = [
      * No date is given for the stay: sources consulted disagreed on it, and a
      * wrong date on a legal claim is worse than no date. The judgment date and
      * petition number are firm. */
-    legalStatus: 'This model is running under a court stay, not a settled ruling. In Petition 412 of 2023 the High Court declared it unconstitutional on 20 December 2024, for want of public participation and legal foundation. The Court of Appeal stayed that judgment — which is why the model still operates — but has not decided the constitutional question, and the appeal is still pending. The Universities Fund says outright that the model may change depending on the outcome. Apply through it, because it is what exists today; do not build a multi-year plan on the assumption that these bands survive unchanged. A replacement is already in Parliament: the Tertiary Education, Placement and Funding Bill 2026 would create a Tertiary Education Funding Authority taking over what HELB, the Universities Fund and the placement service do now, and would move students at universities, KMTC, TVET colleges and teacher training colleges onto it from first year to sixth. Until it becomes law nothing changes \u2014 the September 2026 intake was admitted under the existing model \u2014 so apply exactly as described above, and expect the administering body to be renamed under you rather than the money to disappear.',
+    legalStatus: 'The 2023/25 banded HEF model has been operating under a court stay, not a settled ruling. In Petition 412 of 2023 the High Court declared it unconstitutional on 20 December 2024, for want of public participation and legal foundation. The Court of Appeal stayed that judgment — which is why the model continued operating — but has not decided the constitutional question, and the appeal is still pending, so the Universities Fund noted the bands may change. On 3 December 2026 Parliament passed the Tertiary Education, Placement and Funding Act, 2026 (signed into law on 9 December 2026), creating the Tertiary Education Funding Authority (TEFA) to replace HELB, the Universities Fund and the TVET Funding Board while keeping KUCCPS independent. The Act caps loan interest at 4% a year, sets a 24-month post-completion grace period and a 15% monthly salary deduction cap, adds Sharia-compliant financing, and expressly covers universities, TVETs, KMTC and TTCs. A 21 December 2026 notice confirmed continuing HELB/UF students keep their existing awards and opened walk-in transition support at 27 Huduma Centres; portal.hef.co.ke stays active until Kenya Gazette commencement regulations take effect.',
     min_grade: 'D+', application_deadline: 'Rolling, opens with each intake',
-    website: 'https://helb.co.ke', application_url: 'https://portal.helb.co.ke',
+    website: 'https://helb.co.ke', application_url: 'https://portal.hef.co.ke',
     requirements: ['National ID', 'Admission letter', 'Parent/guardian ID', 'HEF means-testing form'],
-    interest_rate: '4% per annum on the loan portion', repayment_period: 'Starts 1 year after completion, up to 15 years',
+    interest_rate: '4% per annum statutory cap on the loan portion (Sharia-compliant option enacted under the 2026 Act)',
+    repayment_period: '24-month post-completion grace period and 15% monthly salary deduction cap under the December 2026 TEFA Act; continuing HELB borrowers remain on their existing terms until transition regulations commence',
     data_confidence: 'verified',
-    verification_note: 'Funding-model structure (bands, HEF portal, scholarship+loan+household split) confirmed via HELB/Tuko coverage of the 2025/26 funding model, July 2026. Re-checked 8 September 2026: the Court of Appeal stay still holds, the existing model was used for the September 2026 intake per the Education CS, 159,551 HEF applications had been filed by 20 August 2026, and the Tertiary Education, Placement and Funding Bill 2026 (TEFA) is before Parliament \u2014 Education News, Daily Nation and Kenyans.co.ke. Exact band amounts vary by household means-testing and were not independently confirmed — check the HEF portal for your band.'
+    verification_note: 'Funding-model structure (5 bands, HEF portal, scholarship+loan+household split) confirmed via HELB/Universities Fund and The Star (24 August 2026). Re-checked 29 December 2026: the Tertiary Education, Placement and Funding Act, 2026 was passed on 3 December and signed on 9 December 2026 (establishing TEFA with a 4% interest cap, 24-month grace period, 15% monthly salary cap, Sharia-compliant financing, and coverage for universities, TVETs, KMTC and TTCs); a 21 December 2026 transition notice confirmed continuing students keep existing awards and opened walk-in support at 27 Huduma Centres, while portal.hef.co.ke remains live pending Clause 63 Gazette regulations. Court of Appeal stay on Petition 412 of 2023 remains unresolved. Check portal.hef.co.ke for your exact band.'
   },
   {
     id: 'f002', name: 'Equity Group Foundation — Wings to Fly', type: 'scholarship',
@@ -569,6 +570,18 @@ const SCFM_HOUSEHOLD_SHARE = {
   privateExclusion: 'At a private university you can take the HELB loan but NOT the government scholarship, which is reserved for public universities and the Open University of Kenya - so the same band leaves a much larger share with your household.'
 };
 
+/* Published HEF 5-band household split (corroborated across Universities Fund,
+ * HELB Means Testing Instrument guidance and The Star, 24 August 2026). Used by
+ * the interactive Funding-Gap & Total-Cost Estimator; kept alongside
+ * SCFM_HOUSEHOLD_SHARE so every figure stays in one auditable place. */
+const HEF_BANDS = [
+  { band: 1, label: 'Band 1 (highest need)', incomeLabel: 'Under Ksh 5,995 / month', incomeMaxKes: 5995, scholarshipPct: 70, loanPct: 25, householdPct: 5, upkeepKes: 60000 },
+  { band: 2, label: 'Band 2', incomeLabel: 'Ksh 5,995 – 23,670 / month', incomeMaxKes: 23670, scholarshipPct: 60, loanPct: 30, householdPct: 10, upkeepKes: 55000 },
+  { band: 3, label: 'Band 3', incomeLabel: 'Ksh 23,670 – 70,000 / month', incomeMaxKes: 70000, scholarshipPct: 50, loanPct: 30, householdPct: 20, upkeepKes: 50000 },
+  { band: 4, label: 'Band 4', incomeLabel: 'Ksh 70,000 – 120,000 / month', incomeMaxKes: 120000, scholarshipPct: 40, loanPct: 30, householdPct: 30, upkeepKes: 45000 },
+  { band: 5, label: 'Band 5 (lowest assessed need)', incomeLabel: 'Ksh 120,000+ / month', incomeMaxKes: null, scholarshipPct: 30, loanPct: 30, householdPct: 40, upkeepKes: 40000 }
+];
+
 /* THE NATIONAL UNIVERSITY FEE SCHEDULE, SEPTEMBER 2025.
  *
  * From 1 September 2025 the Ministry of Education replaced per-programme
@@ -678,5 +691,5 @@ const KUCCPS_YEAR1_COST = {
 };
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { FUNDING_SOURCES, PUBLIC_TVET_CAPITATION, SCFM_HOUSEHOLD_SHARE, SCFM_FEE_CLUSTERS_2025, KUCCPS_YEAR1_COST };
+  module.exports = { FUNDING_SOURCES, PUBLIC_TVET_CAPITATION, SCFM_HOUSEHOLD_SHARE, HEF_BANDS, SCFM_FEE_CLUSTERS_2025, KUCCPS_YEAR1_COST };
 }

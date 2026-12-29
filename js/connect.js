@@ -38,6 +38,7 @@ let connectPreviewCluster = null;
 function setConnectCluster(cluster) {
   connectPreviewCluster = cluster || null;
   renderConnectPage();
+  document.getElementById('connect-cluster-select')?.focus();
 }
 
 function renderConnectPage() {
@@ -45,7 +46,7 @@ function renderConnectPage() {
   if (!el) return;
 
   const discovered = AppState.questionnaire.results?.primary || null;
-  const cluster = discovered || connectPreviewCluster;
+  const cluster = connectPreviewCluster !== null ? connectPreviewCluster : discovered;
   const archetypes = (cluster && MENTOR_ARCHETYPES[cluster])
     ? MENTOR_ARCHETYPES[cluster]
     : MENTOR_ARCHETYPES.tech.concat(MENTOR_ARCHETYPES.carer);
@@ -62,14 +63,12 @@ function renderConnectPage() {
 
     <div class="card">
       <span class="caption">Who to look for</span>
-      <h2 class="mb-1">${discovered ? `Based on your ${resultTie().length ? 'joint ' : ''}${escapeHtml(resultNames())} result` : cluster && CLUSTERS[cluster] ? `${escapeHtml(CLUSTERS[cluster].name)} paths` : 'Pick a direction or finish Discover for personalised suggestions'}</h2>
-      ${!discovered ? `
-        <label class="caption" for="connect-cluster-select">Preview suggestions for</label>
-        <select id="connect-cluster-select" class="form-control" onchange="setConnectCluster(this.value)" style="width:100%;max-width:260px;margin:0.4rem 0 0.8rem">
-          <option value="" ${!cluster ? 'selected' : ''}>General sample</option>
-          ${Object.keys(CLUSTERS).map((c) => `<option value="${c}" ${cluster === c ? 'selected' : ''}>${escapeHtml(CLUSTERS[c].name)}</option>`).join('')}
-        </select>
-      ` : ''}
+      <h2 class="mb-1">${discovered && cluster === discovered ? `Based on your ${resultTie().length ? 'joint ' : ''}${escapeHtml(resultNames())} result` : cluster && CLUSTERS[cluster] ? `${escapeHtml(CLUSTERS[cluster].name)} paths` : 'Pick a direction or finish Discover for personalised suggestions'}</h2>
+      <label class="caption" for="connect-cluster-select">${discovered ? 'Switch direction to explore' : 'Preview suggestions for'}</label>
+      <select id="connect-cluster-select" class="form-control" onchange="setConnectCluster(this.value)" style="width:100%;max-width:260px;margin:0.4rem 0 0.8rem">
+        ${discovered ? '' : `<option value="" ${!cluster ? 'selected' : ''}>General sample</option>`}
+        ${Object.keys(CLUSTERS).map((c) => `<option value="${c}" ${cluster === c ? 'selected' : ''}>${escapeHtml(CLUSTERS[c].name)}${c === discovered ? ' (your match)' : ''}</option>`).join('')}
+      </select>
       <ul class="mt-1">
         ${archetypes.map((a) => `
           <li class="text-secondary text-sm mb-1">• ${escapeHtml(a)}</li>
@@ -155,6 +154,13 @@ function updateCustomRole() {
   }
 }
 
+function connectRolePhrase(role) {
+  const clean = String(role || '').trim();
+  if (!clean || /^someone\b/i.test(clean)) return 'working in this field';
+  const art = typeof formatArticle === 'function' ? formatArticle(clean) : (/^[aeiou]/i.test(clean) ? 'an' : 'a');
+  return `as ${art} ${clean}`;
+}
+
 function generateOutreachMessage() {
   const name = document.getElementById('connect-name')?.value.trim();
   const roleSelect = document.getElementById('connect-role');
@@ -162,13 +168,11 @@ function generateOutreachMessage() {
   let role = roleSelect?.value?.trim();
 
   if (role === '__custom__') {
-    role = roleCustom?.value?.trim() || 'someone in this field';
-  } else if (!role || role === '') {
-    role = 'someone in this field';
+    role = roleCustom?.value?.trim() || '';
   }
 
   const greeting = name ? `Hi ${name},` : 'Hi,';
-  const message = `${greeting}\n\nMy name is [your name]. I'm exploring a career path and would really value 15 minutes of your time to hear about your experience as ${role.match(/^[aeiou]/i) ? 'an' : 'a'} ${role}. Would you be open to a short call or chat this week, whenever is convenient for you?\n\nThank you so much,\n[your name]`;
+  const message = `${greeting}\n\nMy name is [your name]. I'm exploring a career path and would really value 15 minutes of your time to hear about your experience ${connectRolePhrase(role)}. Would you be open to a short call or chat this week, whenever is convenient for you?\n\nThank you so much,\n[your name]`;
 
   const output = document.getElementById('outreach-output');
   if (output) {
@@ -182,6 +186,10 @@ function generateOutreachMessage() {
 function copyOutreachMessage(btn) {
   const textarea = btn.previousElementSibling;
   if (!textarea) return;
+  if (typeof copyTextWithFallback === 'function') {
+    copyTextWithFallback(textarea.value, 'Message copied.', textarea);
+    return;
+  }
   navigator.clipboard?.writeText(textarea.value).then(() => {
     showToast('Message copied.', 'success');
   }).catch(() => {

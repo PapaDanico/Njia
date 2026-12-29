@@ -329,6 +329,7 @@ function updateOdysseyCluster(planId, value) {
   }
   saveState();
   renderOdysseyTab(document.getElementById('design-tab-content'));
+  document.getElementById(`odyssey-cluster-${planId}`)?.focus();
 }
 
 function updateOdysseyCourse(planId, value) {
@@ -337,6 +338,7 @@ function updateOdysseyCourse(planId, value) {
   plan.courseId = value || null;
   saveState();
   renderOdysseyTab(document.getElementById('design-tab-content'));
+  document.getElementById(`odyssey-course-${planId}`)?.focus();
 }
 
 function updateOdysseyConfidence(planId, value) {
@@ -345,6 +347,7 @@ function updateOdysseyConfidence(planId, value) {
   plan.confidence = value || null;
   saveState();
   renderOdysseyTab(document.getElementById('design-tab-content'));
+  document.getElementById(`odyssey-confidence-${planId}`)?.focus();
 }
 
 /* ---------- Life Portfolio Visualiser ---------- */
@@ -463,6 +466,7 @@ function setPrototypeCluster(cluster) {
   AppState.viewFilters.prototypeCluster = cluster;
   saveState();
   renderPrototypeTab(document.getElementById('design-tab-content'));
+  document.getElementById('prototype-cluster-select')?.focus();
 }
 
 function togglePrototypeItem(id) {
@@ -471,6 +475,7 @@ function togglePrototypeItem(id) {
   item.done = !item.done;
   saveState();
   renderPrototypeTab(document.getElementById('design-tab-content'));
+  document.getElementById(`chk-${id}`)?.focus();
 }
 
 /* ---------- Gravity Problem Reframer ---------- */
@@ -482,6 +487,21 @@ const GRAVITY_CATEGORIES = {
   health: 'Health',
   other: 'Other'
 };
+
+function renderGravityListHtml() {
+  return AppState.gravityProblems.length === 0
+    ? emptyState('mountain', 'No gravity problems yet', 'Once you name a constraint and its reframe, it will appear here.', null, null)
+    : AppState.gravityProblems.map((g) => `
+      <div class="card">
+        ${g.category && GRAVITY_CATEGORIES[g.category] ? `<span class="type-badge">${GRAVITY_CATEGORIES[g.category]}</span>` : ''}
+        <span class="caption">Constraint</span>
+        <p class="mb-2">${escapeHtml(g.problem)}</p>
+        <span class="caption">Reframe</span>
+        <p class="text-secondary">${escapeHtml(g.reframe)}</p>
+        <button type="button" class="btn btn-ghost btn-sm mt-2" onclick="deleteGravityProblem('${g.id}')">Remove</button>
+      </div>
+    `).join('');
+}
 
 function renderGravityTab(container) {
   container.innerHTML = `
@@ -505,19 +525,7 @@ function renderGravityTab(container) {
       <button type="button" class="btn btn-primary mt-2" onclick="addGravityProblem()">Save Reframe</button>
     </div>
     <div id="gravity-list">
-      ${AppState.gravityProblems.length === 0
-        ? emptyState('mountain', 'No gravity problems yet', 'Once you name a constraint and its reframe, it will appear here.', null, null)
-        : AppState.gravityProblems.map((g) => `
-          <div class="card">
-            ${g.category && GRAVITY_CATEGORIES[g.category] ? `<span class="type-badge">${GRAVITY_CATEGORIES[g.category]}</span>` : ''}
-            <span class="caption">Constraint</span>
-            <p class="mb-2">${escapeHtml(g.problem)}</p>
-            <span class="caption">Reframe</span>
-            <p class="text-secondary">${escapeHtml(g.reframe)}</p>
-            <button type="button" class="btn btn-ghost btn-sm mt-2" onclick="deleteGravityProblem('${g.id}')">Remove</button>
-          </div>
-        `).join('')
-      }
+      ${renderGravityListHtml()}
     </div>
   `;
 }
@@ -537,7 +545,25 @@ function addGravityProblem() {
 }
 
 function deleteGravityProblem(id) {
+  const item = AppState.gravityProblems.find((g) => g.id === id);
+  if (!item) return;
+  openModal(`
+    <h3 class="mb-2">Remove this gravity problem?</h3>
+    <p class="text-secondary mb-3">&ldquo;${escapeHtml(item.problem)}&rdquo; and its reframe will be removed from this device. This cannot be undone.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" onclick="deleteGravityProblemConfirmed('${item.id}')">Remove</button>
+    </div>
+  `);
+}
+
+function deleteGravityProblemConfirmed(id) {
   AppState.gravityProblems = AppState.gravityProblems.filter((g) => g.id !== id);
   saveState();
-  renderGravityTab(document.getElementById('design-tab-content'));
+  closeModal();
+  showToast('Gravity problem removed.', 'success');
+  // Update only the list so any unsaved draft typed into the form above stays intact.
+  const listEl = document.getElementById('gravity-list');
+  if (listEl) listEl.innerHTML = renderGravityListHtml();
+  else renderGravityTab(document.getElementById('design-tab-content'));
 }

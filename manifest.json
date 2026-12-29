@@ -6,7 +6,7 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#FAF9F5",
   "theme_color": "#FAF9F5",
   "lang": "en",
@@ -47,6 +47,18 @@
       "short_name": "Discover",
       "description": "Jump straight into the career diagnostic",
       "url": "./index.html#discover",
+      "icons": [
+        {
+          "src": "icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Browse Courses & Fees",
+      "short_name": "Decide",
+      "description": "Filter Kenyan courses, fees and funding",
+      "url": "./index.html#decide",
       "icons": [
         {
           "src": "icons/icon-192x192.png",

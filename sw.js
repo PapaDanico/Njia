@@ -7,7 +7,7 @@
  * data — bump CACHE_VERSION on every deploy that changes cached files.
  */
 
-const CACHE_VERSION = 'njia-v371';
+const CACHE_VERSION = 'njia-v372';
 const ICON_ASSETS = [
   './icons/icon-192x192.png', './icons/icon-512x512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
@@ -19,6 +19,7 @@ const CACHE_ASSETS = [
   './fonts/source-serif-4-600.woff2',
   './',
   './index.html',
+  './offline.html',
   './manifest.json',
   './css/styles.css',
   './css/decide-evidence.css',
@@ -41,6 +42,7 @@ const CACHE_ASSETS = [
   './data/after-kcse.js',
   './data/labour-market.js',
   './data/sectors.js',
+  './data/regulators.js',
   ...ICON_ASSETS
 ];
 
@@ -128,14 +130,16 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Network-first: always try to get the latest app code/data; fall back
-  // to cache when offline, and to the cached shell for navigations.
+  // to cache when offline, and to the cached shell or offline.html for navigations.
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic'
             && !isBulkDownload(event.request.url)) {
           const responseClone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, responseClone));
+          caches.open(CACHE_VERSION)
+            .then((cache) => cache.put(event.request, responseClone))
+            .catch(() => { /* storage quota full — keep serving response cleanly */ });
         }
         return response;
       })
@@ -146,6 +150,7 @@ self.addEventListener('fetch', (event) => {
           if (pathname === '/' || pathname === '/index.html') {
             return caches.match('./index.html');
           }
+          return caches.match('./offline.html').then((off) => off || Response.error());
         }
         return Response.error();
       }))

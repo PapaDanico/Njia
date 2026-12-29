@@ -224,7 +224,12 @@ test('the thin tail of shallow universities only shrinks', () => {
   /* AKU (Nairobi): its Kenyan undergraduate entry is two programmes, MBChB and
      direct-entry nursing; everything else it teaches here is postgraduate or
      upgrading for registered nurses, so five records would be padding. */
-  const THIN_EXEMPT = new Set(['ilu', 'aku']);
+  /* Constituent university colleges with fewer than five published
+     undergraduate programmes: Nyandarua UC (4 KUCCPS degrees), Kerio Valley UC
+     (3 KUCCPS degrees — newly established constituent of UoE), and Hekima UC
+     (3 undergraduate awards; primarily a postgraduate school of theology and
+     peace studies). */
+  const THIN_EXEMPT = new Set(['ilu', 'aku', 'nyandarua_uc', 'kerio_valley_uc', 'hekima']);
   const thin = INSTITUTIONS
     .filter((i) => i.type === 'university' && !THIN_EXEMPT.has(i.id) && count(i.id) < 5)
     .map((i) => `${i.name} (${count(i.id)})`);

@@ -62,12 +62,16 @@ function renderDiscoverQuestion(el) {
 
   let bodyHtml = '';
   if (q.type === 'single') {
-    bodyHtml = q.options.map((opt, i) => `
-      <button type="button" class="option-card ${existingAnswer && existingAnswer.optionIndex === i ? 'selected' : ''}"
+    bodyHtml = q.options.map((opt, i) => {
+      const isSelected = !!(existingAnswer && existingAnswer.optionIndex === i);
+      return `
+      <button type="button" class="option-card ${isSelected ? 'selected' : ''}"
+        aria-pressed="${isSelected}"
         onclick="selectDiscoverOption(${idx}, ${i})">
         ${escapeHtml(opt.text)}
       </button>
-    `).join('');
+    `;
+    }).join('');
   } else if (q.type === 'text') {
     const val = existingAnswer ? existingAnswer.value : '';
     bodyHtml = `
@@ -86,11 +90,11 @@ function renderDiscoverQuestion(el) {
       <span class="icon" aria-hidden="true">${q.sectionIcon}</span>
       <span class="caption">${escapeHtml(q.sectionTitle)}</span>
     </div>
-    <h1 class="mb-2 q-heading">${escapeHtml(q.text)}</h1>
+    <h1 class="mb-2 q-heading" tabindex="-1">${escapeHtml(q.text)}</h1>
     ${bodyHtml}
     <div class="btn-row mt-3">
       ${idx > 0 ? `<button type="button" class="btn btn-secondary" onclick="goToDiscoverQuestion(${idx - 1})">← Back</button>` : ''}
-      ${q.type === 'text' ? '' : (existingAnswer ? `<button type="button" class="btn btn-ghost" onclick="goToDiscoverQuestion(${idx + 1})">Skip →</button>` : '')}
+      ${q.type === 'text' ? '' : (existingAnswer ? `<button type="button" class="btn btn-ghost" onclick="goToDiscoverQuestion(${idx + 1})">Next →</button>` : '')}
     </div>
   `;
 
@@ -109,12 +113,21 @@ function stopVoiceInput() {
   voiceActive = false;
 }
 
-function goToDiscoverQuestion(idx) {
-  if (discoverAdvanceTimer) { clearTimeout(discoverAdvanceTimer); discoverAdvanceTimer = null; discoverAdvanceIdx = null; }
+function cleanupDiscoverActive() {
+  if (discoverAdvanceTimer) {
+    clearTimeout(discoverAdvanceTimer);
+    discoverAdvanceTimer = null;
+    discoverAdvanceIdx = null;
+  }
   stopVoiceInput();
+}
+
+function goToDiscoverQuestion(idx) {
+  cleanupDiscoverActive();
   AppState.questionnaire.currentIndex = Math.max(0, idx);
   saveState();
   renderDiscoverPage();
+  document.querySelector('#page-discover .q-heading')?.focus({ preventScroll: true });
 }
 
 function selectDiscoverOption(idx, optionIndex) {
@@ -588,6 +601,7 @@ function renderDiscoverResults(el) {
   const constraintRows = [
     constraints.grade && `<div class="meta-item"><div class="meta-label">Grade</div><div class="meta-value">${escapeHtml(constraints.grade)}</div></div>`,
     constraints.budget && `<div class="meta-item"><div class="meta-label">Budget (2yr)</div><div class="meta-value">${escapeHtml(constraints.budget.replace('_', ' '))}</div></div>`,
+    constraints.financial && `<div class="meta-item"><div class="meta-label">Financial situation</div><div class="meta-value">${escapeHtml(constraints.financial.replace(/_/g, ' '))}</div></div>`,
     constraints.urgency && `<div class="meta-item"><div class="meta-label">Income urgency</div><div class="meta-value">${escapeHtml(constraints.urgency)}</div></div>`,
     constraints.obligations && `<div class="meta-item"><div class="meta-label">Obligations</div><div class="meta-value">${escapeHtml(constraints.obligations)}</div></div>`
   ].filter(Boolean).join('');
@@ -660,7 +674,7 @@ function renderDiscoverResults(el) {
         `).join('')}
         ${constraintRows ? `
           <h3 class="mt-2 mb-1">Necessity — Your Constraints</h3>
-          <p class="text-muted text-sm mb-2">Feeds the Decide module's course matcher directly.</p>
+          <p class="text-muted text-sm mb-2">Your grade and budget feed Decide's course matcher; your answers also guide the suggestions in your report.</p>
           <div class="meta-grid">${constraintRows}</div>
         ` : ''}
       </div>
@@ -808,11 +822,15 @@ function renderShareableReportHTML() {
     : null;
   const countyOf = (c) => INSTITUTIONS.find((i) => i.id === c.institution_id)?.county || null;
 
+  const effectiveGrade = typeof getEffectiveGrade === 'function'
+    ? getEffectiveGrade()
+    : (constraints.grade || null);
+
   const eligible = savedCourses.length ? [] : COURSES
     .filter((c) => (isTie ? tiedTop.includes(c.cluster) : c.cluster === results.primary))
-    .filter((c) => !constraints.grade
+    .filter((c) => !effectiveGrade
       || typeof meetsGradeRequirement !== 'function'
-      || meetsGradeRequirement(constraints.grade, c.min_grade))
+      || meetsGradeRequirement(effectiveGrade, c.min_grade))
     .sort((a, b) => {
       /* Open entry first, then the lowest published minimum. GRADE_ORDER runs
          E-first, so a LOWER index is a more open door and ascending is right;
@@ -988,7 +1006,7 @@ function renderShareableReportHTML() {
       ${reportCourses.length ? `
         <div class="report-courses">
           <span class="report-section-title">${savedCourses.length ? 'Courses You Are Considering' : 'Courses Open To You'}</span>
-          ${savedCourses.length ? '' : `<p class="report-legend">Njia has not been told what you have chosen yet, so these are the ${suggested.length} closest matches in the catalogue for ${escapeHtml(isTie ? tiedTop.map((id) => CLUSTERS[id].name).join(' and ') : (CLUSTERS[results.primary]?.name || 'your result'))}${constraints.grade ? ` that ${/^[AE]/.test(constraints.grade) ? 'an' : 'a'} ${escapeHtml(constraints.grade)} can enter` : ''} — most open first.${/* Say the mix out loud. A reader who set a county filter and then reads a
+          ${savedCourses.length ? '' : `<p class="report-legend">Njia has not been told what you have chosen yet, so these are the ${suggested.length} closest matches in the catalogue for ${escapeHtml(isTie ? tiedTop.map((id) => CLUSTERS[id].name).join(' and ') : (CLUSTERS[results.primary]?.name || 'your result'))}${effectiveGrade ? ` that ${/^[AE]/.test(effectiveGrade) ? 'an' : 'a'} ${escapeHtml(effectiveGrade)} can enter` : ''} — most open first.${/* Say the mix out loud. A reader who set a county filter and then reads a
                 list containing other counties needs to know that was a decision and
                 not an oversight; a reader whose county genuinely has nothing needs
                 to know that too, because "nothing near me" is information they can
@@ -1012,8 +1030,8 @@ function renderShareableReportHTML() {
                   : `Ksh ${c.total_fees_kes.toLocaleString('en-KE')}`;
                 // meetsGradeRequirement lives in decide.js. Guarded so the
                 // report still renders if it is ever built before that module.
-                const known = constraints.grade && typeof meetsGradeRequirement === 'function';
-                const eligible = known ? meetsGradeRequirement(constraints.grade, c.min_grade) : null;
+                const known = effectiveGrade && typeof meetsGradeRequirement === 'function';
+                const eligible = known ? meetsGradeRequirement(effectiveGrade, c.min_grade) : null;
                 const gradeCell = !c.min_grade
                   ? 'Open'
                   : `${escapeHtml(c.min_grade)}${eligible === null ? '' : eligible ? ' ✓' : ' ✕'}`;
@@ -1030,7 +1048,7 @@ function renderShareableReportHTML() {
               }).join('')}
             </tbody>
           </table>
-          ${constraints.grade ? `<p class="report-legend">Entry column compares each course's minimum grade against your ${escapeHtml(constraints.grade)}. ✓ you meet it, ✕ you do not — a course you do not yet qualify for is still listed, because grades can be improved and requirements change.</p>` : ''}
+          ${effectiveGrade ? `<p class="report-legend">Entry column compares each course's minimum grade against your ${escapeHtml(effectiveGrade)}. ✓ you meet it, ✕ you do not — a course you do not yet qualify for is still listed, because grades can be improved and requirements change.</p>` : ''}
         </div>` : ''}
 
       ${/* The card reported goals and silently omitted applications, which are
@@ -1134,7 +1152,12 @@ function shareDiscoverResult() {
     return;
   }
 
-  navigator.clipboard?.writeText(`${summary}\n${NJIA_SITE_URL}`).then(() => {
+  const payload = `${summary}\n${NJIA_SITE_URL}`;
+  if (typeof copyTextWithFallback === 'function') {
+    copyTextWithFallback(payload, 'Result copied — paste it into WhatsApp or anywhere else.');
+    return;
+  }
+  navigator.clipboard?.writeText(payload).then(() => {
     showToast('Result copied — paste it into WhatsApp or anywhere else.', 'success');
   }).catch(() => {
     showToast('Could not copy automatically — try again or share the link manually.', 'error');

@@ -44,13 +44,18 @@ const MERGED_STATE_CONTAINERS = ['questionnaire', 'portfolio', 'decideFilters', 
 
 let AppState = loadState();
 
+function isPlainObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
 function restoreStateFromObject(parsed) {
   const defaults = defaultState();
+  if (!isPlainObject(parsed)) return normalizeState(defaults);
   const merged = Object.assign(defaults, parsed);
   MERGED_STATE_CONTAINERS.forEach((key) => {
-    if (parsed[key] && typeof parsed[key] === 'object') {
-      merged[key] = Object.assign(defaultState()[key], parsed[key]);
-    }
+    merged[key] = isPlainObject(parsed[key])
+      ? Object.assign(defaultState()[key], parsed[key])
+      : defaultState()[key];
   });
   return normalizeState(merged);
 }
@@ -88,10 +93,23 @@ function loadState() {
  * defaultState(), silently wiping the user's saved work on every single load.
  */
 function asArray(value) { return Array.isArray(value) ? value : []; }
-function asObjects(value) { return asArray(value).filter((entry) => entry && typeof entry === 'object'); }
+function asObjects(value) { return asArray(value).filter((entry) => isPlainObject(entry)); }
 function asStrings(value) { return asArray(value).filter((entry) => typeof entry === 'string'); }
 
 function normalizeState(state) {
+  if (!isPlainObject(state.questionnaire)) state.questionnaire = defaultState().questionnaire;
+  if (!isPlainObject(state.questionnaire.answers)) state.questionnaire.answers = {};
+  if (state.questionnaire.results) {
+    const res = state.questionnaire.results;
+    const validPrimary = isPlainObject(res)
+      && typeof res.primary === 'string'
+      && (typeof CLUSTERS === 'undefined' || Object.prototype.hasOwnProperty.call(CLUSTERS, res.primary));
+    if (!validPrimary) {
+      state.questionnaire.results = null;
+      state.questionnaire.completed = false;
+    }
+  }
+
   state.savedCourses = asStrings(state.savedCourses);
   state.gravityProblems = asObjects(state.gravityProblems);
   state.prototypeChecklist = asObjects(state.prototypeChecklist);
@@ -204,6 +222,9 @@ const PAGES = ['home', 'discover', 'design', 'decide', 'connect', 'track', 'help
 
 function navigateTo(pageId, opts = {}) {
   if (!PAGES.includes(pageId)) return;
+  if (AppState.currentPage === 'discover' && pageId !== 'discover' && typeof cleanupDiscoverActive === 'function') {
+    cleanupDiscoverActive();
+  }
   AppState.currentPage = pageId;
   saveState();
   if (!opts.fromHistory && typeof history !== 'undefined' && typeof history.pushState === 'function') {
@@ -424,9 +445,9 @@ const PAGE_MODULE = {
      Lifting those two into a shared file would be tidier and would touch four
      other readers that address decide.js by name; not worth folding into this
      change. */
-  discover: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'js/decide.js', 'js/discover.js'],
+  discover: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'js/decide.js', 'js/discover.js'],
   design: ['data/institutions.js', 'data/courses.js', 'js/design.js'],
-  decide: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'js/decide.js'],
+  decide: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'js/decide.js'],
   connect: ['data/labour-market.js', 'js/connect.js'],
   track: ['js/track.js'],
   help: ['js/help.js']
@@ -654,8 +675,12 @@ function closeModal() {
   const appRoot = document.getElementById('app');
   if (appRoot) appRoot.inert = false;
   document.body.classList.remove('modal-open');
-  if (modalPreviouslyFocused && modalPreviouslyFocused.isConnected && typeof modalPreviouslyFocused.focus === 'function') {
+  if (modalPreviouslyFocused && modalPreviouslyFocused.isConnected && modalPreviouslyFocused.offsetParent !== null && typeof modalPreviouslyFocused.focus === 'function') {
     modalPreviouslyFocused.focus({ preventScroll: true });
+  } else {
+    const toggle = document.getElementById('nav-toggle');
+    const fallback = (toggle && toggle.offsetParent !== null) ? toggle : document.getElementById('main-content');
+    fallback?.focus({ preventScroll: true });
   }
   modalPreviouslyFocused = null;
 }
@@ -686,6 +711,71 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+function formatArticle(noun) {
+  const word = String(noun || '').trim().split(/\s+/)[0] || '';
+  if (!word) return 'a';
+  if (/^[A-Z]{2,}$/.test(word)) return /^[AEFHILMNORSX]/.test(word) ? 'an' : 'a';
+  if (/^(uni|use|usu|eur|one|once)/i.test(word)) return 'a';
+  if (/^(hour|honest|honour|honor|heir)/i.test(word)) return 'an';
+  return /^[aeiou]/i.test(word) ? 'an' : 'a';
+}
+
+function copyTextWithFallback(text, successMsg = 'Copied to clipboard.', fallbackEl = null) {
+  const fallbackCopy = () => {
+    try {
+      const target = fallbackEl || document.createElement('textarea');
+      if (!fallbackEl) {
+        target.value = text;
+        target.setAttribute('readonly', '');
+        target.style.position = 'fixed';
+        target.style.top = '-9999px';
+        target.style.left = '-9999px';
+        document.body.appendChild(target);
+      }
+      target.focus();
+      target.select();
+      const ok = typeof document.execCommand === 'function' && document.execCommand('copy');
+      if (!fallbackEl) target.remove();
+      if (ok) {
+        showToast(successMsg, 'success');
+      } else {
+        showToast('Could not copy automatically — please select and copy the text manually.', 'info');
+      }
+    } catch (_) {
+      showToast('Could not copy automatically — please select and copy the text manually.', 'info');
+    }
+  };
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(successMsg, 'success');
+    }).catch(fallbackCopy);
+    return;
+  }
+  fallbackCopy();
+}
+
+function openHelpSection(sectionId) {
+  AppState.viewFilters.helpTab = 'faq';
+  saveState();
+  navigateTo('help');
+  const openTarget = () => {
+    const target = document.getElementById(sectionId);
+    if (!target) return false;
+    if (target.tagName === 'DETAILS') target.open = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const summary = target.querySelector('summary');
+    if (summary) summary.focus({ preventScroll: true });
+    return true;
+  };
+  if (!openTarget()) {
+    ensurePageModule('help').then(() => {
+      requestAnimationFrame(() => {
+        if (!openTarget()) setTimeout(openTarget, 60);
+      });
+    });
+  }
 }
 
 function formatKes(amount) {
@@ -1081,8 +1171,8 @@ function openPlacementWindows(now = new Date()) {
   if (typeof PLACEMENT_CALENDAR === 'undefined') return [];
   const day = 24 * 60 * 60 * 1000;
   return PLACEMENT_CALENDAR
-    .map((w) => ({ ...w, msLeft: new Date(w.closes + 'T23:59:59') - now }))
-    .filter((w) => new Date(w.opens) <= now && w.msLeft >= 0)
+    .map((w) => ({ ...w, msLeft: new Date(w.closes + 'T23:59:59+03:00') - now }))
+    .filter((w) => new Date(w.opens + 'T00:00:00+03:00') <= now && w.msLeft >= 0)
     .map((w) => ({ ...w, daysLeft: Math.ceil(w.msLeft / day) }))
     .sort((a, b) => a.daysLeft - b.daysLeft);
 }
@@ -1401,6 +1491,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!e.target.closest('.landing-nav-dropdown')) closeModulesDropdown();
   });
+  document.querySelectorAll('.landing-nav-dropdown').forEach((dd) => {
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget)) closeModulesDropdown();
+    });
+  });
   document.addEventListener('keydown', (e) => {
     const openMenu = document.querySelector('.landing-nav-dropdown-menu.open');
     if (openMenu && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
@@ -1412,6 +1507,14 @@ document.addEventListener('DOMContentLoaded', () => {
           ? (idx < 0 ? 0 : (idx + 1) % items.length)
           : (idx <= 0 ? items.length - 1 : idx - 1);
         items[next].focus();
+      }
+      return;
+    }
+    if (!openMenu && e.key === 'ArrowDown' && document.activeElement?.classList?.contains('landing-nav-dropdown-btn')) {
+      e.preventDefault();
+      if (typeof toggleModulesDropdown === 'function') {
+        toggleModulesDropdown();
+        document.querySelector('.landing-nav-dropdown-menu.open [role="menuitem"]')?.focus();
       }
       return;
     }
@@ -1449,7 +1552,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Respect a deep-link hash (e.g. from manifest.json shortcuts) on first load
   // and keep hashchange / browser Back-Forward navigation in sync.
   const hashPage = window.location.hash.replace('#', '');
-  if (PAGES.includes(hashPage)) AppState.currentPage = hashPage;
+  if (PAGES.includes(hashPage)) {
+    AppState.currentPage = hashPage;
+  } else if (!hashPage && AppState.currentPage && AppState.currentPage !== 'home' && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+    try {
+      history.replaceState({ page: AppState.currentPage }, '', `#${AppState.currentPage}`);
+    } catch (_) { /* opaque/file origins may restrict replaceState */ }
+  }
   const syncFromLocation = () => {
     const page = window.location.hash.replace('#', '') || 'home';
     if (PAGES.includes(page) && page !== AppState.currentPage) navigateTo(page, { fromHistory: true });
@@ -1461,6 +1570,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').then((registration) => {
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        showUpdateAvailableToast(registration);
+      }
       registration.addEventListener('updatefound', () => {
         const installing = registration.installing;
         if (!installing) return;
@@ -1579,23 +1691,22 @@ function showUpdateAvailableToast(registration) {
   // CACHE_VERSION bumps with no reload gave two toasts without this line and
   // one with it.
   //
-  // It matters because these are not ordinary toasts. showToast() takes a
-  // duration and fades; this one carries no timeout and no dismiss control,
-  // so "Reload" is the only way to clear it. Duplicates do not expire, they
-  // accumulate — and a burst of deploys is exactly when they arrive.
-  //
   // Guarded here rather than on the listener so every path into this function
   // is covered, whatever future code calls it.
   if (container.querySelector('[data-update-toast]')) return;
   const toast = document.createElement('div');
   toast.className = 'toast info';
+  toast.setAttribute('role', 'status');
   toast.setAttribute('data-update-toast', '');
   toast.innerHTML = `
     <span aria-hidden="true">${icon('download')}</span>
     <span>A new version of Njia is ready.</span>
-    <button type="button" class="btn btn-ghost btn-sm" style="width:auto;padding:0.3rem 0.7rem">Reload</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-update-reload style="width:auto;padding:0.3rem 0.7rem">Reload</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-update-dismiss aria-label="Dismiss update notification" style="width:auto;padding:0.25rem 0.55rem">×</button>
   `;
-  const reloadBtn = toast.querySelector('button');
+  const reloadBtn = toast.querySelector('[data-update-reload]');
   reloadBtn.onclick = () => registration.waiting?.postMessage('skipWaiting');
+  const dismissBtn = toast.querySelector('[data-update-dismiss]');
+  dismissBtn.onclick = () => toast.remove();
   container.appendChild(toast);
 }

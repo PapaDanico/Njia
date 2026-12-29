@@ -868,7 +868,7 @@ function feeGuidance(course, institution) {
         in that group from its name, and a university may add other charges, so confirm on its portal.`
       : '';
     return `<p class="text-sm mb-2"><strong>What you would actually be asked for.</strong>
-      ${escapeHtml(scfm.reading)}${sched} <a href="/help/#scfm">How the bands work</a>.</p>`;
+      ${escapeHtml(scfm.reading)}${sched} <a href="/help/#scfm" onclick="if(typeof openHelpSection==='function'){openHelpSection('scfm');return false}">How the bands work</a>.</p>`;
   }
   if (regime === 'private_own_rate' && scfm) {
     const y1 = typeof KUCCPS_YEAR1_COST !== 'undefined' ? KUCCPS_YEAR1_COST.byCourse[course.id] : null;
@@ -1074,19 +1074,26 @@ function renderActiveFilterChipsHtml() {
   `;
 }
 
+const DECIDE_BUDGET_MAX = 2100000;
+
+function validSavedCourses() {
+  if (!Array.isArray(AppState.savedCourses)) return [];
+  return AppState.savedCourses.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
+}
+
 function buildDecideResultsHtml() {
   const { f, ownership, matchesCluster, matchesMode, matchesLevel, matchesCounty, matchesOwnership } = decideFilterPredicates();
   const grade = getEffectiveGrade();
 
   const filtered = currentDecideResults();
-  const gradeOpenPct = grade
-    ? Math.round((COURSES.filter((c) => meetsGradeRequirement(grade, c.min_grade)).length / COURSES.length) * 100)
+  const gradeOpenPct = grade && filtered.length
+    ? Math.round((filtered.filter(({ match }) => match.eligible).length / filtered.length) * 100)
     : null;
 
   // Smarter empty state: name whichever filter is actually the blocker.
   let emptyMessage = 'Try clearing the cluster, level, mode, ownership or county filter.';
   if (filtered.length === 0 && f.savedOnly) {
-    emptyMessage = AppState.savedCourses.length === 0
+    emptyMessage = validSavedCourses().length === 0
       ? 'You haven\'t saved any courses yet — browse below and tap ☆ Save on ones you like.'
       : 'None of your saved courses match your other filters — clear a filter to see them.';
   } else if (filtered.length === 0) {
@@ -1165,7 +1172,7 @@ function updateDecideResults(syncRailControls = false) {
     setVal('decide-mode-select', f.mode);
     setVal('decide-ownership-select', f.ownership || 'all');
     setVal('decide-county-select', f.county);
-    setVal('decide-budget-range', String(f.budgetMax != null ? f.budgetMax : 750000));
+    setVal('decide-budget-range', String(f.budgetMax != null ? f.budgetMax : DECIDE_BUDGET_MAX));
     setVal('decide-grade-select', getEffectiveGrade() || '');
   }
 
@@ -1176,6 +1183,7 @@ function renderCourseMatcher(container) {
   const ownership = AppState.decideFilters.ownership || 'all';
   const clusterOptions = ['all', ...Object.keys(CLUSTERS)];
   const grade = getEffectiveGrade();
+  const savedCount = validSavedCourses().length;
 
   // Budget only penalises match score (below) rather than hiding a course —
   // a great over-budget course should still be visible as "a stretch", not
@@ -1214,9 +1222,9 @@ function renderCourseMatcher(container) {
     </div>
     <!-- Rendered unconditionally and hidden when empty, so saving your first
          course toggles an attribute instead of re-rendering the catalogue. -->
-    <div class="filter-row" data-saved-row ${AppState.savedCourses.length > 0 ? '' : 'hidden'}>
+    <div class="filter-row" data-saved-row ${savedCount > 0 ? '' : 'hidden'}>
       <button type="button" data-saved-chip class="filter-chip ${AppState.decideFilters.savedOnly ? 'active' : ''}" onclick="toggleDecideSavedOnly()">
-        ★ Saved Only (${AppState.savedCourses.length})
+        ★ Saved Only (${savedCount})
       </button>
     </div>
 
@@ -1226,8 +1234,8 @@ function renderCourseMatcher(container) {
         ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
       </select>
       <span class="caption decide-sort-note" data-sort-note ${sortBy === 'match' && !AppState.questionnaire.results ? '' : 'hidden'}>Every course starts level until you <a href="./#discover" onclick="navigateTo('discover');return false">finish Discover</a>; for now only your grade, budget and county move the order.</span>
-      <span class="filter-spacer" data-compare-spacer ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}></span>
-      <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
+      <span class="filter-spacer" data-compare-spacer ${savedCount >= 2 ? '' : 'hidden'}></span>
+      <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${savedCount >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
     </div>
 
     ${/* ONE ROW ON A PHONE. The five selects, the budget slider and the grade
@@ -1266,7 +1274,7 @@ function renderCourseMatcher(container) {
         <label class="caption" for="decide-budget-range">Max budget (scores fit, Ksh)</label>
         <span class="text-sm num" data-budget-label>${AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit'}</span>
       </div>
-      <input id="decide-budget-range" type="range" min="0" max="750000" step="10000" value="${AppState.decideFilters.budgetMax != null ? AppState.decideFilters.budgetMax : 750000}"
+      <input id="decide-budget-range" type="range" min="0" max="${DECIDE_BUDGET_MAX}" step="25000" value="${AppState.decideFilters.budgetMax != null ? Math.min(AppState.decideFilters.budgetMax, DECIDE_BUDGET_MAX) : DECIDE_BUDGET_MAX}"
         oninput="setDecideBudgetFilter(this.value)" aria-label="Maximum budget">
       <div class="flex justify-between items-center mb-1 mt-2">
         <label class="caption" for="decide-grade-select">Your grade (scores eligibility)</label>
@@ -1469,11 +1477,16 @@ function renderCourseCard(course, match) {
       ${jipangeHandoff(course)}` : `
       ${isVocationalCentre(inst) ? `
       <p class="text-muted text-sm mb-2"><strong>This centre does not publish its fees.</strong> County vocational training centres are usually the cheapest formal training available and often the only option without relocating — ring them to confirm the fee per term, county capitation, and whether tools or the NITA Grade III trade test are charged separately.</p>` : ''}
-      ${regulatoryLine(inst)}
       ${collapseFeeGuidance(feeGuidance(course, inst))}
-      ${inst && inst.type === 'university' && course.level === 'degree' ? `
-      <p class="text-muted text-sm mb-2">Confirm the programme code and the current cluster cut-off on the <a href="https://students.kuccps.net">KUCCPS portal</a> for the cycle you are applying in &mdash; the cut-off moves each year with the competition.</p>` : ''}
       `}
+      ${regulatoryLine(inst)}
+      ${(() => {
+        const reg = typeof matchRegulator === 'function' ? matchRegulator(course) : null;
+        if (!reg) return '';
+        return `<p class="text-muted text-sm mb-2"><strong>Statutory licensing (${escapeHtml(reg.name)}):</strong> ${escapeHtml(reg.requirement)} <em>(${escapeHtml(reg.act)})</em> · <a href="${escapeHtml(reg.url)}" target="_blank" rel="noopener noreferrer">Official register ↗</a></p>`;
+      })()}
+      ${inst && inst.type === 'university' && course.level === 'degree' ? `
+      <p class="text-muted text-sm mb-2">Confirm the programme code and the current cluster cut-off on the <a href="https://students.kuccps.net" target="_blank" rel="noopener noreferrer">KUCCPS portal</a> for the cycle you are applying in &mdash; the cut-off moves each year with the competition.</p>` : ''}
       ${/* For the 29 courses priced off the government's consolidated public-TVET
             fee, the tuition figure above is the PUBLISHED fee, not the invoice.
             Capitation covers Ksh 30,000 a year and the published student balance
@@ -1583,11 +1596,19 @@ function setDecideClusterFilter(cluster) {
   saveState();
   updateDecideResults();
 }
+let decideBudgetTimer = null;
 function setDecideBudgetFilter(value) {
-  AppState.decideFilters.budgetMax = Number(value) >= 750000 ? null : Number(value);
+  const num = Number(value);
+  AppState.decideFilters.budgetMax = num >= DECIDE_BUDGET_MAX ? null : num;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
-  saveState();
-  updateDecideResults();
+  const budgetLabel = document.querySelector('[data-budget-label]');
+  if (budgetLabel) budgetLabel.textContent = AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit';
+  if (decideBudgetTimer) clearTimeout(decideBudgetTimer);
+  decideBudgetTimer = setTimeout(() => {
+    decideBudgetTimer = null;
+    saveState();
+    updateDecideResults();
+  }, 120);
 }
 function setDecideOwnershipFilter(value) {
   AppState.decideFilters.ownership = value;
@@ -1691,7 +1712,7 @@ function updateSavedAffordances(courseId, nowSaved) {
     btn.classList.toggle('btn-primary', !nowSaved);
     btn.setAttribute('aria-pressed', String(nowSaved));
   }
-  const count = AppState.savedCourses.length;
+  const count = validSavedCourses().length;
   const chip = document.querySelector('[data-saved-chip]');
   if (chip) chip.textContent = `★ Saved Only (${count})`;
   // The chip and compare button are always in the DOM, so crossing their
@@ -1709,6 +1730,11 @@ function setHidden(selector, hidden) {
 function startApplicationForCourse(courseId) {
   const course = COURSES.find((c) => c.id === courseId);
   if (!course) return;
+  const inst = institutionById(course.institution_id);
+  if (!AppState.savedCourses.includes(courseId)) {
+    AppState.savedCourses.push(courseId);
+    updateSavedAffordances(courseId, true);
+  }
   const exists = AppState.applications.find((a) => a.courseId === courseId);
   if (exists) {
     AppState.viewFilters.trackActiveTab = 'applications';
@@ -1721,6 +1747,8 @@ function startApplicationForCourse(courseId) {
     id: uid('app'),
     courseId,
     courseName: course.name,
+    institutionName: inst?.name || '',
+    county: inst?.county || '',
     createdAt: new Date().toISOString(),
     steps: [
       { id: uid('step'), title: 'Research admission requirements', done: false },
@@ -1742,7 +1770,8 @@ function startApplicationForCourse(courseId) {
 
 /* ---------- Course Comparison ---------- */
 function openCourseComparison() {
-  const courses = AppState.savedCourses.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean).slice(0, 4);
+  const allSaved = validSavedCourses();
+  const courses = allSaved.slice(0, 4);
   if (courses.length < 2) {
     showToast('Save at least 2 courses to compare them.', 'info');
     return;
@@ -1788,7 +1817,7 @@ function openCourseComparison() {
     if (new Set(values).size < 2) return null; // all equal — nothing to mark
     return row.better === 'min' ? Math.min(...values) : Math.max(...values);
   };
-  const truncated = AppState.savedCourses.length > courses.length;
+  const truncated = allSaved.length > courses.length;
   openModal(`
     <h2 class="mb-2">Compare Saved Courses</h2>
     <div class="njia-compare-note" role="note">
@@ -1842,7 +1871,7 @@ function renderFundingFinder(container) {
    * below this notice — every deadline, every award — is described under a
    * model that may not govern the intake they are about to join. */
   const transition = typeof UNIVERSITY_FUNDING_TRANSITION !== 'undefined' ? UNIVERSITY_FUNDING_TRANSITION : null;
-  const fundingVerified = FUNDING_SOURCES.filter((f) => f.verified).length;
+  const fundingVerified = FUNDING_SOURCES.filter((f) => f.data_confidence === 'verified').length;
   const todayIso = new Date().toISOString().slice(0, 10);
 
   container.innerHTML = `
@@ -1873,7 +1902,7 @@ function renderFundingFinder(container) {
     </details>
 
     <div class="filter-row">
-      <select class="form-control" aria-label="Filter by funding type" onchange="setFundingTypeFilter(this.value)" style="width:100%;max-width:220px">
+      <select id="funding-type-select" class="form-control" aria-label="Filter by funding type" onchange="setFundingTypeFilter(this.value)" style="width:100%;max-width:220px">
         ${FUNDING_TYPES.map((t) => `<option value="${t}" ${activeType === t ? 'selected' : ''}>${t === 'all' ? 'All Funding Types' : t.replace('_', ' ')}</option>`).join('')}
       </select>
     </div>
@@ -1912,6 +1941,7 @@ function setFundingTypeFilter(type) {
   AppState.decideFilters.fundingType = type;
   saveState();
   renderDecideTabContent();
+  document.getElementById('funding-type-select')?.focus({ preventScroll: true });
 }
 
 function renderFundingCard(f, userGrade) {
@@ -1951,7 +1981,10 @@ function renderFundingCard(f, userGrade) {
       ${f.bandAppeal ? `<p class="text-sm mb-1"><strong>Your band can be appealed.</strong> ${escapeHtml(f.bandAppeal)}</p>` : ''}
       ${f.legalStatus ? `<details class="inline-detail"><summary>The legal status of this model — read before planning around it</summary><p class="text-sm">${escapeHtml(f.legalStatus)}</p></details>` : ''}
       ${f.interest_rate ? `<p class="text-muted text-sm mb-1"><strong>Interest:</strong> ${escapeHtml(f.interest_rate)} · <strong>Repayment:</strong> ${escapeHtml(f.repayment_period || 'N/A')}</p>` : ''}
-      ${f.website ? `<a href="${escapeHtml(f.website)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm mt-1" style="display:inline-flex">Visit Website ↗</a>` : ''}
+      <div class="btn-row mt-1">
+        ${f.application_url ? `<a href="${escapeHtml(f.application_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:inline-flex">Apply / Portal ↗</a>` : ''}
+        ${f.website && f.website !== f.application_url ? `<a href="${escapeHtml(f.website)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="display:inline-flex">Visit Website ↗</a>` : ''}
+      </div>
     </div>
   `;
 }

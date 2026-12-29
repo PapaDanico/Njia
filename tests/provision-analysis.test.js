@@ -132,11 +132,12 @@ test('every headline figure in the prose matches the catalogue', () => {
   const claims = [
     [`<strong>${blindE.length} of Kenya's 47 counties`, 'the count of counties with nothing reachable at E'],
     /* Worded to read right at every count: when the two counts are equal the
-       page names the whole set rather than saying "1 of those 1". */
-    [blindNoTier.length === blindE.length
+       page names the whole set rather than saying "1 of those 1"; when zero
+       counties remain E-blind, the builder omits the split clause. */
+    ...(blindE.length > 0 ? [[blindNoTier.length === blindE.length
       ? `${blindE.length === 1 ? 'It lists' : 'All of them list'} no artisan course at all`
       : `${blindNoTier.length} of those ${blindE.length} ${blindNoTier.length === 1 ? 'lists' : 'list'} no artisan course at all`,
-    'the split between missing-tier and tier-above-E'],
+    'the split between missing-tier and tier-above-E']] : []),
     [`${noArtisan.length} ${noArtisan.length === 1 ? 'county lists' : 'counties list'} no artisan course`, 'the count of counties with no artisan provision']
   ];
   const wrong = claims.filter(([needle]) => !page.includes(needle)).map(([, what]) => what);

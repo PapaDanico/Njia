@@ -2484,12 +2484,14 @@ details.prov-block[open] > .prov-lede { margin-bottom: .6rem; }
 
 @media print {
   .skip-link, .identity-bar, .app-header, .bottom-nav, .install-banner, .toast-container,
-  .modal-overlay, .mobile-menu, .landing-footer, .btn, .btn-row, button, .odyssey-tabs, .filter-row {
+  .modal-overlay, .mobile-menu, .landing-footer, .btn, .btn-row, button, .odyssey-tabs, .filter-row,
+  .decide-rail, .active-filters-bar {
     display: none !important;
   }
-  body, #app, main, .page {
+  body, body.modal-open, #app, main, .page {
     background: #ffffff !important;
     color: #1f1e1d !important;
+    overflow: visible !important;
   }
   .discover-full-results { display: none !important; }
   .print-only { display: block !important; }

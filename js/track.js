@@ -213,9 +213,43 @@ function renderOkrItem(okr) {
           <label for="kr-${okr.id}-${i}">${escapeHtml(kr.text)}</label>
         </div>
       `).join('')}
-      <button type="button" class="btn btn-ghost btn-sm mt-2" onclick="deleteOkr('${okr.id}')">Delete OKR</button>
+      <div class="btn-row mt-2">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openAddKeyResultModal('${okr.id}')">+ Add Key Result</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="deleteOkr('${okr.id}')">Delete OKR</button>
+      </div>
     </div>
   `;
+}
+
+function openAddKeyResultModal(okrId) {
+  const okr = AppState.okrs.find((o) => o.id === okrId);
+  if (!okr) return;
+  openModal(`
+    <h2 class="mb-2">Add Key Results</h2>
+    <p class="text-secondary text-sm mb-2">Adding steps to <strong>${escapeHtml(okr.title)}</strong></p>
+    <label class="caption" for="add-kr-input">Key Results (one per line)</label>
+    <textarea class="q-input mt-1" id="add-kr-input" maxlength="800" placeholder="Shortlist 3 colleges&#10;Submit HEF application"></textarea>
+    <button type="button" class="btn btn-primary mt-2" onclick="addKeyResultToOkr('${okr.id}')">Save Key Results</button>
+  `);
+}
+
+function addKeyResultToOkr(okrId) {
+  const okr = AppState.okrs.find((o) => o.id === okrId);
+  const raw = document.getElementById('add-kr-input')?.value.trim();
+  if (!okr || !raw) {
+    showToast('Enter at least one key result.', 'error');
+    return;
+  }
+  const additions = raw.split('\n').map((t) => t.trim()).filter(Boolean).map((text) => ({ text, done: false }));
+  if (!additions.length) {
+    showToast('Enter at least one key result.', 'error');
+    return;
+  }
+  okr.keyResults.push(...additions);
+  saveState();
+  closeModal();
+  showToast('Key result added.', 'success');
+  if (syncTrackStats()) renderOkrsTab(document.getElementById('track-tab-content'));
 }
 
 function openOkrModal() {
@@ -251,10 +285,13 @@ function createOkr() {
 
 function toggleKeyResult(okrId, index) {
   const okr = AppState.okrs.find((o) => o.id === okrId);
-  if (!okr) return;
+  if (!okr || !okr.keyResults[index]) return;
   okr.keyResults[index].done = !okr.keyResults[index].done;
   saveState();
-  if (syncTrackStats()) renderOkrsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) {
+    renderOkrsTab(document.getElementById('track-tab-content'));
+    document.getElementById(`kr-${okrId}-${index}`)?.focus();
+  }
 }
 
 /* CONFIRM FIRST. Deleting an OKR took one tap, removed it immediately and
@@ -311,9 +348,9 @@ function renderApplicationsTab(container) {
     filtered = filtered.filter((app) => applicationStatus(app) === statusFilter);
   }
   if (sortBy === 'recent') {
-    filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    filtered.sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
   } else if (sortBy === 'name') {
-    filtered.sort((a, b) => a.courseName.localeCompare(b.courseName));
+    filtered.sort((a, b) => String(a.courseName || '').localeCompare(String(b.courseName || '')));
   } else if (sortBy === 'progress') {
     filtered.sort((a, b) => {
       const pctOf = (app) => app.steps.filter((s) => s.done).length / (app.steps.length || 1);
@@ -350,29 +387,36 @@ function setApplicationStatusFilter(status) {
   AppState.viewFilters.appStatus = status;
   saveState();
   renderApplicationsTab(document.getElementById('track-tab-content'));
+  document.getElementById('app-status-filter')?.focus();
 }
 
 function setApplicationSortBy(sortBy) {
   AppState.viewFilters.appSort = sortBy;
   saveState();
   renderApplicationsTab(document.getElementById('track-tab-content'));
+  document.getElementById('app-sort-filter')?.focus();
 }
 
 function renderApplicationTimeline(app) {
   const doneCount = app.steps.filter((s) => s.done).length;
+  const instName = app.institutionName || '';
+  const county = app.county || '';
   return `
     <div class="card">
-      <div class="flex justify-between items-center mb-2">
-        <h2>${escapeHtml(app.courseName)}</h2>
+      <div class="flex justify-between items-center mb-1">
+        <div>
+          <h2>${escapeHtml(app.courseName || 'Untitled application')}</h2>
+          ${instName ? `<p class="text-muted text-sm">${escapeHtml(instName)}${county ? ` · ${escapeHtml(county)}` : ''}</p>` : ''}
+        </div>
         <span class="text-muted text-sm">${doneCount}/${app.steps.length}</span>
       </div>
-      <div class="timeline">
+      <div class="timeline mt-2">
         ${app.steps.map((step, i) => `
           <div class="timeline-item ${step.done ? 'complete' : ''}">
             <div class="timeline-dot"></div>
             <div class="flex justify-between items-center">
               <span>${escapeHtml(step.title)}</span>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleApplicationStep('${app.id}', ${i})">${step.done ? 'Undo' : 'Mark Done'}</button>
+              <button type="button" data-app-step="${escapeHtml(app.id)}-${i}" class="btn btn-ghost btn-sm" onclick="toggleApplicationStep('${app.id}', ${i})">${step.done ? 'Undo' : 'Mark Done'}</button>
             </div>
           </div>
         `).join('')}
@@ -384,10 +428,13 @@ function renderApplicationTimeline(app) {
 
 function toggleApplicationStep(appId, stepIndex) {
   const app = AppState.applications.find((a) => a.id === appId);
-  if (!app) return;
+  if (!app || !app.steps[stepIndex]) return;
   app.steps[stepIndex].done = !app.steps[stepIndex].done;
   saveState();
-  if (syncTrackStats()) renderApplicationsTab(document.getElementById('track-tab-content'));
+  if (syncTrackStats()) {
+    renderApplicationsTab(document.getElementById('track-tab-content'));
+    document.querySelector(`[data-app-step="${appId}-${stepIndex}"]`)?.focus();
+  }
 }
 
 /* Same rule as deleteOkr above, and the loss here is larger: an application
@@ -422,10 +469,12 @@ function setOkrStatusFilter(status) {
   AppState.viewFilters.okrStatus = status;
   saveState();
   renderOkrsTab(document.getElementById('track-tab-content'));
+  document.getElementById('okr-status-filter')?.focus();
 }
 
 function setOkrSortBy(sortBy) {
   AppState.viewFilters.okrSort = sortBy;
   saveState();
   renderOkrsTab(document.getElementById('track-tab-content'));
+  document.getElementById('okr-sort-filter')?.focus();
 }

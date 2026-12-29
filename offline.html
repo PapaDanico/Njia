@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline — Njia Career Pathways</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: #FAF9F5; color: #1F1E1D;
+      display: grid; place-items: center; min-height: 100vh; padding: 1.5rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #141312; color: #F5F3EE; }
+      .card { background: #1F1E1C; border-color: #33312E; }
+      .btn-secondary { color: #F5F3EE; border-color: #4A4742; }
+    }
+    .card {
+      max-width: 32rem; width: 100%; background: #FFFFFF;
+      border: 1px solid #E6E2DA; border-radius: 14px; padding: 1.75rem;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+    p { line-height: 1.6; margin: 0 0 1rem; opacity: 0.88; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    a {
+      display: inline-block; padding: 0.65rem 1.1rem; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    }
+    .btn-primary { background: #0E6B4B; color: #FFFFFF; }
+    .btn-secondary { border: 1px solid #C9C3B8; color: #1F1E1D; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>You are offline</h1>
+    <p>This specific page has not been saved on your device yet, but the full Njia app — including Discovery, the course catalogue, funding sources, and your saved plans — works offline.</p>
+    <div class="actions">
+      <a class="btn-primary" href="./index.html">Open Njia Home</a>
+      <a class="btn-secondary" href="./index.html#decide">Browse Courses &amp; Fees</a>
+    </div>
+  </main>
+</body>
+</html>

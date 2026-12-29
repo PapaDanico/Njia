@@ -69,9 +69,8 @@ test('the modals do not contradict the pages they summarise', () => {
   assert.ok(!/employment rates and salaries are (illustrative )?estimates/i.test(html), 'a modal still calls employment rates and salaries estimates');
   assert.ok(!/illustrative pending verification/i.test(html), 'a modal still calls the catalogue illustrative pending verification');
   assert.ok(!/early-stage project/i.test(html), 'a modal still describes Njia as an early-stage project');
-  const modal = html.slice(html.indexOf('function openTermsModal'), html.indexOf('function openPartnersModal'));
-  assert.ok(modal.includes('./terms/'), 'the terms modal does not link to the full terms');
-  assert.ok(modal.length < 2500, 'the terms modal has grown into a second copy of the terms page');
+  assert.ok(!html.includes('function openTermsModal'), 'the duplicate Terms modal should stay retired in favour of /terms/');
+  assert.ok(html.includes('./privacy/'), 'the privacy modal must link to the full privacy page');
 });
 
 test('the operator logo stays a footer credit: small file, decorative, lazy', () => {

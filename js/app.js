@@ -229,15 +229,15 @@ const PAGE_LABELS = { home: '', discover: 'Discover', design: 'Design', decide: 
 function updateTrackBadge() {
   const needsAttention = AppState.savedCourses.length > 0 && AppState.applications.length === 0;
   document.querySelector('.nav-item[data-page="track"]')?.classList.toggle('has-badge', needsAttention);
-  const savedLink = document.getElementById('mobile-saved-link');
-  if (savedLink) {
-    const n = AppState.savedCourses.length;
-    savedLink.textContent = n > 0 ? `Saved courses (${n})` : 'Saved courses';
-  }
+  const n = AppState.savedCourses.length;
+  const mobileSaved = document.getElementById('mobile-saved-link');
+  if (mobileSaved) mobileSaved.textContent = n > 0 ? `Saved courses (${n})` : 'Saved courses';
+  const desktopSaved = document.getElementById('desktop-saved-link');
+  if (desktopSaved) desktopSaved.textContent = n > 0 ? `Saved (${n})` : 'Saved';
 }
 
-// The header/mobile-menu CTA mirrors the hero CTA's state wording — both live
-// outside renderHomePage's innerHTML, so they need their own sync point.
+// The header CTA mirrors the hero CTA's state wording — it lives outside
+// renderHomePage's innerHTML, so it needs its own sync point.
 function updateHeaderCta() {
   const answeredCount = Object.keys(AppState.questionnaire?.answers || {}).length;
   const text = AppState.questionnaire.completed
@@ -245,8 +245,6 @@ function updateHeaderCta() {
     : answeredCount > 0 ? 'Resume Discovery' : 'Start Discovery';
   const headerBtn = document.getElementById('header-cta-btn');
   if (headerBtn) headerBtn.textContent = text;
-  const mobileBtn = document.getElementById('mobile-menu-cta-btn');
-  if (mobileBtn) mobileBtn.textContent = `${text} →`;
 }
 
 /* Shared WAI-ARIA tablist keyboard navigation (ArrowLeft/Right/Home/End). */
@@ -1193,7 +1191,7 @@ function renderHomePage() {
   const completed = AppState.questionnaire.completed;
   const answeredCount = Object.keys(AppState.questionnaire?.answers || {}).length;
   const inProgress = !completed && answeredCount > 0;
-  const ctaLabel = completed ? 'Revisit Discover' : inProgress ? 'Resume Discover' : 'Start Discover';
+  const ctaLabel = completed ? 'Revisit Discovery' : inProgress ? 'Resume Discovery' : 'Start Discovery';
   const ctaNote = inProgress ? `${answeredCount} answered so far` : 'about 20 minutes';
 
   el.innerHTML = `
@@ -1207,8 +1205,6 @@ function renderHomePage() {
           <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${ctaLabel} <span class="landing-cta-note">${ctaNote}</span> →</button>
           <ul class="landing-secondary" aria-label="Other ways in">
             <li><a href="./#decide" onclick="navigateTo('decide');return false">Browse courses and fees</a></li>
-            <li><a href="./after-kcse/">Got your KCSE results? What to do next</a></li>
-            <li><a href="./help/">Questions and answers</a></li>
           </ul>
           ${completed ? `<p class="landing-result">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong>${escapeHtml(resultNames())}</strong> · <a href="./#decide" onclick="navigateTo('decide');return false">See matched courses →</a></p>` : ''}
         </div>
@@ -1216,6 +1212,7 @@ function renderHomePage() {
           ${renderApplicationClock()}
           <nav class="landing-paths" aria-label="Start where you are">
             <p class="landing-paths-title">Start where you are</p>
+            <a href="./after-kcse/">After KCSE results <span>First steps, dates and scams to avoid</span></a>
             <a href="./grades/">By your KCSE grade <span>Every course your grade opens</span></a>
             <a href="./counties/">By county <span>What is taught near home</span></a>
             <a href="./careers/">By career <span>Where each course leads</span></a>
@@ -1246,7 +1243,7 @@ function renderHomePage() {
           <p class="landing-h2-sub">Five tools, all free, all working offline on your device. Start wherever your question is.</p>
         </div>
         <div class="landing-tool-grid">
-          <p class="landing-tool-group">Find your direction</p>
+          <p class="landing-tool-group">Find your path</p>
           ${LANDING_TOOLS.find.map((t) => `
               <button type="button" class="landing-tool-card" onclick="navigateTo('${t.page}')">
                 <span class="icon-disc" aria-hidden="true">${icon(t.icon)}</span>
@@ -1298,10 +1295,11 @@ function renderHomePage() {
           <h2 class="landing-h2">We cannot see your answers</h2>
         </div>
         <div>
-          <p class="landing-privacy-text">No accounts and no tracking. Everything you enter — questionnaire answers, plans, saved courses — lives in this browser's local storage and is computed on your device. The only exception: the optional Feedback and Partner forms, sent to us only if you submit them. Njia does count how many people reach a milestone — a finished questionnaire, a saved course — by requesting a plain marker file, with no identifier attached and nothing linking two requests. Use "Clear My Data" (the header lock) any time, especially on a shared phone.</p>
+          <p class="landing-privacy-text">No accounts, cookies, or third-party trackers: your answers, plans and saved courses stay in this browser&rsquo;s local storage. Only anonymous step counts (with no identifier attached) and any Feedback or Partner form you choose to submit ever leave this device. On a shared phone, use the header lock to clear your data any time.</p>
           <div class="landing-privacy-actions">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Privacy &amp; your data</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openMethodologyModal()">Method &amp; sources</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Backup &amp; clear data</button>
+            <a class="btn btn-secondary btn-sm" href="./privacy/">Full privacy policy</a>
+            <a class="btn btn-secondary btn-sm" href="./methodology/">Method &amp; sources</a>
           </div>
         </div>
       </section>

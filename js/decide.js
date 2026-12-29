@@ -1033,13 +1033,16 @@ function countActiveDecideFilters() {
   const f = AppState.decideFilters;
   const ownership = f.ownership || 'all';
   const grade = getEffectiveGrade();
+  const hasQuery = !!(f.query && f.query.trim());
   return [f.cluster !== 'all', f.level !== 'all', f.mode !== 'any', ownership !== 'all',
-    f.county !== 'all', f.budgetMax != null, !!grade].filter(Boolean).length;
+    f.county !== 'all', f.budgetMax != null, !!grade, hasQuery, !!(grade && f.eligibleOnly)].filter(Boolean).length;
 }
 
 function decideFilterPredicates() {
   const f = AppState.decideFilters;
   const ownership = f.ownership || 'all';
+  const grade = getEffectiveGrade();
+  const q = (f.query || '').trim().toLowerCase();
   return {
     f,
     ownership,
@@ -1048,7 +1051,14 @@ function decideFilterPredicates() {
     matchesLevel: (c) => f.level === 'all' || c.level === f.level,
     matchesCounty: (c) => f.county === 'all' || institutionById(c.institution_id)?.county === f.county,
     matchesSaved: (c) => !f.savedOnly || AppState.savedCourses.includes(c.id),
-    matchesOwnership: (c) => ownership === 'all' || institutionById(c.institution_id)?.ownership === ownership
+    matchesOwnership: (c) => ownership === 'all' || institutionById(c.institution_id)?.ownership === ownership,
+    matchesEligible: (c) => !f.eligibleOnly || !grade || meetsGradeRequirement(grade, c.min_grade),
+    matchesQuery: (c) => {
+      if (!q) return true;
+      const inst = institutionById(c.institution_id);
+      const hay = `${c.name} ${inst?.name || ''} ${inst?.county || ''} ${inst?.location || ''} ${(c.career_paths || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    }
   };
 }
 
@@ -1057,7 +1067,9 @@ function renderActiveFilterChipsHtml() {
   const ownership = f.ownership || 'all';
   const grade = getEffectiveGrade();
   const chips = [];
+  if (f.query && f.query.trim()) chips.push({ label: `Search: "${f.query.trim()}"`, action: "removeDecideFilter('query')" });
   if (f.savedOnly) chips.push({ label: 'Saved only', action: 'toggleDecideSavedOnly()' });
+  if (grade && f.eligibleOnly) chips.push({ label: 'Eligible only', action: 'toggleDecideEligibleOnly()' });
   if (f.cluster !== 'all' && CLUSTERS[f.cluster]) chips.push({ label: CLUSTERS[f.cluster].short, action: "removeDecideFilter('cluster')" });
   if (f.level !== 'all') chips.push({ label: LEVEL_LABELS[f.level] || f.level, action: "removeDecideFilter('level')" });
   if (f.mode !== 'any') chips.push({ label: DECIDE_MODE_LABELS[f.mode] || f.mode, action: "removeDecideFilter('mode')" });
@@ -1091,11 +1103,15 @@ function buildDecideResultsHtml() {
     : null;
 
   // Smarter empty state: name whichever filter is actually the blocker.
-  let emptyMessage = 'Try clearing the cluster, level, mode, ownership or county filter.';
+  let emptyMessage = 'Try clearing the search, cluster, level, mode, ownership or county filter.';
   if (filtered.length === 0 && f.savedOnly) {
     emptyMessage = validSavedCourses().length === 0
       ? 'You haven\'t saved any courses yet — browse below and tap ☆ Save on ones you like.'
       : 'None of your saved courses match your other filters — clear a filter to see them.';
+  } else if (filtered.length === 0 && f.query && f.query.trim()) {
+    emptyMessage = `No listed courses match "${f.query.trim()}" with your current filters — try a broader keyword or reset filters.`;
+  } else if (filtered.length === 0 && f.eligibleOnly && grade) {
+    emptyMessage = `No courses matching your current filters are open at grade ${grade} — turn off "Eligible only" or try a different level.`;
   } else if (filtered.length === 0) {
     const countyOnlyBlocks = f.county !== 'all'
       && COURSES.some((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && matchesOwnership(c) && !matchesCounty(c));
@@ -1153,6 +1169,7 @@ function updateDecideResults(syncRailControls = false) {
   const region = document.getElementById('decide-results-region');
   if (!region) { renderDecideTabContent(); return; }
   const f = AppState.decideFilters;
+  const grade = getEffectiveGrade();
   const activeCount = countActiveDecideFilters();
   const countBadge = document.querySelector('[data-filters-count]');
   if (countBadge) countBadge.textContent = activeCount ? ` (${activeCount} set)` : '';
@@ -1160,6 +1177,13 @@ function updateDecideResults(syncRailControls = false) {
   if (clearBtn) clearBtn.hidden = activeCount === 0 && !f.savedOnly;
   const savedChip = document.querySelector('[data-saved-chip]');
   if (savedChip) savedChip.classList.toggle('active', !!f.savedOnly);
+  const eligRow = document.querySelector('[data-eligible-row]');
+  if (eligRow) eligRow.hidden = !grade;
+  const eligChip = document.querySelector('[data-eligible-chip]');
+  if (eligChip) {
+    eligChip.classList.toggle('active', !!(grade && f.eligibleOnly));
+    eligChip.setAttribute('aria-pressed', String(!!(grade && f.eligibleOnly)));
+  }
   const budgetLabel = document.querySelector('[data-budget-label]');
   if (budgetLabel) budgetLabel.textContent = f.budgetMax != null ? formatKes(f.budgetMax) : 'No limit';
   const sortNote = document.querySelector('[data-sort-note]');
@@ -1167,13 +1191,14 @@ function updateDecideResults(syncRailControls = false) {
 
   if (syncRailControls) {
     const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    setVal('decide-search-input', f.query || '');
     setVal('decide-cluster-select', f.cluster);
     setVal('decide-level-select', f.level);
     setVal('decide-mode-select', f.mode);
     setVal('decide-ownership-select', f.ownership || 'all');
     setVal('decide-county-select', f.county);
     setVal('decide-budget-range', String(f.budgetMax != null ? f.budgetMax : DECIDE_BUDGET_MAX));
-    setVal('decide-grade-select', getEffectiveGrade() || '');
+    setVal('decide-grade-select', grade || '');
   }
 
   region.innerHTML = buildDecideResultsHtml();
@@ -1214,17 +1239,27 @@ function renderCourseMatcher(container) {
   // display, so outcomes may be shown (marked est.) and may not rank.
 
   container.innerHTML = `
+    <div id="subject-readiness-host">${typeof renderSubjectReadinessPanel === 'function' ? renderSubjectReadinessPanel() : ''}</div>
     <div class="decide-layout">
     <aside class="decide-rail" aria-label="Course filters">
     <div class="decide-rail-head">
       <p class="decide-rail-title">Filter the catalogue</p>
       <button type="button" data-clear-rail-btn class="decide-rail-clear" onclick="clearDecideFilters()" ${activeFilterCount === 0 && !AppState.decideFilters.savedOnly ? 'hidden' : ''}>Reset filters</button>
     </div>
+    <div class="decide-search-wrap mb-1">
+      <label class="sr-only" for="decide-search-input">Search courses, colleges, or counties</label>
+      <input type="search" id="decide-search-input" class="form-control" placeholder="Search course, college, or town…" value="${escapeHtml(AppState.decideFilters.query || '')}" oninput="setDecideQueryFilter(this.value)" style="width:100%">
+    </div>
     <!-- Rendered unconditionally and hidden when empty, so saving your first
          course toggles an attribute instead of re-rendering the catalogue. -->
     <div class="filter-row" data-saved-row ${savedCount > 0 ? '' : 'hidden'}>
       <button type="button" data-saved-chip class="filter-chip ${AppState.decideFilters.savedOnly ? 'active' : ''}" onclick="toggleDecideSavedOnly()">
         ★ Saved Only (${savedCount})
+      </button>
+    </div>
+    <div class="filter-row" data-eligible-row ${grade ? '' : 'hidden'}>
+      <button type="button" data-eligible-chip class="filter-chip ${grade && AppState.decideFilters.eligibleOnly ? 'active' : ''}" aria-pressed="${!!(grade && AppState.decideFilters.eligibleOnly)}" onclick="toggleDecideEligibleOnly()">
+        ✓ Eligible for my grade only
       </button>
     </div>
 
@@ -1300,7 +1335,7 @@ function renderCourseMatcher(container) {
  * these two ever diverged, "Show more" would append cards from a different
  * ordering than the ones already on screen. */
 function currentDecideResults() {
-  const { f, matchesCluster, matchesMode, matchesLevel, matchesCounty, matchesSaved, matchesOwnership } = decideFilterPredicates();
+  const { f, matchesCluster, matchesMode, matchesLevel, matchesCounty, matchesSaved, matchesOwnership, matchesEligible, matchesQuery } = decideFilterPredicates();
 
   const sorters = {
     match: (a, b) => b.match.score - a.match.score,
@@ -1310,7 +1345,7 @@ function currentDecideResults() {
   };
 
   return COURSES
-    .filter((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && matchesCounty(c) && matchesSaved(c) && matchesOwnership(c))
+    .filter((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && matchesCounty(c) && matchesSaved(c) && matchesOwnership(c) && matchesEligible(c) && matchesQuery(c))
     .map((c) => ({ course: c, match: computeCourseMatch(c) }))
     .sort(sorters[f.sortBy] || sorters.match);
 }
@@ -1641,6 +1676,23 @@ function setDecideModeFilter(mode) {
   saveState();
   updateDecideResults();
 }
+let decideQueryTimer = null;
+function setDecideQueryFilter(value) {
+  AppState.decideFilters.query = String(value || '').slice(0, 120);
+  AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
+  if (decideQueryTimer) clearTimeout(decideQueryTimer);
+  decideQueryTimer = setTimeout(() => {
+    decideQueryTimer = null;
+    saveState();
+    updateDecideResults();
+  }, 140);
+}
+function toggleDecideEligibleOnly() {
+  AppState.decideFilters.eligibleOnly = !AppState.decideFilters.eligibleOnly;
+  AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
+  saveState();
+  updateDecideResults();
+}
 function toggleDecideSavedOnly() {
   AppState.decideFilters.savedOnly = !AppState.decideFilters.savedOnly;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
@@ -1654,9 +1706,10 @@ function setDecideSortBy(sortBy) {
   updateDecideResults();
 }
 function removeDecideFilter(key) {
-  const defaults = { cluster: 'all', level: 'all', mode: 'any', ownership: 'all', county: 'all', budgetMax: null, grade: '' };
+  const defaults = { cluster: 'all', level: 'all', mode: 'any', ownership: 'all', county: 'all', budgetMax: null, grade: '', query: '', eligibleOnly: false };
   if (!(key in defaults)) return;
   AppState.decideFilters[key] = defaults[key];
+  if (key === 'grade') AppState.decideFilters.eligibleOnly = false;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
   updateDecideResults(true);
@@ -1665,7 +1718,7 @@ function clearDecideFilters() {
   AppState.decideFilters = {
     ...AppState.decideFilters,
     cluster: 'all', budgetMax: null, mode: 'any', county: 'all',
-    level: 'all', ownership: 'all', savedOnly: false,
+    level: 'all', ownership: 'all', query: '', eligibleOnly: false, savedOnly: false,
     grade: AppState.questionnaire.results?.constraints?.grade ? '' : null
   };
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
@@ -1727,6 +1780,43 @@ function setHidden(selector, hidden) {
   if (el) el.hidden = hidden;
 }
 
+function defaultStepsForCourse(course, inst) {
+  if (inst && /^kmtc/.test(inst.id)) {
+    return [
+      'Confirm KMTC campus intake & cadre subject rules on kmtc.ac.ke',
+      'Submit KUCCPS / KMTC placement application',
+      'Apply for KMTC HELB loan (helb.co.ke) plus County / NG-CDF bursary',
+      'Confirm reporting date, hostel & clinical uniform fees',
+      'Register indexing with statutory health council (NCK/COC/KMLTTB/PPB)'
+    ];
+  }
+  if (inst && isVocationalCentre(inst)) {
+    return [
+      'Call or visit the VTC to confirm term fee, county capitation & tool costs',
+      'Confirm examination body (NITA Grade III or CDACC Level 4)',
+      'Apply for County & NG-CDF bursary with admission letter',
+      'Submit admission documents & report for intake',
+      'Register early on NITA ITAP for industrial attachment'
+    ];
+  }
+  if (inst && inst.ownership === 'public' && course.level === 'degree') {
+    return [
+      'Verify official programme code, subjects & cut-off on students.kuccps.net',
+      'Submit KUCCPS degree choices in the first window',
+      'Apply for HEF scholarship & HELB loan at portal.hef.co.ke',
+      'Apply for County / NG-CDF bursary to cover household band share',
+      'Confirm university admission letter, hostel & reporting date'
+    ];
+  }
+  return [
+    'Confirm current fee schedule, accreditation & intake dates with the institution',
+    'Submit application (KUCCPS or direct institutional portal)',
+    'Apply for HEF / HELB loan and County / NG-CDF bursaries',
+    'Confirm enrolment, reporting date & accommodation',
+    'Complete first semester / term registration'
+  ];
+}
+
 function startApplicationForCourse(courseId) {
   const course = COURSES.find((c) => c.id === courseId);
   if (!course) return;
@@ -1743,20 +1833,16 @@ function startApplicationForCourse(courseId) {
     navigateTo('track');
     return;
   }
+  const stepTitles = defaultStepsForCourse(course, inst);
   AppState.applications.push({
     id: uid('app'),
     courseId,
     courseName: course.name,
     institutionName: inst?.name || '',
     county: inst?.county || '',
+    targetDate: '',
     createdAt: new Date().toISOString(),
-    steps: [
-      { id: uid('step'), title: 'Research admission requirements', done: false },
-      { id: uid('step'), title: 'Submit application', done: false },
-      { id: uid('step'), title: 'Secure funding / HELB', done: false },
-      { id: uid('step'), title: 'Confirm enrolment', done: false },
-      { id: uid('step'), title: 'Complete first semester', done: false }
-    ]
+    steps: stepTitles.map((title) => ({ id: uid('step'), title, done: false }))
   });
   AppState.viewFilters.trackActiveTab = 'applications';
   saveState();
@@ -1769,19 +1855,57 @@ function startApplicationForCourse(courseId) {
 }
 
 /* ---------- Course Comparison ---------- */
+let compareSelectedIds = null;
+
+function toggleCompareCoursePick(courseId, checked) {
+  const allSaved = validSavedCourses();
+  const current = Array.isArray(compareSelectedIds)
+    ? compareSelectedIds.filter((id) => allSaved.some((c) => c.id === id))
+    : allSaved.slice(0, 4).map((c) => c.id);
+  if (checked) {
+    if (current.length >= 4) {
+      showToast('You can compare up to 4 courses at a time — uncheck one first.', 'info');
+      compareSelectedIds = current;
+      openCourseComparison();
+      return;
+    }
+    if (!current.includes(courseId)) current.push(courseId);
+  } else {
+    if (current.length <= 2) {
+      showToast('Keep at least 2 courses selected to compare.', 'info');
+      compareSelectedIds = current;
+      openCourseComparison();
+      return;
+    }
+    const i = current.indexOf(courseId);
+    if (i !== -1) current.splice(i, 1);
+  }
+  compareSelectedIds = current;
+  openCourseComparison();
+}
+
 function openCourseComparison() {
   const allSaved = validSavedCourses();
-  const courses = allSaved.slice(0, 4);
-  if (courses.length < 2) {
+  if (allSaved.length < 2) {
     showToast('Save at least 2 courses to compare them.', 'info');
     return;
   }
+  const validPick = Array.isArray(compareSelectedIds)
+    ? compareSelectedIds.map((id) => allSaved.find((c) => c.id === id)).filter(Boolean).slice(0, 4)
+    : allSaved.slice(0, 4);
+  const courses = validPick.length >= 2 ? validPick : allSaved.slice(0, 4);
+  compareSelectedIds = courses.map((c) => c.id);
+
   // Rows with a `raw` getter + `better` direction get best-value shading —
   // audit-table style: mark the winner in each measurable dimension rather
   // than making the reader scan and compare digits themselves.
   const rows = [
     { label: 'Institution', get: (c) => institutionById(c.institution_id)?.name || 'Unknown institution', wrap: true },
+    { label: 'County', get: (c) => institutionById(c.institution_id)?.county || 'Not listed' },
+    { label: 'Ownership', get: (c) => { const o = institutionById(c.institution_id)?.ownership; return o ? o[0].toUpperCase() + o.slice(1) : 'Not listed'; } },
     { label: 'Level', get: (c) => LEVEL_LABELS[c.level] || c.level },
+    { label: 'Mode', get: (c) => DECIDE_MODE_LABELS[c.mode] || c.mode || 'Not listed' },
+    { label: 'On-campus hostel', get: (c) => { const h = institutionById(c.institution_id)?.has_hostel; return h === true ? 'Listed' : h === false ? 'Not listed' : 'Confirm'; } },
     { label: 'Duration', get: (c) => durationLabel(c), num: true, raw: (c) => c.duration_months, better: 'min' },
     { label: 'Tuition', get: (c) => (c.total_fees_kes == null ? 'Not shown' : formatKes(c.total_fees_kes)), num: true, raw: (c) => (['published', 'derived'].includes(feeBasis(c)) ? c.total_fees_kes : null), better: 'min' },
     { label: 'Fee evidence', get: (c) => ({
@@ -1789,35 +1913,31 @@ function openCourseComparison() {
       illustrative: 'Illustrative only', unpublished: 'Not published',
       unsourced: 'Not independently sourced'
     })[feeBasis(c)] || 'Review required' },
+    { label: 'Statutory regulator', get: (c) => { const r = typeof matchRegulator === 'function' ? matchRegulator(c) : null; return r ? r.name : 'Confirm with CUE / TVETA'; }, wrap: true },
     { label: 'Placement', get: () => 'Current intake not verified' },
     { label: 'Programme approval', get: () => 'Confirm with regulator' },
     { label: 'Min Grade', get: (c) => c.min_grade || 'None', num: true },
-    /* There were two more rows here: "Employment Rate (est.)" and "Median
-     * Salary (est.)". They were shown without best-value shading, on the
-     * reasoning that displaying an estimate is honest while crowning one is
-     * not. That reasoning was sound and still did not go far enough — side by
-     * side in a comparison table is precisely where a fabricated difference
-     * gets read as a finding. Not one of those figures had been measured, so
-     * the rows are gone rather than qualified.
-     *
-     * Nothing replaces them here. A sourced cluster pay band was tried and
-     * removed — see entryPayBand's epitaph above — because collapsing bands
-     * that range from entry level to five years in produces a range that is
-     * false in a new way. The pay evidence is on the results screen, one band
-     * at a time with its note. This table compares what is actually
-     * comparable: cost, length, entry bar, and fit. */
     { label: 'Match Score', get: (c) => `${computeCourseMatch(c).score}%`, num: true, raw: (c) => computeCourseMatch(c).score, better: 'max' }
   ];
   const bestValue = (row) => {
     if (!row.raw) return null;
-    // Nulls dropped before comparing. Math.min(...[67189, null]) is 0, which
-    // would have shaded an unpublished fee as the cheapest course on the
-    // table — the app crowning a winner on a figure it does not have.
     const values = courses.map(row.raw).filter((v) => v != null);
     if (new Set(values).size < 2) return null; // all equal — nothing to mark
     return row.better === 'min' ? Math.min(...values) : Math.max(...values);
   };
-  const truncated = allSaved.length > courses.length;
+  const pickerHtml = allSaved.length > 4 ? `
+    <details class="inline-detail mb-2">
+      <summary>Choose which 2–4 of your ${allSaved.length} saved courses to compare</summary>
+      <div class="compare-picker mt-1">
+        ${allSaved.map((c) => {
+          const checked = compareSelectedIds.includes(c.id);
+          const inst = institutionById(c.institution_id);
+          return `<label class="compare-pick-item"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCompareCoursePick('${c.id}', this.checked)"> <span>${escapeHtml(c.name)}${inst ? ` · ${escapeHtml(inst.name)}` : ''}</span></label>`;
+        }).join('')}
+      </div>
+    </details>
+  ` : '';
+
   openModal(`
     <h2 class="mb-2">Compare Saved Courses</h2>
     <div class="njia-compare-note" role="note">
@@ -1825,7 +1945,7 @@ function openCourseComparison() {
       <p>Only institution-observed or sourced-derived tuition can receive a lowest-cost highlight. Illustrative or unsourced fees remain visible but cannot win a price comparison. Placement, programme approval and funding must be confirmed separately.</p>
       <a href="./research/sources/">Official verification guidance ↗</a>
     </div>
-    <p class="text-secondary text-sm mb-2">${truncated ? `Showing your first ${courses.length} saved courses — comparisons cap at 4 to stay readable.` : 'Side-by-side comparison of your saved courses.'}</p>
+    ${pickerHtml}
     <p class="comparison-hint">↔ Swipe or scroll sideways to see every course · shaded cells mark the best value in each measurable row</p>
     <div class="comparison-scroll" tabindex="0" role="region" aria-label="Saved courses comparison">
       <table class="comparison-table">
@@ -1876,6 +1996,7 @@ function renderFundingFinder(container) {
 
   container.innerHTML = `
     <p class="text-muted text-sm mb-2"><strong class="num">${fundingVerified}</strong> of <span class="num">${FUNDING_SOURCES.length}</span> funding sources checked against a named public source — deadlines shift each cycle, so confirm directly with the funder before applying.</p>
+    <div id="hef-estimator-host">${typeof renderHefFundingEstimator === 'function' ? renderHefFundingEstimator() : ''}</div>
     ${transition ? `
     <div class="data-disclaimer data-disclaimer-alert">
       <span aria-hidden="true">!</span>

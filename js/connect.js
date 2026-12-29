@@ -140,7 +140,96 @@ function renderConnectPage() {
 
       <p class="text-muted text-sm mt-2">Take the printable report from your Discover results into this conversation — it puts your result, sources and costs on one page.</p>
     </div>
+
+    <div class="card mt-2" id="connect-outreach-log">
+      <span class="caption">Keep Track of Real Conversations</span>
+      <h2 class="mt-1 mb-1">Your Outreach Log</h2>
+      <p class="text-secondary text-sm mb-2">Log the real people you reach out to (alumni, relatives, local technicians, clinic nurses) so you follow up and remember what you learnt. Stored only on this device.</p>
+      <div class="readiness-inputs-grid mb-2">
+        <div class="readiness-field">
+          <label class="caption" for="mentor-name">Name or initials</label>
+          <input type="text" id="mentor-name" maxlength="80" class="form-control" placeholder="e.g. Aunt Grace / J. Otieno">
+        </div>
+        <div class="readiness-field">
+          <label class="caption" for="mentor-role">Role / field</label>
+          <input type="text" id="mentor-role" maxlength="80" class="form-control" placeholder="e.g. KRCHN Nurse at county hospital">
+        </div>
+        <div class="readiness-field">
+          <label class="caption" for="mentor-channel">Channel</label>
+          <select id="mentor-channel" class="form-control">
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Phone / SMS">Phone / SMS</option>
+            <option value="In person">In person</option>
+            <option value="Email / LinkedIn">Email / LinkedIn</option>
+          </select>
+        </div>
+      </div>
+      <label class="caption" for="mentor-notes">Key question or takeaway (optional)</label>
+      <input type="text" id="mentor-notes" maxlength="200" class="form-control mt-1 mb-2" placeholder="e.g. Ask about KMTC intake & hostel costs" style="width:100%">
+      <button type="button" class="btn btn-primary btn-sm" onclick="addOutreachContact()">+ Add to Outreach Log</button>
+
+      ${(AppState.mentors || []).length ? `
+        <div class="outreach-log-list mt-2">
+          ${AppState.mentors.map((m) => `
+            <div class="outreach-log-item">
+              <div class="flex justify-between items-center" style="gap:0.5rem;flex-wrap:wrap">
+                <div>
+                  <strong>${escapeHtml(m.name || 'Contact')}</strong>
+                  ${m.role ? `<span class="text-muted text-sm"> · ${escapeHtml(m.role)}</span>` : ''}
+                  <span class="tag" style="margin-left:0.35rem">${escapeHtml(m.channel || 'WhatsApp')}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <select class="form-control" aria-label="Status for ${escapeHtml(m.name || 'contact')}" onchange="updateOutreachStatus('${m.id}', this.value)" style="width:auto;padding:0.25rem 0.5rem;font-size:0.8rem">
+                    ${['Planned', 'Sent', 'Replied', 'Met'].map((st) => `<option value="${st}" ${(m.status || 'Planned') === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="removeOutreachContact('${m.id}')" aria-label="Remove ${escapeHtml(m.name || 'contact')}">×</button>
+                </div>
+              </div>
+              ${m.notes ? `<p class="text-secondary text-sm mt-1">${escapeHtml(m.notes)}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : '<p class="text-muted text-sm mt-2">No contacts logged yet — start with one person two years ahead of you in a field you are curious about.</p>'}
+    </div>
   `;
+}
+
+function addOutreachContact() {
+  const name = document.getElementById('mentor-name')?.value.trim();
+  const role = document.getElementById('mentor-role')?.value.trim() || '';
+  const channel = document.getElementById('mentor-channel')?.value || 'WhatsApp';
+  const notes = document.getElementById('mentor-notes')?.value.trim() || '';
+  if (!name) {
+    showToast('Enter a name or initials first.', 'error');
+    return;
+  }
+  AppState.mentors.unshift({
+    id: uid('mentor'),
+    name,
+    role,
+    channel,
+    notes,
+    status: 'Planned',
+    createdAt: new Date().toISOString()
+  });
+  saveState();
+  showToast('Added to your outreach log.', 'success');
+  renderConnectPage();
+  document.getElementById('connect-outreach-log')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updateOutreachStatus(id, status) {
+  const m = AppState.mentors.find((item) => item.id === id);
+  if (!m) return;
+  m.status = status;
+  saveState();
+  showToast(`Marked ${m.name} as ${status}.`, 'info');
+}
+
+function removeOutreachContact(id) {
+  AppState.mentors = AppState.mentors.filter((item) => item.id !== id);
+  saveState();
+  renderConnectPage();
 }
 
 function updateCustomRole() {

@@ -18,13 +18,13 @@ const defaultState = () => ({
   applications: [],
   okrs: [],
   mentors: [],
-  decideFilters: { activeTab: 'courses', cluster: 'all', grade: null, budgetMax: null, mode: 'any', county: 'all', level: 'all', savedOnly: false, sortBy: 'match', visibleCount: null },
+  decideFilters: { activeTab: 'courses', cluster: 'all', grade: null, budgetMax: null, mode: 'any', county: 'all', level: 'all', query: '', eligibleOnly: false, savedOnly: false, sortBy: 'match', visibleCount: null },
   // View-only UI state for Track and Design — kept separate from
   // decideFilters (Decide-module-scoped) so clearDecideFilters() can't
   // accidentally drop or corrupt unrelated modules' selections. Also holds
   // each module's active sub-tab, so — like Decide's own activeTab — it
   // survives navigating away and back instead of resetting to the first tab.
-  viewFilters: { okrStatus: 'all', okrSort: 'recent', appStatus: 'all', appSort: 'recent', prototypeCluster: null, designActiveTab: 'odyssey', trackActiveTab: 'okrs', helpTab: 'faq' }
+  viewFilters: { okrStatus: 'all', okrSort: 'recent', appStatus: 'all', appSort: 'recent', prototypeCluster: null, designActiveTab: 'odyssey', trackActiveTab: 'okrs', helpTab: 'faq', sharedDeviceMode: false }
 });
 
 // Nested containers whose individual keys should survive a schema change —
@@ -218,7 +218,7 @@ function resetState() {
 }
 
 /* ---------- Routing ---------- */
-const PAGES = ['home', 'discover', 'design', 'decide', 'connect', 'track', 'help'];
+const PAGES = ['home', 'discover', 'design', 'decide', 'connect', 'track', 'help', 'counsellor'];
 
 function navigateTo(pageId, opts = {}) {
   if (!PAGES.includes(pageId)) return;
@@ -228,7 +228,7 @@ function navigateTo(pageId, opts = {}) {
   AppState.currentPage = pageId;
   saveState();
   if (!opts.fromHistory && typeof history !== 'undefined' && typeof history.pushState === 'function') {
-    const currentHash = window.location.hash.replace('#', '');
+    const currentHash = window.location.hash.replace('#', '').split('?')[0];
     const targetHash = pageId === 'home' ? '' : pageId;
     if (currentHash !== targetHash) {
       try {
@@ -242,7 +242,7 @@ function navigateTo(pageId, opts = {}) {
   renderRoute({ focusHeading: true });
 }
 
-const PAGE_LABELS = { home: '', discover: 'Discover', design: 'Design', decide: 'Decide', connect: 'Connect', track: 'Track', help: 'Help' };
+const PAGE_LABELS = { home: '', discover: 'Discover', design: 'Design', decide: 'Decide', connect: 'Connect', track: 'Track', help: 'Help', counsellor: 'Counsellor' };
 
 // Nudge toward Track when there's saved-but-unstarted work — a subtle
 // signal, not a notification count. Reactive to njia-state-changed too,
@@ -445,12 +445,13 @@ const PAGE_MODULE = {
      Lifting those two into a shared file would be tidier and would touch four
      other readers that address decide.js by name; not worth folding into this
      change. */
-  discover: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'js/decide.js', 'js/discover.js'],
+  discover: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'data/subject-rules.js', 'js/readiness.js', 'js/decide.js', 'js/discover.js'],
   design: ['data/institutions.js', 'data/courses.js', 'js/design.js'],
-  decide: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'js/decide.js'],
+  decide: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'data/subject-rules.js', 'js/readiness.js', 'js/decide.js'],
   connect: ['data/labour-market.js', 'js/connect.js'],
   track: ['js/track.js'],
-  help: ['js/help.js']
+  help: ['data/labour-market.js', 'js/tools-guides.js', 'js/help.js'],
+  counsellor: ['data/institutions.js', 'data/courses.js', 'data/labour-market.js', 'data/funding.js', 'data/regulators.js', 'data/subject-rules.js', 'js/readiness.js', 'js/decide.js', 'js/counsellor.js']
 };
 /* SETTLED IS NOT LOADED, AND THAT DISTINCTION IS THE WHOLE OF THIS BLOCK.
  *
@@ -566,6 +567,7 @@ function renderRoute({ focusHeading = false } = {}) {
   });
   updateTrackBadge();
   updateHeaderCta();
+  if (typeof syncSharedDeviceBanner === 'function') syncSharedDeviceBanner();
   document.body.dataset.page = AppState.currentPage;
   closeMobileMenu();
   closeModulesDropdown();
@@ -580,7 +582,8 @@ function renderRoute({ focusHeading = false } = {}) {
     decide: window.renderDecidePage,
     connect: window.renderConnectPage,
     track: window.renderTrackPage,
-    help: window.renderHelpPage
+    help: window.renderHelpPage,
+    counsellor: window.renderCounsellorPage
   };
   const renderFn = renderers[AppState.currentPage];
   if (typeof renderFn === 'function') {
@@ -1549,23 +1552,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Respect a deep-link hash (e.g. from manifest.json shortcuts) on first load
-  // and keep hashchange / browser Back-Forward navigation in sync.
-  const hashPage = window.location.hash.replace('#', '');
-  if (PAGES.includes(hashPage)) {
-    AppState.currentPage = hashPage;
-  } else if (!hashPage && AppState.currentPage && AppState.currentPage !== 'home' && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
-    try {
-      history.replaceState({ page: AppState.currentPage }, '', `#${AppState.currentPage}`);
-    } catch (_) { /* opaque/file origins may restrict replaceState */ }
-  }
-  const syncFromLocation = () => {
-    const page = window.location.hash.replace('#', '') || 'home';
-    if (PAGES.includes(page) && page !== AppState.currentPage) navigateTo(page, { fromHistory: true });
+  // Respect a deep-link hash (e.g. #decide?county=Nairobi&grade=C- or manifest.json shortcuts)
+  // on first load and keep hashchange / browser Back-Forward navigation in sync.
+  const applyLocationHash = (isInitial) => {
+    const parsed = parseHashRoute(window.location.hash);
+    if (parsed.params && Object.keys(parsed.params).length) {
+      applyDeepLinkParams(parsed.params);
+    }
+    if (PAGES.includes(parsed.page)) {
+      if (isInitial) AppState.currentPage = parsed.page;
+      else if (parsed.page !== AppState.currentPage || Object.keys(parsed.params).length) navigateTo(parsed.page, { fromHistory: true });
+    } else if (isInitial && !window.location.hash && AppState.currentPage && AppState.currentPage !== 'home' && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+      try {
+        history.replaceState({ page: AppState.currentPage }, '', `#${AppState.currentPage}`);
+      } catch (_) { /* opaque/file origins may restrict replaceState */ }
+    } else if (!isInitial && !window.location.hash && AppState.currentPage !== 'home') {
+      navigateTo('home', { fromHistory: true });
+    }
   };
+  applyLocationHash(true);
+  const syncFromLocation = () => applyLocationHash(false);
   window.addEventListener('hashchange', syncFromLocation);
   window.addEventListener('popstate', syncFromLocation);
 
+  syncSharedDeviceBanner();
   renderRoute();
 
   if ('serviceWorker' in navigator) {
@@ -1710,3 +1720,144 @@ function showUpdateAvailableToast(registration) {
   dismissBtn.onclick = () => toast.remove();
   container.appendChild(toast);
 }
+
+/* ---------- Deep-link query parsing (#decide?county=...&grade=...) ---------- */
+function parseHashRoute(rawHash) {
+  const cleaned = String(rawHash || '').replace(/^#/, '');
+  if (!cleaned) return { page: '', params: {} };
+  const qIdx = cleaned.indexOf('?');
+  const page = (qIdx === -1 ? cleaned : cleaned.slice(0, qIdx)).trim();
+  const params = {};
+  if (qIdx !== -1) {
+    const search = new URLSearchParams(cleaned.slice(qIdx + 1));
+    search.forEach((v, k) => { params[k] = v; });
+  }
+  return { page, params };
+}
+
+function applyDeepLinkParams(params) {
+  if (!params || typeof params !== 'object') return;
+  const f = AppState.decideFilters;
+  const validGrades = ['E', 'D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A'];
+  if (params.county) f.county = params.county;
+  if (params.grade && validGrades.includes(params.grade)) f.grade = params.grade;
+  if (params.cluster && (params.cluster === 'all' || (typeof CLUSTERS !== 'undefined' && Object.prototype.hasOwnProperty.call(CLUSTERS, params.cluster)))) {
+    f.cluster = params.cluster;
+  }
+  if (params.level) f.level = params.level;
+  if (params.ownership && ['all', 'public', 'private'].includes(params.ownership)) f.ownership = params.ownership;
+  if (params.mode && ['any', 'full_time', 'evening', 'weekend', 'online'].includes(params.mode)) f.mode = params.mode;
+  if (typeof params.q === 'string') f.query = params.q.slice(0, 120);
+  if (params.eligible === '1' || params.eligible === 'true') f.eligibleOnly = true;
+  if (params.tab && ['courses', 'funding'].includes(params.tab)) f.activeTab = params.tab;
+  if (params.helpTab && ['faq', 'guides', 'tutorials', 'glossary'].includes(params.helpTab)) {
+    AppState.viewFilters.helpTab = params.helpTab;
+  }
+  saveState();
+}
+
+/* ---------- Shared / Lab Device Mode ---------- */
+function syncSharedDeviceBanner() {
+  const banner = document.getElementById('shared-device-banner');
+  if (!banner) return;
+  const active = !!AppState.viewFilters?.sharedDeviceMode;
+  banner.classList.toggle('hidden', !active);
+}
+
+function toggleSharedDeviceMode() {
+  AppState.viewFilters.sharedDeviceMode = !AppState.viewFilters.sharedDeviceMode;
+  saveState();
+  syncSharedDeviceBanner();
+  showToast(
+    AppState.viewFilters.sharedDeviceMode
+      ? 'Shared / Lab Device Mode active — tap Wipe & Next Student between learners.'
+      : 'Shared / Lab Device Mode turned off.',
+    'info'
+  );
+  if (AppState.currentPage === 'counsellor' && typeof window.renderCounsellorPage === 'function') {
+    window.renderCounsellorPage();
+  }
+}
+
+function wipeForNextStudent() {
+  const keepShared = !!AppState.viewFilters?.sharedDeviceMode;
+  resetState();
+  AppState.viewFilters.sharedDeviceMode = keepShared;
+  saveState();
+  syncSharedDeviceBanner();
+  showToast('Previous student data wiped. Ready for the next learner.', 'success');
+  navigateTo('discover');
+}
+
+/* ---------- Calendar (.ics) deadline export ---------- */
+function escapeIcsText(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+
+function formatIcsDate(isoDate) {
+  return String(isoDate || '').replace(/-/g, '').slice(0, 8);
+}
+
+function buildDeadlinesIcs(now = new Date()) {
+  const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const events = [];
+  const openWindows = typeof openPlacementWindows === 'function' ? openPlacementWindows(now) : [];
+  openWindows.forEach((w, idx) => {
+    const dt = formatIcsDate(w.closes);
+    if (dt.length !== 8) return;
+    events.push([
+      'BEGIN:VEVENT',
+      `UID:njia-window-${idx}-${dt}@njiacareerpathways.work`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${dt}`,
+      `SUMMARY:${escapeIcsText(`Njia Reminder: ${w.name} closes`)}`,
+      `DESCRIPTION:${escapeIcsText(`${w.note || 'Confirm exact closing hour on the official Kenyan portal.'} ${w.url || 'https://njiacareerpathways.work/'}`)}`,
+      'END:VEVENT'
+    ].join('\r\n'));
+  });
+  (AppState.applications || []).forEach((app) => {
+    const dt = formatIcsDate(app.targetDate);
+    if (dt.length !== 8) return;
+    events.push([
+      'BEGIN:VEVENT',
+      `UID:njia-app-${app.id}@njiacareerpathways.work`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${dt}`,
+      `SUMMARY:${escapeIcsText(`Application target: ${app.courseName || 'Course'}`)}`,
+      `DESCRIPTION:${escapeIcsText(`${app.institutionName ? `${app.institutionName}${app.county ? ` (${app.county})` : ''}. ` : ''}Tracked in Njia (https://njiacareerpathways.work/#track)`)}`,
+      'END:VEVENT'
+    ].join('\r\n'));
+  });
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Njia Career Pathways//Kenya Deadlines//EN',
+    'CALSCALE:GREGORIAN',
+    ...events,
+    'END:VCALENDAR',
+    ''
+  ].join('\r\n');
+}
+
+function exportDeadlinesIcs() {
+  const ics = buildDeadlinesIcs();
+  if (!ics.includes('BEGIN:VEVENT')) {
+    showToast('No open national windows or personal target dates to export yet.', 'info');
+    return;
+  }
+  if (!('download' in HTMLAnchorElement.prototype)) {
+    showToast('This browser cannot download calendar files directly — open Njia in Chrome or Safari to save .ics reminders.', 'info', 8000);
+    return;
+  }
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `njia-deadlines-${new Date().toISOString().slice(0, 10)}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  showToast('Calendar file (.ics) saved — tap it to add Kenyan deadlines to your phone calendar.', 'success', 6000);
+}
+

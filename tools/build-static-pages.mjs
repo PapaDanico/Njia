@@ -604,7 +604,7 @@ ${clusters.map((c) => esc(CLUSTER_LABEL[c] || c)).join(', ')}.</p>
   <div><dt>Showing a fee figure</dt><dd>${prov.withFee} of ${prov.courses}</dd></div>
 </dl>
 
-<p><a class="cta" href="/#decide">Filter these by your grade and budget &rarr;</a>
+<p><a class="cta" href="/#decide?county=${encodeURIComponent(county)}">Filter ${esc(county)} courses by grade and budget &rarr;</a>
 <a class="cta" href="/#discover">Take the 20-minute diagnostic</a></p>
 
 <!-- Moved up out of the page foot. Sitting below the table it was a bulleted
@@ -854,7 +854,7 @@ ${byLevel.join(', ')}.</p>
 from 2000 onward — not only this year's candidates. Intake runs continuously rather than in a
 single annual window, so a closed university deadline is not the end of the cycle.</p>
 
-<p><a class="cta" href="/#decide">Filter these by county and budget &rarr;</a>
+<p><a class="cta" href="/#decide?grade=${encodeURIComponent(grade)}">Filter ${esc(phrase)} courses by county and budget &rarr;</a>
 <a class="cta" href="/#discover">Find which of them suits you</a></p>
 
 <h2 class="jump-head">Jump to a county</h2>
@@ -1807,6 +1807,7 @@ ${rows.map((r) => `<tr><th scope="row">${esc(r.role)}</th><td class="num">${r.co
 </tbody>
 </table>
 </div>
+<p><a href="/#decide?cluster=${encodeURIComponent(id)}">Browse ${esc(name)} courses in Decide &rarr;</a></p>
 </section>`;
   }).join('\n');
   const body = `
@@ -2038,6 +2039,7 @@ function counsellorsPage() {
   const gradeRows = gradePages.map(([g, count]) => `<tr><th scope="row"><a href="/grades/${GRADE_SLUG[g]}/">${esc(GRADE_PHRASE[g])}</a></th><td class="num">${n(count)}</td></tr>`).join('\n');
   const body = `
 <p class="lede">A 50-minute class session for Form Four learners and school-leavers, with three pages to print and hand out. It uses what Njia already publishes: the questionnaire, the grade pages, the county pages and the fee and funding guidance. Nothing here needs an account, and learners' answers stay on their own phones.</p>
+<p><a class="cta" href="/#counsellor">Open Interactive Counsellor &amp; School Lab Workspace &rarr;</a></p>
 <p class="src">The timings are a suggestion, not a standard. Counts are read from the catalogue on ${esc(BUILD_DATE_LABEL)}. Njia lists ${n(STATS.courses)} courses at ${n(STATS.institutions)} institutions in ${STATS.counties} counties; it does not list everything taught in Kenya, so a missing course is not proof that it does not exist.</p>
 
 <section>

@@ -15,7 +15,7 @@
   .skip-link { position: absolute; left: -999px; top: 0; background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); padding: .6rem 1rem; z-index: 10; }
   .skip-link:focus { left: .5rem; top: .5rem; }
   .site-identity { margin: -1.5rem 0 0; position: relative; z-index: 5; color: #F5E9D4; font-size: var(--fs-sm, .8125rem); }
-  .site-identity::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #8B2500; box-shadow: 0 0 0 100vmax #8B2500; clip-path: inset(0 -100vmax); }
+  .site-identity::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #5E1900 0%, #8B2500 38%, #8B2500 100%); box-shadow: 0 0 0 100vmax #8B2500; clip-path: inset(0 -100vmax); }
   .site-identity-inner { display: flex; align-items: center; gap: 1rem; min-height: 2.25rem; padding: .3rem 0; }
   .site-header { margin: 0 0 1.75rem; position: relative; z-index: 4; }
   .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg-elevated, #fff); box-shadow: 0 0 0 100vmax var(--bg-elevated, #fff); clip-path: inset(0 -100vmax); }
@@ -28,7 +28,7 @@
   .site-nav { display: none; }
   .site-cta { display: none; }
   .site-menu { margin-left: auto; }
-  .site-menu summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .9rem; border: 1px solid var(--border, #E4DCCB); border-radius: .4rem; font-size: var(--fs-sm, .8125rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .site-menu summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .9rem; border: 1px solid var(--border, #E4DCCB); border-radius: var(--radius-sm, 3px); font-size: var(--fs-sm, .8125rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .site-menu summary::-webkit-details-marker { display: none; }
   .site-menu[open] summary { background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); border-color: var(--primary, #8B2500); }
   .site-menu nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: var(--bg-elevated, #fff); border: 1px solid var(--border, #E4DCCB); border-top: 0; box-shadow: 0 12px 24px rgba(61, 28, 2, .12); padding: .35rem 1rem .75rem; display: grid; }
@@ -43,7 +43,7 @@
     .site-more:hover .site-more-panel, .site-more:focus-within .site-more-panel { display: block; }
     .site-more-panel a { display: block; padding: .6rem 1rem; border-bottom: 0; text-transform: none; letter-spacing: 0; font-size: var(--fs-md, .9375rem); }
     .site-more-panel a:hover, .site-more-panel a:focus-visible { background: var(--bg, #FAF9F5); }
-    .site-cta { display: inline-block; padding: .6rem 1.05rem; border-radius: .4rem; background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); text-decoration: none; font-weight: 700; font-size: var(--fs-sm, .8125rem); letter-spacing: .04em; white-space: nowrap; }
+    .site-cta { display: inline-block; padding: .6rem 1.05rem; border-radius: var(--radius-sm, 3px); background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); text-decoration: none; font-weight: 700; font-size: var(--fs-sm, .8125rem); letter-spacing: .04em; white-space: nowrap; }
     .site-menu { display: none; }
   }
   /* Full-bleed ink band from a contained element: the shadow paints outward
@@ -147,7 +147,7 @@
      screen outright and the second line is pure waste. */
   @media (min-width: 48rem) { .tok { white-space: nowrap; } }
   .open { font-weight: 700; }
-  .muted { opacity: .7; }
+  .muted { color: var(--text-muted); }
   /* tabindex="0" is not decoration. A table wider than the viewport scrolls
      sideways inside this box, and a scroll container that cannot take focus
      cannot be scrolled by keyboard — so at 390px a keyboard-only reader could
@@ -168,8 +168,8 @@
     table.stack tr { display: flex; flex-wrap: wrap; gap: .15rem .9rem; padding: .5rem 0; border-bottom: 1px solid var(--rule, rgba(0,0,0,.15)); }
     table.stack th[scope="row"], table.stack td { border: 0; padding: 0; white-space: normal; }
     table.stack th[scope="row"], table.stack td:not(.tok) { flex: 1 1 100%; }
-    table.stack td:not(.tok) { opacity: .85; }
-    table.stack td[data-label]::before { content: attr(data-label) ": "; opacity: .75; }
+    table.stack td:not(.tok) { color: var(--text-secondary); }
+    table.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
   }
   /* County and grade pages group their rows in <details>: an institution on
      a county page, a county on a grade page. The summary is the heading and a
@@ -177,14 +177,14 @@
   details.grp { border-bottom: 1px solid var(--ink-veil, rgba(61,28,2,.12)); }
   details.grp > summary { cursor: pointer; padding: .55rem 0; min-height: 44px; box-sizing: border-box; }
   details.grp > summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
-  details.grp > summary .grp-meta { display: block; font-size: .8rem; opacity: .75; margin-top: .15rem; }
+  details.grp > summary .grp-meta { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .15rem; }
   details.grp > summary:focus-visible { outline: 2px solid var(--accent, #C8860A); outline-offset: 2px; }
   details.grp table { margin: .3rem 0 1rem; }
-  .grp-note { font-size: .88rem; opacity: .85; }
-  .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: 3px;
+  .grp-note { font-size: .88rem; color: var(--text-secondary); }
+  .cta { display: inline-block; margin: .4rem .5rem .4rem 0; padding: .7rem 1.1rem; border-radius: var(--radius-sm, 3px);
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   .back { display: inline-block; margin-bottom: .75rem; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--text-muted); }
   /* column-width rather than a column COUNT: a fixed count set at one breakpoint
      is wrong at every other width, and these lists run from 1 item to 47. */
   ul.cols { columns: 15rem; column-gap: 2rem; }

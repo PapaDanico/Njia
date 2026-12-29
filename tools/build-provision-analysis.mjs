@@ -346,7 +346,7 @@ const page = `<!doctype html>
 <link rel="icon" href="/icons/icon-192x192.png">
 <link rel="stylesheet" href="/css/styles.css">
 <style>${SITE_SHELL_CSS}
-  body { max-width: min(90rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
+  body { max-width: min(110rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
   /* The app stylesheet zeroes paragraph margins and strips list markers because
      in the app every block sits inside a component that owns its spacing. A
      plain document page has no such component. */
@@ -363,8 +363,8 @@ const page = `<!doctype html>
                 margin-bottom: 1.2rem; border-bottom: 2px solid var(--border); }
   .brief-mark svg { width: 2.4rem; height: 2.4rem; display: block; }
   .brief-word { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; }
-  .brief-tag { font-size: .8rem; opacity: .75; }
-  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; opacity: .8; }
+  .brief-tag { font-size: .8rem; color: var(--text-muted); }
+  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; color: var(--text-muted); }
 
   /* The caveat is a component, not a sentence in a paragraph, because this is
      the page most likely to be screenshotted into a slide deck with the prose
@@ -375,15 +375,15 @@ const page = `<!doctype html>
 
   .figures { display: grid; gap: .8rem; margin: 1.4rem 0 1.8rem;
              grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
-  .fig { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem; }
+  .fig { border: 1px solid var(--border); border-radius: var(--radius-md, 4px); padding: .9rem 1rem; }
   .fig b { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums;
            font-size: 1.9rem; line-height: 1.1; }
-  .fig span { display: block; font-size: .82rem; opacity: .85; margin-top: .25rem; }
+  .fig span { display: block; font-size: .82rem; color: var(--text-secondary); margin-top: .25rem; }
 
   .wrap, .table-wrap { overflow-x: auto; margin: 1rem 0; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
   p { max-width: 72ch; }
-  .tkey { font-size: .84rem; opacity: .85; margin: 0 0 .5rem; max-width: 62rem; }
+  .tkey { font-size: .84rem; color: var(--text-secondary); margin: 0 0 .5rem; max-width: 62rem; }
   th, td { text-align: left; padding: .4rem .55rem .4rem 0; border-bottom: 1px solid var(--border);
            vertical-align: top; }
   thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }
@@ -400,10 +400,10 @@ const page = `<!doctype html>
   tbody th { font-weight: 500; }
   tr.flag th { font-weight: 800; }
 
-  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: .5rem;
+  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: var(--radius-sm, 3px);
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   code { font-family: var(--mono); font-size: .9em; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--text-muted); }
 
   @media print {
     .back, .cta { display: none; }

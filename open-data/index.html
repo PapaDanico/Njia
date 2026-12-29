@@ -20,7 +20,7 @@
   .skip-link { position: absolute; left: -999px; top: 0; background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); padding: .6rem 1rem; z-index: 10; }
   .skip-link:focus { left: .5rem; top: .5rem; }
   .site-identity { margin: -1.5rem 0 0; position: relative; z-index: 5; color: #F5E9D4; font-size: var(--fs-sm, .8125rem); }
-  .site-identity::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #8B2500; box-shadow: 0 0 0 100vmax #8B2500; clip-path: inset(0 -100vmax); }
+  .site-identity::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #5E1900 0%, #8B2500 38%, #8B2500 100%); box-shadow: 0 0 0 100vmax #8B2500; clip-path: inset(0 -100vmax); }
   .site-identity-inner { display: flex; align-items: center; gap: 1rem; min-height: 2.25rem; padding: .3rem 0; }
   .site-header { margin: 0 0 1.75rem; position: relative; z-index: 4; }
   .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg-elevated, #fff); box-shadow: 0 0 0 100vmax var(--bg-elevated, #fff); clip-path: inset(0 -100vmax); }
@@ -33,7 +33,7 @@
   .site-nav { display: none; }
   .site-cta { display: none; }
   .site-menu { margin-left: auto; }
-  .site-menu summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .9rem; border: 1px solid var(--border, #E4DCCB); border-radius: .4rem; font-size: var(--fs-sm, .8125rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .site-menu summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .9rem; border: 1px solid var(--border, #E4DCCB); border-radius: var(--radius-sm, 3px); font-size: var(--fs-sm, .8125rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .site-menu summary::-webkit-details-marker { display: none; }
   .site-menu[open] summary { background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); border-color: var(--primary, #8B2500); }
   .site-menu nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: var(--bg-elevated, #fff); border: 1px solid var(--border, #E4DCCB); border-top: 0; box-shadow: 0 12px 24px rgba(61, 28, 2, .12); padding: .35rem 1rem .75rem; display: grid; }
@@ -48,7 +48,7 @@
     .site-more:hover .site-more-panel, .site-more:focus-within .site-more-panel { display: block; }
     .site-more-panel a { display: block; padding: .6rem 1rem; border-bottom: 0; text-transform: none; letter-spacing: 0; font-size: var(--fs-md, .9375rem); }
     .site-more-panel a:hover, .site-more-panel a:focus-visible { background: var(--bg, #FAF9F5); }
-    .site-cta { display: inline-block; padding: .6rem 1.05rem; border-radius: .4rem; background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); text-decoration: none; font-weight: 700; font-size: var(--fs-sm, .8125rem); letter-spacing: .04em; white-space: nowrap; }
+    .site-cta { display: inline-block; padding: .6rem 1.05rem; border-radius: var(--radius-sm, 3px); background: var(--primary, #8B2500); color: var(--bg, #FAF9F5); text-decoration: none; font-weight: 700; font-size: var(--fs-sm, .8125rem); letter-spacing: .04em; white-space: nowrap; }
     .site-menu { display: none; }
   }
   /* Full-bleed ink band from a contained element: the shadow paints outward
@@ -99,11 +99,11 @@
   @media (prefers-reduced-motion: reduce) { .site-nav a, .site-nav a::after { transition: none; } }
   @media print { .skip-link, .site-identity, .site-header, .site-footer { display: none !important; } }
 
-  body { max-width: 62rem; margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
+  body { max-width: min(110rem, 100%); margin: 0 auto; padding: 1.5rem clamp(1.1rem, 2.5vw, 2.25rem) 4rem; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .94rem; }
   th, td { text-align: left; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
   .n { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; text-align: right; width: 4em; padding-right: .8rem; }
-  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: .5rem;
+  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.1rem; border-radius: var(--radius-sm, 3px);
          background: var(--primary, #8B2500); color: var(--bg, #F5E9D4); text-decoration: none; font-weight: 700; }
   code { font-family: var(--mono); font-size: .9em; }
   /* The app stylesheet zeroes paragraph margins and strips list markers,
@@ -111,21 +111,21 @@
      spacing. A plain document page has no such component, so without these it
      renders as one unbroken slab with headings touching the line above and
      bullets that are not bullets. */
-  p { margin: 0 0 .9rem; }
+  p { margin: 0 0 .9rem; max-width: 72ch; }
   h1 { margin: .3rem 0 .6rem; }
   h2 { margin: 2rem 0 .6rem; }
-  ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+  ul { margin: 0 0 .9rem; padding-left: 1.3rem; max-width: 72ch; }
   li { list-style: disc; margin-bottom: .45rem; }
   .lede { font-size: 1.08rem; }
   .back { display: inline-block; margin-bottom: .5rem; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--text-muted); }
 
   .brief-head { display: flex; align-items: center; gap: .75rem; padding-bottom: .8rem;
                 margin-bottom: 1.2rem; border-bottom: 2px solid var(--border); }
   .brief-mark svg { width: 2.4rem; height: 2.4rem; display: block; }
   .brief-word { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; }
-  .brief-tag { font-size: .8rem; opacity: .75; }
-  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; opacity: .8; }
+  .brief-tag { font-size: .8rem; color: var(--text-muted); }
+  .brief-meta { margin-left: auto; text-align: right; font-size: .78rem; color: var(--text-muted); }
   @media (max-width: 30rem) {
     .brief-head { flex-wrap: wrap; }
     .brief-meta { margin-left: 0; text-align: left; width: 100%; }

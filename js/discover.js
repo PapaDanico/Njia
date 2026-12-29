@@ -71,7 +71,7 @@ function renderDiscoverQuestion(el) {
   } else if (q.type === 'text') {
     const val = existingAnswer ? existingAnswer.value : '';
     bodyHtml = `
-      <textarea class="q-input" id="discover-text-input" maxlength="1000" placeholder="${escapeHtml(q.placeholder || '')}">${escapeHtml(val)}</textarea>
+      <textarea class="q-input" id="discover-text-input" maxlength="1000" aria-label="${escapeHtml(q.text)}" placeholder="${escapeHtml(q.placeholder || '')}">${escapeHtml(val)}</textarea>
       <button type="button" class="voice-btn" id="voice-btn" onclick="toggleVoiceInput()">
         ${icon('mic')} <span id="voice-btn-label">Speak your answer</span>
       </button>
@@ -86,7 +86,7 @@ function renderDiscoverQuestion(el) {
       <span class="icon" aria-hidden="true">${q.sectionIcon}</span>
       <span class="caption">${escapeHtml(q.sectionTitle)}</span>
     </div>
-    <h2 class="mb-2">${escapeHtml(q.text)}</h2>
+    <h1 class="mb-2 q-heading">${escapeHtml(q.text)}</h1>
     ${bodyHtml}
     <div class="btn-row mt-3">
       ${idx > 0 ? `<button type="button" class="btn btn-secondary" onclick="goToDiscoverQuestion(${idx - 1})">← Back</button>` : ''}
@@ -99,7 +99,19 @@ function renderDiscoverQuestion(el) {
   }
 }
 
+let discoverAdvanceTimer = null;
+let discoverAdvanceIdx = null;
+
+function stopVoiceInput() {
+  if (voiceActive && voiceRecognition) {
+    try { voiceRecognition.stop(); } catch (_) { /* already stopped */ }
+  }
+  voiceActive = false;
+}
+
 function goToDiscoverQuestion(idx) {
+  if (discoverAdvanceTimer) { clearTimeout(discoverAdvanceTimer); discoverAdvanceTimer = null; discoverAdvanceIdx = null; }
+  stopVoiceInput();
   AppState.questionnaire.currentIndex = Math.max(0, idx);
   saveState();
   renderDiscoverPage();
@@ -112,7 +124,15 @@ function selectDiscoverOption(idx, optionIndex) {
     optionIndex, text: opt.text, scores: opt.scores || {}, tag: opt.tag || null, element: q.element, weight: q.weight || 0
   };
   saveState();
-  setTimeout(() => goToDiscoverQuestion(idx + 1), 180);
+  if (!discoverAdvanceTimer || discoverAdvanceIdx !== idx) {
+    if (discoverAdvanceTimer) clearTimeout(discoverAdvanceTimer);
+    discoverAdvanceIdx = idx;
+    discoverAdvanceTimer = setTimeout(() => {
+      discoverAdvanceTimer = null;
+      discoverAdvanceIdx = null;
+      goToDiscoverQuestion(idx + 1);
+    }, 180);
+  }
   renderDiscoverQuestion(document.getElementById('page-discover'));
 }
 
@@ -566,7 +586,7 @@ function renderDiscoverResults(el) {
   const { ranked, primary, secondary, elementScores, constraints, stability } = AppState.questionnaire.results;
   const primaryC = CLUSTERS[primary];
   const secondaryC = CLUSTERS[secondary];
-  const pointsOf = Object.fromEntries(ranked);
+  const pointsOf = Object.fromEntries(Array.isArray(ranked) ? ranked : []);
 
   const elementLabels = { identity: 'Identity', community: 'Community', horizon: 'Horizon' };
   const elementDescs = {
@@ -710,9 +730,25 @@ function renderDiscoverResults(el) {
 // Single source of truth for "done" OKR count — reused by the report card
 // and the WhatsApp/share summary so they can't drift out of sync with each
 // other or with Track's own definition of done (js/track.js okrStatus).
+// Guarded because track.js loads lazily after Discover on a fresh visit.
 function countDoneOkrs() {
-  return AppState.okrs.filter((o) => okrStatus(o) === 'done').length;
+  const isDone = typeof okrStatus === 'function'
+    ? (o) => okrStatus(o) === 'done'
+    : (o) => Array.isArray(o.keyResults) && o.keyResults.length > 0 && o.keyResults.every((k) => k.done);
+  return AppState.okrs.filter(isDone).length;
 }
+
+// AA-verified dark ink equivalents (>= 6.7:1 on #ffffff) for the white print/preview
+// report card — avoids interpolating raw cluster fill hexes (e.g. Creator #b8631a = 3.93:1).
+const REPORT_CLUSTER_INK = {
+  carer: '#8B2500',
+  creator: '#8B4513',
+  business: '#1F4B2C',
+  tech: '#0D5573',
+  people: '#6D286D',
+  numbers: '#3A4A5C',
+  maker: '#7A3E00'
+};
 
 /* ---------- Shareable report card — one compact layout feeding the PDF
  * export, the on-screen "Preview & Share" modal (screenshot-friendly),
@@ -866,8 +902,8 @@ function renderShareableReportHTML() {
       <p class="report-legend">An exploration aid, not a validated psychological test. It points to directions worth investigating; it does not predict success, rank you or limit what you may choose.</p>
 
       <div class="report-primary" style="border-color:${primaryC.color}">
-        <span class="report-primary-label" style="color:${primaryC.color}">${isTie ? 'Joint top match (a draw)' : 'Primary Match'}</span>
-        <h2 style="color:${primaryC.color}">${primaryC.name}</h2>
+        <span class="report-primary-label" style="color:${REPORT_CLUSTER_INK[primary] || '#8B2500'}">${isTie ? 'Joint top match (a draw)' : 'Primary Match'}</span>
+        <h2 style="color:${REPORT_CLUSTER_INK[primary] || '#8B2500'}">${primaryC.name}</h2>
         <p>${primaryC.description}</p>
         <!-- Measured roles, not primaryC.paths. The report is the sheet a
              learner hands to a parent or a sponsor to argue for fees, so the
@@ -888,7 +924,7 @@ function renderShareableReportHTML() {
 
       ${isTie
         ? `<p class="report-secondary-line"><strong>This was a draw.</strong> ${tiedTop.map((id) => escapeHtml(CLUSTERS[id].name)).join(' and ')} scored identically, so treat them as equally matched — the questionnaire cannot separate them, and the one printed above is not the winner.</p>`
-        : `<p class="report-secondary-line">Also aligned with <strong style="color:${secondaryC.color}">${secondaryC.name}</strong>.</p>`}
+        : `<p class="report-secondary-line">Also aligned with <strong style="color:${REPORT_CLUSTER_INK[secondary] || '#3D1C02'}">${secondaryC.name}</strong>.</p>`}
 
       <div class="report-columns">
         <div class="report-elements">

@@ -15,7 +15,8 @@ const MENTOR_ARCHETYPES = {
   business: ['A small business owner in your area', 'A sales or marketing professional at an SME'],
   tech: ['A junior software developer or IT support technician', 'Someone who completed a bootcamp or ALX-style programme'],
   people: ['An HR officer or project coordinator at a mid-size company', 'A county government administrative officer'],
-  numbers: ['An accountant partway through their KASNEB/CPA path', 'A bank operations or finance officer']
+  numbers: ['An accountant partway through their KASNEB/CPA path', 'A bank operations or finance officer'],
+  maker: ['A licensed electrician, plumber, or certified artisan running their own workshop', 'A mechanical, civil, or building-construction technician at a contractor or county works office']
 };
 
 /* Short noun-phrase role labels for the outreach-message dropdown/template
@@ -28,7 +29,8 @@ const MENTOR_ROLES = {
   business: ['small business owner', 'sales or marketing professional'],
   tech: ['junior software developer', 'IT support technician'],
   people: ['HR officer', 'project coordinator', 'county government officer'],
-  numbers: ['accountant', 'bank operations officer']
+  numbers: ['accountant', 'bank operations officer'],
+  maker: ['certified electrician or artisan', 'mechanical or civil technician', 'workshop supervisor']
 };
 
 function renderConnectPage() {
@@ -36,6 +38,12 @@ function renderConnectPage() {
   if (!el) return;
 
   const cluster = AppState.questionnaire.results?.primary;
+  const archetypes = (cluster && MENTOR_ARCHETYPES[cluster])
+    ? MENTOR_ARCHETYPES[cluster]
+    : MENTOR_ARCHETYPES.tech.concat(MENTOR_ARCHETYPES.carer);
+  const roles = (cluster && MENTOR_ROLES[cluster])
+    ? MENTOR_ROLES[cluster]
+    : [...new Set(Object.values(MENTOR_ROLES).flat())];
 
   el.innerHTML = `
     <div class="module-rail">
@@ -48,7 +56,7 @@ function renderConnectPage() {
       <span class="caption">Who to look for</span>
       <h2 class="mb-1">${cluster ? `Based on your ${resultTie().length ? 'joint ' : ''}${escapeHtml(resultNames())} result` : 'Complete Discover for personalised suggestions'}</h2>
       <ul class="mt-1">
-        ${(cluster ? MENTOR_ARCHETYPES[cluster] : MENTOR_ARCHETYPES.tech.concat(MENTOR_ARCHETYPES.carer)).map((a) => `
+        ${archetypes.map((a) => `
           <li class="text-secondary text-sm mb-1">• ${escapeHtml(a)}</li>
         `).join('')}
       </ul>
@@ -63,10 +71,10 @@ function renderConnectPage() {
       <label class="caption" for="connect-role">Their role</label>
       <select id="connect-role" class="form-control" onchange="updateCustomRole()" style="width:100%;margin:0.4rem 0 0.8rem">
         <option value="">Select a role or type custom</option>
-        ${(cluster ? MENTOR_ROLES[cluster] : [...new Set(Object.values(MENTOR_ROLES).flat())]).map((role) => `<option value="${escapeHtml(role)}">${escapeHtml(role.charAt(0).toUpperCase() + role.slice(1))}</option>`).join('')}
+        ${roles.map((role) => `<option value="${escapeHtml(role)}">${escapeHtml(role.charAt(0).toUpperCase() + role.slice(1))}</option>`).join('')}
         <option value="__custom__">Type a custom role...</option>
       </select>
-      <input type="text" id="connect-role-custom" maxlength="80" class="form-control" placeholder="e.g. community health nurse" style="width:100%;margin:0.4rem 0 0.8rem;display:none" onchange="updateCustomRole()">
+      <input type="text" id="connect-role-custom" maxlength="80" class="form-control" aria-label="Custom role" placeholder="e.g. community health nurse" style="width:100%;margin:0.4rem 0 0.8rem;display:none" onchange="updateCustomRole()">
       <button type="button" class="btn btn-primary" onclick="generateOutreachMessage()">Generate Message</button>
       <div id="outreach-output" class="mt-2"></div>
     </div>
@@ -174,7 +182,7 @@ function generateOutreachMessage() {
   const output = document.getElementById('outreach-output');
   if (output) {
     output.innerHTML = `
-      <textarea class="q-input" readonly style="min-height:140px">${escapeHtml(message)}</textarea>
+      <textarea class="q-input" readonly aria-label="Generated informational interview message" style="min-height:140px">${escapeHtml(message)}</textarea>
       <button type="button" class="btn btn-secondary btn-sm mt-2" onclick="copyOutreachMessage(this)">Copy to Clipboard</button>
     `;
   }

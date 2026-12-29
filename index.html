@@ -354,8 +354,14 @@
       <a href="./methodology/">Methodology</a>
       <a href="./research/sources/">Official sources</a>
       <a href="./open-data/">Open data</a>
+      <a href="./analysis/">County analysis</a>
+      <a href="./insights/">Insights</a>
+      <p class="mobile-menu-label">Support</p>
+      <a href="#" id="mobile-saved-link" onclick="closeMobileMenu();goToSavedCourses();return false">Saved courses</a>
+      <a href="#" onclick="navigateAndCloseMenu('help');return false">Help and glossary</a>
       <a href="./counsellors/">Counsellor kit</a>
-      <a href="#" onclick="closeMobileMenu();openFaqModal();return false">FAQ</a>
+      <a href="#" onclick="closeMobileMenu();openFaqModal();return false">Quick FAQ</a>
+      <a href="#" onclick="closeMobileMenu();openPrivacyModal();return false">Privacy &amp; Clear My Data</a>
       <button type="button" class="btn btn-primary mt-2" id="mobile-menu-cta-btn" onclick="navigateAndCloseMenu('discover')">Start Discovery →</button>
     </nav>
 
@@ -401,7 +407,7 @@
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <div class="modal-overlay" id="modal-overlay">
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-modal="true" tabindex="-1">
       <div class="modal-header">
         <span class="caption">Njia</span>
@@ -491,9 +497,9 @@
         <p class="text-secondary text-sm mb-2"><strong>Who is responsible and what you can ask.</strong> Njia is published by Danico Ventures Ltd. Under Kenya's Data Protection Act 2019 you can ask what we hold, and have anything you typed into a form corrected or deleted &mdash; see the <a href="./privacy/">privacy page</a> for how, and for the free complaint route to the Data Commissioner.</p>
         <p class="text-secondary text-sm mb-2">Switching phones? Export a backup below and import it on the new device — nothing here syncs automatically.</p>
         <div class="btn-row mb-2">
-          <button type="button" class="btn btn-secondary" onclick="exportMyData()">⬇ Export Backup</button>
-          <button type="button" class="btn btn-secondary" onclick="copyBackupText()">⧉ Copy Backup Text</button>
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('import-file-input').click()">⬆ Import Backup</button>
+          <button type="button" class="btn btn-secondary" onclick="exportMyData()"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export Backup</button>
+          <button type="button" class="btn btn-secondary" onclick="copyBackupText()"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg> Copy Backup Text</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('import-file-input').click()"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Import Backup</button>
         </div>
         <p class="text-secondary text-sm mb-2">If the WhatsApp, Facebook or Instagram browser blocks the download, <strong>Copy Backup Text</strong> works everywhere &mdash; paste it into a message to yourself.</p>
         <input type="file" id="import-file-input" accept="application/json" class="hidden" onchange="importMyData(this.files[0])">
@@ -584,7 +590,7 @@
           showToast('That file does not look like a Njia backup.', 'error');
           return;
         }
-        AppState = Object.assign(defaultState(), parsed);
+        AppState = restoreStateFromObject(parsed);
         saveState();
         closeModal();
         showToast('Backup restored.', 'success');
@@ -652,11 +658,11 @@
         <h3 class="mb-2">Partner With Us</h3>
         <p class="text-secondary text-sm mb-2">Institution, funder, NGO, government body, or employer — tell us a bit about what you have in mind. No commitment, just a starting conversation. Submitting sends these details to us — unlike the rest of Njia, this form isn't private, since you're asking us to contact you back.</p>
         <label class="caption" for="partner-org">Organisation name</label>
-        <input type="text" id="partner-org" class="form-control" placeholder="e.g. Equity Group Foundation" style="width:100%;margin:0.4rem 0 0.8rem">
+        <input type="text" id="partner-org" autocomplete="organization" class="form-control" placeholder="e.g. Equity Group Foundation" style="width:100%;margin:0.4rem 0 0.8rem">
         <label class="caption" for="partner-contact">Your name</label>
-        <input type="text" id="partner-contact" class="form-control" placeholder="Your name" style="width:100%;margin:0.4rem 0 0.8rem">
+        <input type="text" id="partner-contact" autocomplete="name" class="form-control" placeholder="Your name" style="width:100%;margin:0.4rem 0 0.8rem">
         <label class="caption" for="partner-email">Email</label>
-        <input type="email" id="partner-email" class="form-control" placeholder="you@organisation.org" style="width:100%;margin:0.4rem 0 0.8rem">
+        <input type="email" id="partner-email" autocomplete="email" class="form-control" placeholder="you@organisation.org" style="width:100%;margin:0.4rem 0 0.8rem">
         <label class="caption" for="partner-type">Type of partnership</label>
         <select id="partner-type" class="form-control" style="width:100%;margin:0.4rem 0 0.8rem">
           <option value="institution">Accredited institution (data sharing)</option>
@@ -668,7 +674,7 @@
         </select>
         <label class="caption" for="partner-message">Message</label>
         <textarea class="q-input mt-1" id="partner-message" placeholder="What did you have in mind?"></textarea>
-        <button type="button" class="btn btn-primary mt-2" onclick="submitPartnerInquiry()">Send Inquiry</button>
+        <button type="button" class="btn btn-primary mt-2" id="partner-submit-btn" onclick="submitPartnerInquiry()">Send Inquiry</button>
       `);
     }
     function submitPartnerInquiry() {
@@ -681,6 +687,8 @@
         showToast('Please fill in organisation, name, email and a short message.', 'error');
         return;
       }
+      const btn = document.getElementById('partner-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       const body = new URLSearchParams({
         'form-name': 'njia-partner-inquiry',
         organisation: org,
@@ -693,9 +701,12 @@
         .then((res) => {
           if (!res.ok) throw new Error('form rejected: ' + res.status);
           showToast('Thanks — we\'ll be in touch.', 'success');
+          closeModal();
         })
-        .catch(() => showToast('Could not send — check your connection and try again.', 'error'));
-      closeModal();
+        .catch(() => {
+          if (btn) { btn.disabled = false; btn.textContent = 'Send Inquiry'; }
+          showToast('Could not send — check your connection and try again.', 'error');
+        });
     }
     function openFaqModal() {
       openModal(`
@@ -719,24 +730,34 @@
       `);
     }
     function openFeedbackModal() {
+      selectedFeedbackRating = null;
       openModal(`
         <h3 class="mb-2">Quick feedback</h3>
         <p class="text-secondary text-sm mb-2">Optional and anonymous — helps improve Njia. No reply, no account needed. Submitting sends your rating and comment to us; it's the only thing that ever leaves your device.</p>
         <div class="btn-row mb-2">
-          <button type="button" class="btn btn-secondary" id="feedback-up" onclick="selectFeedbackRating('up')">👍 Helpful</button>
-          <button type="button" class="btn btn-secondary" id="feedback-down" onclick="selectFeedbackRating('down')">👎 Not helpful</button>
+          <button type="button" class="btn btn-secondary" id="feedback-up" aria-pressed="false" onclick="selectFeedbackRating('up')"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg> Helpful</button>
+          <button type="button" class="btn btn-secondary" id="feedback-down" aria-pressed="false" onclick="selectFeedbackRating('down')"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Not helpful</button>
         </div>
-        <textarea class="q-input" id="feedback-comment" placeholder="Anything specific? (optional)"></textarea>
-        <button type="button" class="btn btn-primary mt-2" onclick="submitFeedback()">Send Feedback</button>
+        <label class="caption" for="feedback-comment">Anything specific? (optional)</label>
+        <textarea class="q-input mt-1" id="feedback-comment" placeholder="What worked or what should we fix?"></textarea>
+        <button type="button" class="btn btn-primary mt-2" id="feedback-submit-btn" onclick="submitFeedback()">Send Feedback</button>
       `);
     }
     let selectedFeedbackRating = null;
     function selectFeedbackRating(rating) {
       selectedFeedbackRating = rating;
-      document.getElementById('feedback-up')?.classList.toggle('btn-primary', rating === 'up');
-      document.getElementById('feedback-up')?.classList.toggle('btn-secondary', rating !== 'up');
-      document.getElementById('feedback-down')?.classList.toggle('btn-primary', rating === 'down');
-      document.getElementById('feedback-down')?.classList.toggle('btn-secondary', rating !== 'down');
+      const up = document.getElementById('feedback-up');
+      const down = document.getElementById('feedback-down');
+      if (up) {
+        up.classList.toggle('btn-primary', rating === 'up');
+        up.classList.toggle('btn-secondary', rating !== 'up');
+        up.setAttribute('aria-pressed', String(rating === 'up'));
+      }
+      if (down) {
+        down.classList.toggle('btn-primary', rating === 'down');
+        down.classList.toggle('btn-secondary', rating !== 'down');
+        down.setAttribute('aria-pressed', String(rating === 'down'));
+      }
     }
     function submitFeedback() {
       const comment = document.getElementById('feedback-comment')?.value.trim() || '';
@@ -744,6 +765,8 @@
         showToast('Pick a rating or add a comment first.', 'error');
         return;
       }
+      const btn = document.getElementById('feedback-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       const body = new URLSearchParams({
         'form-name': 'njia-feedback',
         rating: selectedFeedbackRating || 'none',
@@ -754,10 +777,13 @@
         .then((res) => {
           if (!res.ok) throw new Error('form rejected: ' + res.status);
           showToast('Thanks for the feedback!', 'success');
+          selectedFeedbackRating = null;
+          closeModal();
         })
-        .catch(() => showToast('Could not send feedback — check your connection.', 'error'));
-      selectedFeedbackRating = null;
-      closeModal();
+        .catch(() => {
+          if (btn) { btn.disabled = false; btn.textContent = 'Send Feedback'; }
+          showToast('Could not send feedback — check your connection.', 'error');
+        });
     }
   </script>
 </body>

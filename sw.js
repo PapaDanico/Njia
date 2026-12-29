@@ -7,7 +7,7 @@
  * data — bump CACHE_VERSION on every deploy that changes cached files.
  */
 
-const CACHE_VERSION = 'njia-v369';
+const CACHE_VERSION = 'njia-v370';
 const ICON_ASSETS = [
   './icons/icon-192x192.png', './icons/icon-512x512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
@@ -141,8 +141,13 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => caches.match(event.request).then((cached) => {
         if (cached) return cached;
-        if (event.request.mode === 'navigate') return caches.match('./index.html');
-        return undefined;
+        if (event.request.mode === 'navigate') {
+          const pathname = new URL(event.request.url).pathname;
+          if (pathname === '/' || pathname === '/index.html') {
+            return caches.match('./index.html');
+          }
+        }
+        return Response.error();
       }))
   );
 });

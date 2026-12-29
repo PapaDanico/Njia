@@ -201,6 +201,7 @@ const ACCOMMODATION_ESTIMATE_KES_PER_MONTH = { onCampus: 4000, offCampus: 8000 }
 
 function getEffectiveGrade() {
   const f = AppState.decideFilters;
+  if (f.grade === '') return null;
   if (f.grade) return f.grade;
   const bucket = AppState.questionnaire.results?.constraints?.grade;
   return bucket ? GRADE_BUCKET_DEFAULT[bucket] || null : null;
@@ -415,11 +416,11 @@ function renderDecidePage() {
         <p class="coverage-note">Every figure computed from the dataset this build ships.</p>
       </aside>
     </div>
-    <div class="odyssey-tabs">
-      <button type="button" class="odyssey-tab ${AppState.decideFilters.activeTab === 'courses' ? 'active' : ''}" onclick="setDecideTab('courses')">${icon('grad-cap')}Courses</button>
-      <button type="button" class="odyssey-tab ${AppState.decideFilters.activeTab === 'funding' ? 'active' : ''}" onclick="setDecideTab('funding')">${icon('coins')}Funding</button>
+    <div class="odyssey-tabs" role="tablist" aria-label="Decide sections" onkeydown="handleTablistKeydown(event)">
+      <button type="button" id="decide-tab-courses" class="odyssey-tab ${AppState.decideFilters.activeTab === 'courses' ? 'active' : ''}" role="tab" aria-selected="${AppState.decideFilters.activeTab === 'courses' ? 'true' : 'false'}" tabindex="${AppState.decideFilters.activeTab === 'courses' ? '0' : '-1'}" onclick="setDecideTab('courses')">${icon('grad-cap')}Courses</button>
+      <button type="button" id="decide-tab-funding" class="odyssey-tab ${AppState.decideFilters.activeTab === 'funding' ? 'active' : ''}" role="tab" aria-selected="${AppState.decideFilters.activeTab === 'funding' ? 'true' : 'false'}" tabindex="${AppState.decideFilters.activeTab === 'funding' ? '0' : '-1'}" onclick="setDecideTab('funding')">${icon('coins')}Funding</button>
     </div>
-    <div id="decide-tab-content"></div>
+    <div id="decide-tab-content" role="tabpanel" aria-labelledby="decide-tab-${AppState.decideFilters.activeTab || 'courses'}"></div>
   `;
 
   renderDecideTabContent();
@@ -428,6 +429,20 @@ function renderDecidePage() {
 function setDecideTab(tab) {
   AppState.decideFilters.activeTab = tab;
   saveState();
+  const page = document.getElementById('page-decide');
+  const tabs = page?.querySelectorAll('.odyssey-tabs [role="tab"]');
+  const panel = document.getElementById('decide-tab-content');
+  if (tabs && tabs.length && panel) {
+    tabs.forEach((btn) => {
+      const isSelected = btn.id === `decide-tab-${tab}`;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+    panel.setAttribute('aria-labelledby', `decide-tab-${tab}`);
+    renderDecideTabContent();
+    return;
+  }
   renderDecidePage();
 }
 
@@ -1026,6 +1041,145 @@ function decideFiltersOpen() {
 }
 function rememberDecideFiltersOpen(open) { decideFiltersOpenState = !!open; }
 
+const DECIDE_MODE_LABELS = { any: 'Any Schedule', full_time: 'Full-Time', evening: 'Evening', weekend: 'Weekend', online: 'Online' };
+const DECIDE_OWNERSHIP_LABELS = { public: 'Public only', private: 'Private only' };
+
+function countActiveDecideFilters() {
+  const f = AppState.decideFilters;
+  const ownership = f.ownership || 'all';
+  const grade = getEffectiveGrade();
+  return [f.cluster !== 'all', f.level !== 'all', f.mode !== 'any', ownership !== 'all',
+    f.county !== 'all', f.budgetMax != null, !!grade].filter(Boolean).length;
+}
+
+function renderActiveFilterChipsHtml() {
+  const f = AppState.decideFilters;
+  const ownership = f.ownership || 'all';
+  const grade = getEffectiveGrade();
+  const chips = [];
+  if (f.savedOnly) chips.push({ label: 'Saved only', action: 'toggleDecideSavedOnly()' });
+  if (f.cluster !== 'all' && CLUSTERS[f.cluster]) chips.push({ label: CLUSTERS[f.cluster].short, action: "removeDecideFilter('cluster')" });
+  if (f.level !== 'all') chips.push({ label: LEVEL_LABELS[f.level] || f.level, action: "removeDecideFilter('level')" });
+  if (f.mode !== 'any') chips.push({ label: DECIDE_MODE_LABELS[f.mode] || f.mode, action: "removeDecideFilter('mode')" });
+  if (ownership !== 'all') chips.push({ label: DECIDE_OWNERSHIP_LABELS[ownership] || ownership, action: "removeDecideFilter('ownership')" });
+  if (f.county !== 'all') chips.push({ label: f.county, action: "removeDecideFilter('county')" });
+  if (f.budgetMax != null) chips.push({ label: `Max ${formatKes(f.budgetMax)}`, action: "removeDecideFilter('budgetMax')" });
+  if (grade) chips.push({ label: `Grade ${grade}`, action: "removeDecideFilter('grade')" });
+  if (!chips.length) return '';
+  return `
+    <div class="active-filters-bar" role="region" aria-label="Active filters">
+      ${chips.map((ch) => `<button type="button" class="active-filter-chip" onclick="${ch.action}" aria-label="Remove ${escapeHtml(ch.label)} filter">${escapeHtml(ch.label)} <span aria-hidden="true">×</span></button>`).join('')}
+      <button type="button" class="active-filter-clear" onclick="clearDecideFilters()">Clear all</button>
+    </div>
+  `;
+}
+
+function buildDecideResultsHtml() {
+  const f = AppState.decideFilters;
+  const ownership = f.ownership || 'all';
+  const grade = getEffectiveGrade();
+
+  const matchesCluster = (course) => f.cluster === 'all' || course.cluster === f.cluster;
+  const matchesMode = (course) => f.mode === 'any' || course.mode === f.mode;
+  const matchesLevel = (course) => f.level === 'all' || course.level === f.level;
+  const matchesCounty = (course) => f.county === 'all' || institutionById(course.institution_id)?.county === f.county;
+  const matchesSaved = (course) => !f.savedOnly || AppState.savedCourses.includes(course.id);
+  const matchesOwnership = (course) => ownership === 'all' || institutionById(course.institution_id)?.ownership === ownership;
+
+  const filtered = currentDecideResults();
+  const gradeOpenPct = grade
+    ? Math.round((COURSES.filter((c) => meetsGradeRequirement(grade, c.min_grade)).length / COURSES.length) * 100)
+    : null;
+
+  // Smarter empty state: name whichever filter is actually the blocker.
+  let emptyMessage = 'Try clearing the cluster, level, mode, ownership or county filter.';
+  if (filtered.length === 0 && f.savedOnly) {
+    emptyMessage = AppState.savedCourses.length === 0
+      ? 'You haven\'t saved any courses yet — browse below and tap ☆ Save on ones you like.'
+      : 'None of your saved courses match your other filters — clear a filter to see them.';
+  } else if (filtered.length === 0) {
+    const countyOnlyBlocks = f.county !== 'all'
+      && COURSES.some((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && matchesOwnership(c) && !matchesCounty(c));
+    const clusterOnlyBlocks = f.cluster !== 'all'
+      && COURSES.some((c) => matchesCounty(c) && matchesMode(c) && matchesLevel(c) && matchesOwnership(c) && !matchesCluster(c));
+    const levelOnlyBlocks = f.level !== 'all'
+      && COURSES.some((c) => matchesCluster(c) && matchesMode(c) && matchesCounty(c) && matchesOwnership(c) && !matchesLevel(c));
+    const modeOnlyBlocks = f.mode !== 'any'
+      && COURSES.some((c) => matchesCluster(c) && matchesLevel(c) && matchesCounty(c) && matchesOwnership(c) && !matchesMode(c));
+    const ownershipOnlyBlocks = ownership !== 'all'
+      && COURSES.some((c) => matchesCluster(c) && matchesLevel(c) && matchesCounty(c) && matchesMode(c) && !matchesOwnership(c));
+    const blockers = [countyOnlyBlocks, clusterOnlyBlocks, levelOnlyBlocks, modeOnlyBlocks, ownershipOnlyBlocks].filter(Boolean).length;
+    if (blockers === 1) {
+      if (countyOnlyBlocks) emptyMessage = 'Matching courses exist in other counties — try "All Counties" or a different one.';
+      else if (clusterOnlyBlocks) emptyMessage = 'No courses in this cluster match your other filters — try "All Clusters".';
+      else if (levelOnlyBlocks) emptyMessage = 'No courses at this level match your other filters — try "All Levels".';
+      else if (modeOnlyBlocks) emptyMessage = 'No courses at this learning mode match your other filters — try "Any Schedule".';
+      else if (ownershipOnlyBlocks) emptyMessage = `No ${ownership} courses match your other filters — try "Public & private".`;
+    }
+  }
+
+  const visible = f.visibleCount || DECIDE_PAGE_SIZE;
+  return `
+    ${decideNotesHtml()}
+    ${renderActiveFilterChipsHtml()}
+    <p class="decide-count"><strong class="num">${filtered.length}</strong> of <span class="num">${COURSES.length}</span> places to apply match your filters${gradeOpenPct != null ? ` · your grade opens <strong class="num">${gradeOpenPct}%</strong> of them` : ''}</p>
+    ${/* WHEN A COUNTY LOOKS EMPTY, SAY WHOSE FAULT THAT IS.
+         *
+         * An audit of cluster spread found 28 counties where a learner sees
+         * exactly one kind of work — and in 24 of them that is a single KMTC
+         * campus offering two health courses. A reader in Turkana filtering to
+         * their county gets two nursing results and reasonably concludes there
+         * is nothing for them at home.
+         *
+         * That conclusion is wrong, and Njia was causing it. TVETA registers
+         * public colleges in every county and this very page tells readers
+         * placement runs across 251 of them. Njia lists a fraction. The honest
+         * move is not to pad the catalogue with programme lists nobody has
+         * verified — that is how the Ksh 420,000 placeholder happened — but to
+         * put the limit on screen where the empty result is, and point at the
+         * two registries that hold what Njia does not. */''}
+    ${countyThinnessNotice()}
+    ${filtered.length === 0
+      ? emptyState('search', 'No matching courses', emptyMessage, 'Clear Filters', 'clearDecideFilters()')
+      : `<p class="decide-caveat text-muted text-sm">Cost-of-attendance totals below are illustrative and vary by town — plan against them, don't rely on them. <span class="decide-caveat-grade">*A listed grade is a preliminary screen, not a placement offer. Confirm programme requirements, current cutoffs and availability with KUCCPS or the institution. Funding requires a separate application.</span></p>
+         <div class="results-grid">${filtered.slice(0, visible).map(({ course, match }) => renderCourseCard(course, match)).join('')}</div>
+         ${filtered.length > visible
+           ? `<div class="results-more"><button type="button" class="btn btn-secondary" onclick="showMoreCourses()">Show ${Math.min(DECIDE_PAGE_SIZE, filtered.length - visible)} more · ${filtered.length - visible} remaining</button></div>`
+           : ''}`
+    }
+  `;
+}
+
+function updateDecideResults(syncRailControls = false) {
+  const region = document.getElementById('decide-results-region');
+  if (!region) { renderDecideTabContent(); return; }
+  const f = AppState.decideFilters;
+  const activeCount = countActiveDecideFilters();
+  const countBadge = document.querySelector('[data-filters-count]');
+  if (countBadge) countBadge.textContent = activeCount ? ` (${activeCount} set)` : '';
+  const clearBtn = document.querySelector('[data-clear-rail-btn]');
+  if (clearBtn) clearBtn.hidden = activeCount === 0 && !f.savedOnly;
+  const savedChip = document.querySelector('[data-saved-chip]');
+  if (savedChip) savedChip.classList.toggle('active', !!f.savedOnly);
+  const budgetLabel = document.querySelector('[data-budget-label]');
+  if (budgetLabel) budgetLabel.textContent = f.budgetMax != null ? formatKes(f.budgetMax) : 'No limit';
+  const sortNote = document.querySelector('[data-sort-note]');
+  if (sortNote) sortNote.hidden = !((f.sortBy || 'match') === 'match' && !AppState.questionnaire.results);
+
+  if (syncRailControls) {
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    setVal('decide-cluster-select', f.cluster);
+    setVal('decide-level-select', f.level);
+    setVal('decide-mode-select', f.mode);
+    setVal('decide-ownership-select', f.ownership || 'all');
+    setVal('decide-county-select', f.county);
+    setVal('decide-budget-range', String(f.budgetMax != null ? f.budgetMax : 750000));
+    setVal('decide-grade-select', getEffectiveGrade() || '');
+  }
+
+  region.innerHTML = buildDecideResultsHtml();
+}
+
 function renderCourseMatcher(container) {
   const ownership = AppState.decideFilters.ownership || 'all';
   const clusterOptions = ['all', ...Object.keys(CLUSTERS)];
@@ -1033,7 +1187,7 @@ function renderCourseMatcher(container) {
 
   // Budget only penalises match score (below) rather than hiding a course —
   // a great over-budget course should still be visible as "a stretch", not
-  // disappear. Only cluster/mode/county can actually zero out this list.
+  // disappear. Only cluster/mode/county/ownership/level can actually zero out this list.
   // Derived from the catalogue, not hardcoded. These were once a literal
   // ['all','certificate','diploma','degree'], which meant adding the artisan
   // tier to data/courses.js would have left artisan courses reachable only
@@ -1042,36 +1196,8 @@ function renderCourseMatcher(container) {
   // record now gets an option; LEVEL_ORDER only decides the running order,
   // and a level missing from it still appears, at the end.
   const levelOptions = ['all', ...CATALOGUE_LEVELS];
-
   const modeOptions = ['any', 'full_time', 'evening', 'weekend', 'online'];
-  const modeLabels = { any: 'Any Schedule', full_time: 'Full-Time', evening: 'Evening', weekend: 'Weekend', online: 'Online' };
-
-  const matchesCluster = (course) => AppState.decideFilters.cluster === 'all' || course.cluster === AppState.decideFilters.cluster;
-  const matchesMode = (course) => AppState.decideFilters.mode === 'any' || course.mode === AppState.decideFilters.mode;
-  const matchesLevel = (course) => AppState.decideFilters.level === 'all' || course.level === AppState.decideFilters.level;
-  const matchesCounty = (course) => {
-    if (AppState.decideFilters.county === 'all') return true;
-    return institutionById(course.institution_id)?.county === AppState.decideFilters.county;
-  };
-  const matchesSaved = (course) => !AppState.decideFilters.savedOnly || AppState.savedCourses.includes(course.id);
-  // Public vs private is the single biggest driver of what a course costs,
-  // so it deserves a filter rather than being buried in the institution name.
-  const matchesOwnership = (course) => ownership === 'all'
-    || institutionById(course.institution_id)?.ownership === ownership;
-
-  let filtered = COURSES
-    .filter((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && matchesCounty(c) && matchesSaved(c) && matchesOwnership(c))
-    .map((c) => ({ course: c, match: computeCourseMatch(c) }));
-
-  // Analytical layer: how much of the catalogue this grade actually unlocks.
-  // A concrete answer to "is my grade the thing holding me back?".
-  const gradeOpenPct = grade
-    ? Math.round((COURSES.filter((c) => meetsGradeRequirement(grade, c.min_grade)).length / COURSES.length) * 100)
-    : null;
-
-  const f = AppState.decideFilters;
-  const activeFilterCount = [f.cluster !== 'all', f.level !== 'all', f.mode !== 'any', ownership !== 'all',
-    f.county !== 'all', f.budgetMax != null, !!grade].filter(Boolean).length;
+  const activeFilterCount = countActiveDecideFilters();
 
   const sortOptions = { match: 'Best Match', fees_low: 'Lowest Fees', fees_high: 'Highest Fees', duration: 'Shortest Duration' };
   // Anyone who had 'employment' selected when it was removed still carries it
@@ -1086,56 +1212,28 @@ function renderCourseMatcher(container) {
   // enough: the label qualifies the number while the ordering still presents
   // a ranking the data cannot support. Sorting is a stronger claim than
   // display, so outcomes may be shown (marked est.) and may not rank.
-  const sorters = {
-    match: (a, b) => b.match.score - a.match.score,
-    fees_low: (a, b) => byFee(a.course, b.course, 'asc'),
-    fees_high: (a, b) => byFee(a.course, b.course, 'desc'),
-    duration: (a, b) => (a.course.duration_months ?? Infinity) - (b.course.duration_months ?? Infinity)
-  };
-  filtered.sort(sorters[sortBy] || sorters.match);
-
-  // Smarter empty state: name whichever filter is actually the blocker.
-  let emptyMessage = 'Try clearing the cluster, level, mode or county filter.';
-  if (filtered.length === 0 && AppState.decideFilters.savedOnly) {
-    emptyMessage = AppState.savedCourses.length === 0
-      ? 'You haven\'t saved any courses yet — browse below and tap ☆ Save on ones you like.'
-      : 'None of your saved courses match your other filters — clear a filter to see them.';
-  } else if (filtered.length === 0) {
-    const countyOnlyBlocks = AppState.decideFilters.county !== 'all'
-      && COURSES.some((c) => matchesCluster(c) && matchesMode(c) && matchesLevel(c) && !matchesCounty(c));
-    const clusterOnlyBlocks = AppState.decideFilters.cluster !== 'all'
-      && COURSES.some((c) => matchesCounty(c) && matchesMode(c) && matchesLevel(c) && !matchesCluster(c));
-    const levelOnlyBlocks = AppState.decideFilters.level !== 'all'
-      && COURSES.some((c) => matchesCluster(c) && matchesMode(c) && matchesCounty(c) && !matchesLevel(c));
-    const modeOnlyBlocks = AppState.decideFilters.mode !== 'any'
-      && COURSES.some((c) => matchesCluster(c) && matchesLevel(c) && matchesCounty(c) && !matchesMode(c));
-    const blockers = [countyOnlyBlocks, clusterOnlyBlocks, levelOnlyBlocks, modeOnlyBlocks].filter(Boolean).length;
-    if (blockers === 1) {
-      if (countyOnlyBlocks) emptyMessage = 'Matching courses exist in other counties — try "All Counties" or a different one.';
-      else if (clusterOnlyBlocks) emptyMessage = 'No courses in this cluster match your other filters — try "All Clusters".';
-      else if (levelOnlyBlocks) emptyMessage = 'No courses at this level match your other filters — try "All Levels".';
-      else if (modeOnlyBlocks) emptyMessage = 'No courses at this learning mode match your other filters — try "Any Schedule".';
-    }
-  }
 
   container.innerHTML = `
     <div class="decide-layout">
     <aside class="decide-rail" aria-label="Course filters">
-    <p class="decide-rail-title">Filter the catalogue</p>
+    <div class="decide-rail-head">
+      <p class="decide-rail-title">Filter the catalogue</p>
+      <button type="button" data-clear-rail-btn class="decide-rail-clear" onclick="clearDecideFilters()" ${activeFilterCount === 0 && !AppState.decideFilters.savedOnly ? 'hidden' : ''}>Reset all</button>
+    </div>
     <!-- Rendered unconditionally and hidden when empty, so saving your first
          course toggles an attribute instead of re-rendering the catalogue. -->
-    <div class="filter-row" data-saved-row aria-label="Show saved courses only" ${AppState.savedCourses.length > 0 ? '' : 'hidden'}>
+    <div class="filter-row" data-saved-row ${AppState.savedCourses.length > 0 ? '' : 'hidden'}>
       <button type="button" data-saved-chip class="filter-chip ${AppState.decideFilters.savedOnly ? 'active' : ''}" onclick="toggleDecideSavedOnly()">
         ★ Saved Only (${AppState.savedCourses.length})
       </button>
     </div>
 
-    <div class="filter-toolbar decide-sortbar" aria-label="Sort courses">
+    <div class="filter-toolbar decide-sortbar">
       <label class="caption" for="course-sort-select">Sort</label>
       <select id="course-sort-select" class="form-control" onchange="setDecideSortBy(this.value)">
         ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
       </select>
-      ${sortBy === 'match' && !AppState.questionnaire.results ? `<span class="caption decide-sort-note">Every course starts level until you <a href="./#discover" onclick="navigateTo('discover');return false">finish Discover</a>; for now only your grade, budget and county move the order.</span>` : ''}
+      <span class="caption decide-sort-note" data-sort-note ${sortBy === 'match' && !AppState.questionnaire.results ? '' : 'hidden'}>Every course starts level until you <a href="./#discover" onclick="navigateTo('discover');return false">finish Discover</a>; for now only your grade, budget and county move the order.</span>
       <span class="filter-spacer" data-compare-spacer ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}></span>
       <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${AppState.savedCourses.length >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
     </div>
@@ -1146,26 +1244,26 @@ function renderCourseMatcher(container) {
          how many are set; at rail width (1100px and up) it renders open and
          its summary is hidden, so the desktop rail is unchanged. The open
          state survives re-renders, because every filter change re-renders
-         this tab and closing the panel under the reader's thumb would be a
+         results and closing the panel under the reader's thumb would be a
          trap. */''}
     <details class="decide-filters" ${decideFiltersOpen() ? 'open' : ''} ontoggle="rememberDecideFiltersOpen(this.open)">
-      <summary class="decide-filters-toggle">Filters${activeFilterCount ? ` <span class="decide-filters-count">(${activeFilterCount} set)</span>` : ''}</summary>
-    <div class="filter-toolbar" aria-label="Course filters">
-      <select class="form-control" aria-label="Filter by career cluster" onchange="setDecideClusterFilter(this.value)">
+      <summary class="decide-filters-toggle">Filters<span class="decide-filters-count" data-filters-count>${activeFilterCount ? ` (${activeFilterCount} set)` : ''}</span></summary>
+    <div class="filter-toolbar">
+      <select id="decide-cluster-select" class="form-control" aria-label="Filter by career cluster" onchange="setDecideClusterFilter(this.value)">
         ${clusterOptions.map((c) => `<option value="${c}" ${AppState.decideFilters.cluster === c ? 'selected' : ''}>${c === 'all' ? 'All Clusters' : CLUSTERS[c].short}</option>`).join('')}
       </select>
-      <select class="form-control" aria-label="Filter by qualification level" onchange="setDecideLevelFilter(this.value)">
+      <select id="decide-level-select" class="form-control" aria-label="Filter by qualification level" onchange="setDecideLevelFilter(this.value)">
         ${levelOptions.map((l) => `<option value="${l}" ${AppState.decideFilters.level === l ? 'selected' : ''}>${l === 'all' ? 'All Levels' : escapeHtml(LEVEL_LABELS[l] || l)}</option>`).join('')}
       </select>
-      <select class="form-control" aria-label="Filter by learning mode" onchange="setDecideModeFilter(this.value)">
-        ${modeOptions.map((m) => `<option value="${m}" ${AppState.decideFilters.mode === m ? 'selected' : ''}>${modeLabels[m]}</option>`).join('')}
+      <select id="decide-mode-select" class="form-control" aria-label="Filter by learning mode" onchange="setDecideModeFilter(this.value)">
+        ${modeOptions.map((m) => `<option value="${m}" ${AppState.decideFilters.mode === m ? 'selected' : ''}>${DECIDE_MODE_LABELS[m]}</option>`).join('')}
       </select>
-      <select class="form-control" aria-label="Filter by public or private institution" onchange="setDecideOwnershipFilter(this.value)">
+      <select id="decide-ownership-select" class="form-control" aria-label="Filter by public or private institution" onchange="setDecideOwnershipFilter(this.value)">
         <option value="all" ${ownership === 'all' ? 'selected' : ''}>Public &amp; private</option>
         <option value="public" ${ownership === 'public' ? 'selected' : ''}>Public only</option>
         <option value="private" ${ownership === 'private' ? 'selected' : ''}>Private only</option>
       </select>
-      <select class="form-control" aria-label="Filter by county" onchange="setDecideCountyFilter(this.value)">
+      <select id="decide-county-select" class="form-control" aria-label="Filter by county" onchange="setDecideCountyFilter(this.value)">
         <option value="all" ${AppState.decideFilters.county === 'all' ? 'selected' : ''}>All Counties</option>
         ${COUNTIES.map((county) => `<option value="${county}" ${AppState.decideFilters.county === county ? 'selected' : ''}>${escapeHtml(county)}</option>`).join('')}
       </select>
@@ -1173,15 +1271,15 @@ function renderCourseMatcher(container) {
 
     <div class="card decide-filters-extra">
       <div class="flex justify-between items-center mb-1">
-        <span class="caption">Max budget (2 yrs, Ksh)</span>
-        <span class="text-sm num">${AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit'}</span>
+        <label class="caption" for="decide-budget-range">Max budget (2 yrs, Ksh)</label>
+        <span class="text-sm num" data-budget-label>${AppState.decideFilters.budgetMax != null ? formatKes(AppState.decideFilters.budgetMax) : 'No limit'}</span>
       </div>
-      <input type="range" min="0" max="750000" step="10000" value="${AppState.decideFilters.budgetMax != null ? AppState.decideFilters.budgetMax : 750000}"
+      <input id="decide-budget-range" type="range" min="0" max="750000" step="10000" value="${AppState.decideFilters.budgetMax != null ? AppState.decideFilters.budgetMax : 750000}"
         oninput="setDecideBudgetFilter(this.value)" aria-label="Maximum budget">
       <div class="flex justify-between items-center mb-1 mt-2">
-        <span class="caption">Your grade (for eligibility)</span>
+        <label class="caption" for="decide-grade-select">Your grade (for eligibility)</label>
       </div>
-      <select class="form-control" aria-label="Your grade (for eligibility)" onchange="setDecideGradeFilter(this.value)" style="width:100%">
+      <select id="decide-grade-select" class="form-control" onchange="setDecideGradeFilter(this.value)" style="width:100%">
         <option value="">Not set</option>
         ${GRADE_ORDER.slice().reverse().map((g) => `<option value="${g}" ${grade === g ? 'selected' : ''}>${g}</option>`).join('')}
       </select>
@@ -1190,33 +1288,8 @@ function renderCourseMatcher(container) {
 
     </aside>
 
-    <div class="decide-results">
-      ${decideNotesHtml()}
-      <p class="decide-count"><strong class="num">${filtered.length}</strong> of <span class="num">${COURSES.length}</span> places to apply match your filters${gradeOpenPct != null ? ` · your grade opens <strong class="num">${gradeOpenPct}%</strong> of them` : ''}</p>
-      ${/* WHEN A COUNTY LOOKS EMPTY, SAY WHOSE FAULT THAT IS.
-           *
-           * An audit of cluster spread found 28 counties where a learner sees
-           * exactly one kind of work — and in 24 of them that is a single KMTC
-           * campus offering two health courses. A reader in Turkana filtering to
-           * their county gets two nursing results and reasonably concludes there
-           * is nothing for them at home.
-           *
-           * That conclusion is wrong, and Njia was causing it. TVETA registers
-           * public colleges in every county and this very page tells readers
-           * placement runs across 251 of them. Njia lists a fraction. The honest
-           * move is not to pad the catalogue with programme lists nobody has
-           * verified — that is how the Ksh 420,000 placeholder happened — but to
-           * put the limit on screen where the empty result is, and point at the
-           * two registries that hold what Njia does not. */''}
-      ${countyThinnessNotice()}
-      ${filtered.length === 0
-        ? emptyState('search', 'No matching courses', emptyMessage, 'Clear Filters', 'clearDecideFilters()')
-        : `<p class="decide-caveat text-muted text-sm">Cost-of-attendance totals below are illustrative and vary by town — plan against them, don't rely on them. <span class="decide-caveat-grade">*A listed grade is a preliminary screen, not a placement offer. Confirm programme requirements, current cutoffs and availability with KUCCPS or the institution. Funding requires a separate application.</span></p>
-           <div class="results-grid">${filtered.slice(0, AppState.decideFilters.visibleCount || DECIDE_PAGE_SIZE).map(({ course, match }) => renderCourseCard(course, match)).join('')}</div>
-           ${filtered.length > (AppState.decideFilters.visibleCount || DECIDE_PAGE_SIZE)
-             ? `<div class="results-more"><button type="button" class="btn btn-secondary" onclick="showMoreCourses()">Show ${Math.min(DECIDE_PAGE_SIZE, filtered.length - (AppState.decideFilters.visibleCount || DECIDE_PAGE_SIZE))} more · ${filtered.length - (AppState.decideFilters.visibleCount || DECIDE_PAGE_SIZE)} remaining</button></div>`
-             : ''}`
-      }
+    <div class="decide-results" id="decide-results-region">
+      ${buildDecideResultsHtml()}
     </div>
     </div>
   `;
@@ -1553,62 +1626,75 @@ function setDecideClusterFilter(cluster) {
   AppState.decideFilters.cluster = cluster;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideBudgetFilter(value) {
   AppState.decideFilters.budgetMax = Number(value) >= 750000 ? null : Number(value);
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideOwnershipFilter(value) {
   AppState.decideFilters.ownership = value;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 
 function setDecideGradeFilter(value) {
-  AppState.decideFilters.grade = value || null;
+  AppState.decideFilters.grade = value || '';
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideCountyFilter(county) {
   AppState.decideFilters.county = county;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideLevelFilter(level) {
   AppState.decideFilters.level = level;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideModeFilter(mode) {
   AppState.decideFilters.mode = mode;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function toggleDecideSavedOnly() {
   AppState.decideFilters.savedOnly = !AppState.decideFilters.savedOnly;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
 function setDecideSortBy(sortBy) {
   AppState.decideFilters.sortBy = sortBy;
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults();
 }
-function clearDecideFilters() {
-  AppState.decideFilters = { ...AppState.decideFilters, cluster: 'all', budgetMax: null, mode: 'any', county: 'all', level: 'all', ownership: 'all', savedOnly: false };
+function removeDecideFilter(key) {
+  const defaults = { cluster: 'all', level: 'all', mode: 'any', ownership: 'all', county: 'all', budgetMax: null, grade: '' };
+  if (!(key in defaults)) return;
+  AppState.decideFilters[key] = defaults[key];
   AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
   saveState();
-  renderDecideTabContent();
+  updateDecideResults(true);
+}
+function clearDecideFilters() {
+  AppState.decideFilters = {
+    ...AppState.decideFilters,
+    cluster: 'all', budgetMax: null, mode: 'any', county: 'all',
+    level: 'all', ownership: 'all', savedOnly: false,
+    grade: AppState.questionnaire.results?.constraints?.grade ? '' : null
+  };
+  AppState.decideFilters.visibleCount = DECIDE_PAGE_SIZE;
+  saveState();
+  updateDecideResults(true);
 }
 
 /* Saving used to re-render the whole tab, which on a 73-course catalogue
@@ -1635,7 +1721,8 @@ function toggleSavedCourse(courseId) {
   // If the saved-only filter is on, removing a course must actually drop
   // it from the list — that is a genuine change of contents, so re-render.
   if (AppState.decideFilters.savedOnly && !nowSaved) {
-    renderDecideTabContent();
+    updateDecideResults();
+    updateSavedAffordances(courseId, nowSaved);
     return;
   }
   updateSavedAffordances(courseId, nowSaved);
@@ -1669,6 +1756,8 @@ function startApplicationForCourse(courseId) {
   if (!course) return;
   const exists = AppState.applications.find((a) => a.courseId === courseId);
   if (exists) {
+    AppState.viewFilters.trackActiveTab = 'applications';
+    saveState();
     showToast('You already have an application tracked for this course.', 'info');
     navigateTo('track');
     return;
@@ -1686,6 +1775,7 @@ function startApplicationForCourse(courseId) {
       { id: uid('step'), title: 'Complete first semester', done: false }
     ]
   });
+  AppState.viewFilters.trackActiveTab = 'applications';
   saveState();
   /* The outcome that matters most, and the one a funder will ask for: someone
    * moved from browsing to acting. Placed after the duplicate-application
@@ -1753,7 +1843,7 @@ function openCourseComparison() {
     </div>
     <p class="text-secondary text-sm mb-2">${truncated ? `Showing your first ${courses.length} saved courses — comparisons cap at 4 to stay readable.` : 'Side-by-side comparison of your saved courses.'}</p>
     <p class="comparison-hint">↔ Swipe or scroll sideways to see every course · shaded cells mark the best value in each measurable row</p>
-    <div class="comparison-scroll">
+    <div class="comparison-scroll" tabindex="0" role="region" aria-label="Saved courses comparison">
       <table class="comparison-table">
         <thead>
           <tr>
@@ -1813,12 +1903,19 @@ function renderFundingFinder(container) {
       <h2 class="mb-1">${icon('calendar')} Key Application Windows</h2>
       <p class="text-muted text-sm mb-2">Deadlines vary by funder and change yearly — always confirm the current cycle directly before your window closes.</p>
       <div class="cluster-secondary-list">
-        ${FUNDING_SOURCES.map((f) => `
+        ${(() => {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          return FUNDING_SOURCES.map((f) => {
+            const expired = fundingIsExpired(f, todayIso);
+            const label = f.application_deadline || 'Rolling';
+            return `
           <div class="cluster-row">
             <span>${escapeHtml(f.name)}</span>
-            <span class="text-muted text-sm">${escapeHtml(f.application_deadline || 'Rolling')}</span>
+            <span class="text-muted text-sm">${escapeHtml(label)}${expired ? ` (closed ${escapeHtml(f.valid_until)})` : ''}</span>
           </div>
-        `).join('')}
+        `;
+          }).join('');
+        })()}
       </div>
     </div>
 
@@ -1840,8 +1937,8 @@ function renderFundingFinder(container) {
       <p class="text-muted text-sm">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.source)}</p>
     </details>` : ''}
 
-    <div class="filter-row" aria-label="Filter by funding type">
-      <select class="form-control" onchange="setFundingTypeFilter(this.value)" style="width:100%;max-width:220px">
+    <div class="filter-row">
+      <select class="form-control" aria-label="Filter by funding type" onchange="setFundingTypeFilter(this.value)" style="width:100%;max-width:220px">
         ${FUNDING_TYPES.map((t) => `<option value="${t}" ${activeType === t ? 'selected' : ''}>${t === 'all' ? 'All Funding Types' : t.replace('_', ' ')}</option>`).join('')}
       </select>
     </div>
@@ -1907,7 +2004,7 @@ function renderFundingCard(f, userGrade) {
       <div class="meta-grid">
         <div class="meta-item"><div class="meta-label">Coverage</div><div class="meta-value">${escapeHtml(f.coverage)}</div></div>
         <div class="meta-item"><div class="meta-label">Max Amount</div><div class="meta-value num">${formatKes(f.max_amount_kes)}</div></div>
-        <div class="meta-item"><div class="meta-label">Min Grade</div><div class="meta-value num">${escapeHtml(f.min_grade || 'None')}${!eligible ? ' ⚠️' : gradeUnconfirmed ? ' (set your grade)' : ''}</div></div>
+        <div class="meta-item"><div class="meta-label">Min Grade</div><div class="meta-value num">${escapeHtml(f.min_grade || 'None')}${!eligible ? ` ${icon('alert')} <span class="text-muted">below grade</span>` : gradeUnconfirmed ? ' (set your grade)' : ''}</div></div>
         <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-value">${escapeHtml(f.application_deadline || 'Rolling')}</div></div>
       </div>
       <p class="text-muted text-sm mb-1"><strong>Requirements:</strong> ${f.requirements.map(escapeHtml).join(', ')}</p>

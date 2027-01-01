@@ -94,8 +94,16 @@
   }
   .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border, #E4DCCB); border-radius: var(--radius-xs, 2px); background: var(--bg-elevated, #fff); }
   .table-wrapper:focus-visible { outline: 2px solid var(--primary, #8B2500); outline-offset: 2px; }
+  .svg-plate { margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border, #E4DCCB); border-top: 3px solid var(--primary, #8B2500); background: var(--bg-elevated, #fff); }
+  .svg-plate-kicker { margin: 0 0 .2rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark, #6E1D00); }
+  .svg-plate-title { margin: 0 0 .75rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #3D1C02); }
+  .svg-plate svg { width: 100%; max-width: 680px; height: auto; display: block; }
+  .svg-plate a:focus-visible rect { stroke: var(--primary, #8B2500); stroke-width: 3; }
+  .svg-plate-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin: .85rem 0 0; font-size: var(--fs-xs, .75rem); color: var(--text-secondary, #5C3410); }
+  .svg-plate-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(61,28,2,.25); border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { .site-nav a, .site-nav a::after { transition: none; } }
   @media print { .skip-link, .site-identity, .site-header, .site-footer { display: none !important; } }
+  @media print { .svg-plate { break-inside: avoid; } }
 
   /* Deliberately minimal and self-contained. These pages reuse the app's
      stylesheet for colour and type, but none of its layout JavaScript, so
@@ -421,6 +429,16 @@
 <section>
 <h2 id="ladder">The ladder in Njia's catalogue</h2>
 <p>Qualifications in Kenya sit on a ladder. The Kenya National Qualifications Framework has ten levels, from basic education at Level 1 to the doctorate at Level 10, aligned to the East African Community framework and regulated by the Kenya National Qualifications Authority under the KNQF Act (<a href="https://www.knqa.go.ke/?p=549">KNQA</a>). Technical and vocational colleges are described as awarding qualifications at roughly Levels 3 to 6. Njia does not publish a level-by-level table because the descriptor table could not be read from here; the KNQA classification standard has it.</p>
+<figure class="svg-plate">
+<p class="svg-plate-kicker">Figure 1 · Kenya National Qualifications Framework (KNQF)</p>
+<p class="svg-plate-title">Every KCSE grade enters an accredited Kenyan rung with a legal upward bridge</p>
+<svg viewBox="0 0 620 364" role="img" aria-label="Kenya National Qualifications Framework vertical progression ladder from Artisan to Degree with live Njia catalogue counts">
+  <path d="M44 334 L44 36" stroke="var(--primary, #8B2500)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <path d="M35 48 L44 30 L53 48" fill="none" stroke="var(--primary, #8B2500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="190" fill="currentColor" font-size="12" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 18 190)" text-anchor="middle">UPWARD KNQF BRIDGE</text>
+  <rect x="240" y="24" width="364" height="68" rx="3" fill="#8B2500" stroke="#3D1C02" stroke-opacity="0.28" stroke-width="1"/><text x="254" y="51" fill="#FAF9F5" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">KNQF 7 · DEGREE (C+ &amp; above) — 818 places</text><text x="254" y="73" fill="#FAF9F5" font-size="12" font-family="system-ui,sans-serif">4–6 yrs · CUE · KUCCPS + HEF SCFM Bands 1–5</text><rect x="185" y="108" width="419" height="68" rx="3" fill="#3D1C02" stroke="#3D1C02" stroke-opacity="0.28" stroke-width="1"/><text x="199" y="135" fill="#FAF9F5" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">KNQF 6 · DIPLOMA &amp; KMTC (C- / C) — 369 places</text><text x="199" y="157" fill="#FAF9F5" font-size="12" font-family="system-ui,sans-serif">2–3 yrs · TVETA / KMTC / TTC · Credit bridge to Degree</text><rect x="130" y="192" width="474" height="68" rx="3" fill="#2D5A1B" stroke="#3D1C02" stroke-opacity="0.28" stroke-width="1"/><text x="144" y="219" fill="#FAF9F5" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">KNQF 5 · CRAFT CERTIFICATE (D plain) — 235 places</text><text x="144" y="241" fill="#FAF9F5" font-size="12" font-family="system-ui,sans-serif">1–2 yrs · Public TVCs &amp; KMTC · Bridges to Diploma</text><rect x="76" y="276" width="528" height="68" rx="3" fill="#F4EEE2" stroke="#3D1C02" stroke-opacity="0.28" stroke-width="1"/><text x="90" y="303" fill="#3D1C02" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">KNQF 3–4 · ARTISAN &amp; NITA (E / D- / KJSEA) — 169 places</text><text x="90" y="325" fill="#3D1C02" font-size="12" font-family="system-ui,sans-serif">6–12 mo · Continuous KUCCPS TVET + County VTCs + HELB</text>
+</svg>
+</figure>
 <figure class="exhibit" style="margin-inline:0">
 <p class="exhibit-label">Exhibit 1</p>
 <p class="exhibit-title">1,598 places across 5 levels, 176 of them open to an E</p>

@@ -95,8 +95,16 @@
   }
   .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border, #E4DCCB); border-radius: var(--radius-xs, 2px); background: var(--bg-elevated, #fff); }
   .table-wrapper:focus-visible { outline: 2px solid var(--primary, #8B2500); outline-offset: 2px; }
+  .svg-plate { margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border, #E4DCCB); border-top: 3px solid var(--primary, #8B2500); background: var(--bg-elevated, #fff); }
+  .svg-plate-kicker { margin: 0 0 .2rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark, #6E1D00); }
+  .svg-plate-title { margin: 0 0 .75rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #3D1C02); }
+  .svg-plate svg { width: 100%; max-width: 680px; height: auto; display: block; }
+  .svg-plate a:focus-visible rect { stroke: var(--primary, #8B2500); stroke-width: 3; }
+  .svg-plate-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin: .85rem 0 0; font-size: var(--fs-xs, .75rem); color: var(--text-secondary, #5C3410); }
+  .svg-plate-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(61,28,2,.25); border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { .site-nav a, .site-nav a::after { transition: none; } }
   @media print { .skip-link, .site-identity, .site-header, .site-footer { display: none !important; } }
+  @media print { .svg-plate { break-inside: avoid; } }
 
   /* Deliberately minimal and self-contained. These pages reuse the app's
      stylesheet for colour and type, but none of its layout JavaScript, so

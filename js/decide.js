@@ -1268,6 +1268,7 @@ function renderCourseMatcher(container) {
       <select id="course-sort-select" class="form-control" onchange="setDecideSortBy(this.value)">
         ${Object.entries(sortOptions).map(([key, label]) => `<option value="${key}" ${sortBy === key ? 'selected' : ''}>${label}</option>`).join('')}
       </select>
+      <button type="button" class="btn btn-secondary btn-sm decide-sheet-trigger" onclick="openDecideFilterSheet()">${icon('search')} Filter Sheet${activeFilterCount ? ` (${activeFilterCount})` : ''}</button>
       <span class="caption decide-sort-note" data-sort-note ${sortBy === 'match' && !AppState.questionnaire.results ? '' : 'hidden'}>Every course starts level until you <a href="./#discover" onclick="navigateTo('discover');return false">finish Discover</a>; for now only your grade, budget and county move the order.</span>
       <span class="filter-spacer" data-compare-spacer ${savedCount >= 2 ? '' : 'hidden'}></span>
       <button type="button" data-compare-btn class="btn btn-ghost btn-sm" style="width:auto" onclick="openCourseComparison()" ${savedCount >= 2 ? '' : 'hidden'}>${icon('scale')} Compare Saved</button>
@@ -1405,6 +1406,90 @@ function showMoreCourses() {
   }
 }
 
+function openDecideFilterSheet() {
+  let sheet = document.getElementById('decide-filter-sheet');
+  if (!sheet) {
+    sheet = document.createElement('dialog');
+    sheet.id = 'decide-filter-sheet';
+    sheet.className = 'njia-sheet';
+    sheet.setAttribute('closedby', 'any');
+    sheet.setAttribute('aria-labelledby', 'decide-sheet-title');
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let downOut = false;
+      const outside = (e) => {
+        const r = sheet.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      sheet.addEventListener('pointerdown', (e) => { downOut = outside(e); });
+      sheet.addEventListener('pointerup', (e) => { if (downOut && outside(e)) sheet.close(); });
+    }
+    document.body.appendChild(sheet);
+  }
+  const f = AppState.decideFilters;
+  const grade = getEffectiveGrade() || '';
+  const levelOptions = ['all', ...CATALOGUE_LEVELS];
+  sheet.innerHTML = `
+    <div class="njia-sheet-head">
+      <h2 id="decide-sheet-title">Filter Courses</h2>
+      <button type="button" class="btn btn-ghost btn-sm" style="width:auto" onclick="document.getElementById('decide-filter-sheet')?.close()" aria-label="Close filters">✕ Close</button>
+    </div>
+    <form class="njia-sheet-body" onsubmit="applyDecideFilterSheet(event)">
+      <div class="hero-finder-field">
+        <label for="sheet-grade">KCSE Grade</label>
+        <select id="sheet-grade" class="form-control">
+          <option value="">Not set</option>
+          ${GRADE_ORDER.slice().reverse().map((g) => `<option value="${g}" ${grade === g ? 'selected' : ''}>${g}</option>`).join('')}
+        </select>
+      </div>
+      <div class="hero-finder-field">
+        <label for="sheet-county">County</label>
+        <select id="sheet-county" class="form-control">
+          <option value="all" ${f.county === 'all' ? 'selected' : ''}>All Counties</option>
+          ${COUNTIES.map((c) => `<option value="${escapeHtml(c)}" ${f.county === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="hero-finder-field">
+        <label for="sheet-level">Qualification Level</label>
+        <select id="sheet-level" class="form-control">
+          ${levelOptions.map((l) => `<option value="${l}" ${f.level === l ? 'selected' : ''}>${l === 'all' ? 'All Levels' : escapeHtml(LEVEL_LABELS[l] || l)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="hero-finder-field">
+        <label for="sheet-ownership">Institution Ownership</label>
+        <select id="sheet-ownership" class="form-control">
+          <option value="all" ${(f.ownership || 'all') === 'all' ? 'selected' : ''}>Public &amp; private</option>
+          <option value="public" ${f.ownership === 'public' ? 'selected' : ''}>Public only</option>
+          <option value="private" ${f.ownership === 'private' ? 'selected' : ''}>Private only</option>
+        </select>
+      </div>
+      <label class="compare-pick-item">
+        <input type="checkbox" id="sheet-eligible" ${f.eligibleOnly ? 'checked' : ''}>
+        <span>Show only courses my KCSE grade qualifies for</span>
+      </label>
+      <div class="njia-sheet-foot" style="margin:0 -16px -16px">
+        <button type="button" class="btn btn-secondary btn-sm" style="width:auto" onclick="clearDecideFilters();document.getElementById('decide-filter-sheet')?.close()">Reset</button>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:auto">Apply Filters</button>
+      </div>
+    </form>
+  `;
+  if (typeof sheet.showModal === 'function') sheet.showModal();
+  else sheet.setAttribute('open', '');
+}
+
+function applyDecideFilterSheet(event) {
+  event.preventDefault();
+  const g = document.getElementById('sheet-grade')?.value || '';
+  AppState.decideFilters.grade = g || null;
+  AppState.decideFilters.county = document.getElementById('sheet-county')?.value || 'all';
+  AppState.decideFilters.level = document.getElementById('sheet-level')?.value || 'all';
+  AppState.decideFilters.ownership = document.getElementById('sheet-ownership')?.value || 'all';
+  AppState.decideFilters.eligibleOnly = Boolean(g && document.getElementById('sheet-eligible')?.checked);
+  AppState.decideFilters.visibleCount = null;
+  saveState();
+  document.getElementById('decide-filter-sheet')?.close();
+  updateDecideResults(true);
+}
+
 function renderCourseCard(course, match) {
   const inst = institutionById(course.institution_id);
   const saved = AppState.savedCourses.includes(course.id);
@@ -1443,7 +1528,7 @@ function renderCourseCard(course, match) {
     || (regSt.kind === 'licence' && regSt.licence && regSt.licence.expires < (typeof NJIA_TODAY === 'string' ? NJIA_TODAY : new Date().toISOString().slice(0, 10))));
 
   return `
-    <div class="card course-card">
+    <div class="card course-card" data-level="${escapeHtml(course.level)}">
       <div class="course-card-badges">
         ${/* No percentage before Discover: with no answers the score is a
              default, and a number on a card reads as a measurement. */ ''}

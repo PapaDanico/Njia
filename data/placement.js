@@ -138,17 +138,17 @@ const PLACEMENT_CALENDAR = [
     verified: '2026-09-18' },
   { name: 'TVET placement (continuous)', opens: '2026-05-01', closes: '2027-12-31', continuous: true,
     note: 'TVET admission runs continuously across January, May and September intakes rather than through one annual degree window. This is the door that stays open longest.',
-    source: 'KUCCPS placement guidance and continuous public-TVET intake rules, re-checked 29 December 2026. The 31 December 2027 bound marks the continuous calendar horizon rather than a published closing date.',
-    verified: '2026-12-29' }
+    source: 'KUCCPS placement guidance and continuous public-TVET intake rules, re-checked 1 January 2027. The 31 December 2027 bound marks the continuous calendar horizon rather than a published closing date.',
+    verified: '2027-01-01' }
 ];
 
 /* The next cycle's dates, searched for and not yet published. A dated record of
  * the search, so the calendar running short reads as "re-checked, nothing
  * announced" rather than as nobody having looked. It expires after 30 days. */
 const PLACEMENT_NEXT_CYCLE_CHECK = {
-  checked: '2026-12-29',
-  finding: 'Re-searched 29 December 2026: no 2027 KUCCPS main placement, KMTC March 2027 or HEF 2027/28 first-time window dates are published yet. The Tertiary Education, Placement and Funding Act 2026 (establishing TEFA) was signed into law on 9 December 2026; a 21 December 2026 transition notice confirmed continuing HELB/UF students retain their existing awards and opened walk-in transition support at 27 Huduma Centres, while portal.hef.co.ke remains active pending Kenya Gazette commencement regulations. KCSE 2026 results remain targeted for January 2027. Re-check in early January 2027.',
-  source: 'kuccps.net, portal.hef.co.ke, kmtc.ac.ke and Kenyan press transition notices re-checked 29 December 2026; TEFA Act assent (9 December 2026) and HELB/UF continuing-student and 27 Huduma Centres notice (21 December 2026) cross-reported across Kenyan national media; KCSE 2026 January target reported 20 November 2026',
+  checked: '2027-01-01',
+  finding: 'Re-searched 1 January 2027: no 2027 KUCCPS main placement, KMTC March 2027 or HEF 2027/28 first-time window dates are open yet. On 30 December 2026 KMTC issued a public notice confirming applications for the March 2027 intake have not opened and warning applicants against fake notices (check www.kmtc.ac.ke). The Tertiary Education, Placement and Funding Act 2026 (TEFA) was signed into law on 9 December 2026; continuing HELB/UF awards remain active via portal.hef.co.ke pending Kenya Gazette commencement regulations, with walk-in support at 27 Huduma Centres. KCSE 2026 results remain targeted for January 2027.',
+  source: 'kuccps.ac.ke, portal.hef.co.ke, kmtc.ac.ke and Education News (30 December 2026 KMTC March 2027 notice) re-checked 1 January 2027; TEFA Act assent (9 December 2026) and HELB/UF 27 Huduma Centres notice (21 December 2026); KCSE 2026 January 2027 target reported 20 November 2026',
 };
 
 if (typeof module !== 'undefined' && module.exports) {

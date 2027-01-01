@@ -27,7 +27,7 @@
  *   data/courses.js, so they cannot go stale against the catalogue.
  */
 
-const CHECKED = '2026-12-12';
+const CHECKED = '2027-01-01';
 const f = (o) => Object.assign({ checked: CHECKED, corroborated_by: null, year: null, last_year: false }, o);
 
 const KNEC_SPEECH = {
@@ -83,7 +83,7 @@ const AFTER_KCSE = {
   facts: [
     /* ---- Results ---- */
     f({ id: 'results_2026_due', year: 2027,
-      text: 'The Cabinet Secretary for Education said on 20 November 2026 that the 2026 KCSE results are targeted for January 2027. No release day had been announced when this page was checked on 12 December 2026.',
+      text: 'The Cabinet Secretary for Education said on 20 November 2026 that the 2026 KCSE results are targeted for January 2027. No release day had been announced when this page was checked on 1 January 2027.',
       source_name: 'Report of the Cabinet Secretary’s statement at the close of the 2026 KCSE examinations (20 November 2026)',
       source_url: 'https://allafrica.com/stories/202611200414.html',
       publisher: 'AllAfrica (Capital FM)', read: 'summary',

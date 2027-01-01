@@ -14,11 +14,11 @@ const LANDING_STATS = {
   "distinctProgrammes": 818,
   "institutions": 258,
   "counties": 47,
-  "published": 13,
-  "derived": 442,
+  "published": 19,
+  "derived": 457,
   "withNote": 1598,
-  "feeAbsent": 1105,
-  "feeAbsentStated": 1105,
+  "feeAbsent": 1094,
+  "feeAbsentStated": 1094,
   "sectorRoutes": {
     "aviation": 22,
     "maritime": 11,
@@ -115,6 +115,14 @@ const LANDING_STATS = {
     {
       "name": "NCPWD Education Assistance (National Council for Persons with Disabilities)",
       "application_deadline": "Applications are received through NCPWD offices — confirm the current cycle with your county NCPWD office"
+    },
+    {
+      "name": "Ashinaga Africa Initiative",
+      "application_deadline": "Partner high-school nomination only in Kenya (no open individual portal since August 2024 — check ashinaga.org)"
+    },
+    {
+      "name": "Chevening Scholarship (UK Government)",
+      "application_deadline": "Annual cycle — check chevening.org for current opening and closing dates"
     },
     {
       "name": "National Youth Service (NYS) — free technical and vocational training",

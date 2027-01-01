@@ -98,6 +98,8 @@
   .svg-plate-kicker { margin: 0 0 .2rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark, #6E1D00); }
   .svg-plate-title { margin: 0 0 .75rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #3D1C02); }
   .svg-plate svg { width: 100%; max-width: 680px; height: auto; display: block; }
+  .svg-plate a rect { transition: opacity .15s ease, stroke-width .15s ease; cursor: pointer; }
+  .svg-plate a:hover rect { opacity: .88; stroke-opacity: .65; stroke-width: 1.75; }
   .svg-plate a:focus-visible rect { stroke: var(--primary, #8B2500); stroke-width: 3; }
   .svg-plate-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin: .85rem 0 0; font-size: var(--fs-xs, .75rem); color: var(--text-secondary, #5C3410); }
   .svg-plate-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(61,28,2,.25); border-radius: 2px; }
@@ -416,8 +418,8 @@
 <thead><tr><th scope="col">Role</th><th scope="col" class="num">Courses</th><th scope="col">Levels</th><th scope="col" class="num">Open to an E</th></tr></thead>
 <tbody>
 <tr><th scope="row">Registered Nurse</th><td class="num">96</td><td>Diploma, Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Community Health Nurse</th><td class="num">73</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Public Health Assistant</th><td class="num">73</td><td>Certificate, Diploma, Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Community Health Nurse</th><td class="num">72</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Community Health Assistant</th><td class="num">68</td><td>Certificate</td><td class="num">0</td></tr>
 <tr><th scope="row">Private School Teacher</th><td class="num">68</td><td>Diploma</td><td class="num">0</td></tr>
 <tr><th scope="row">Ward Nurse</th><td class="num">63</td><td>Diploma</td><td class="num">0</td></tr>
@@ -426,7 +428,7 @@
 <tr><th scope="row">Primary School Teacher</th><td class="num">35</td><td>Diploma</td><td class="num">0</td></tr>
 <tr><th scope="row">Early Childhood Teacher</th><td class="num">34</td><td>Diploma</td><td class="num">0</td></tr>
 <tr><th scope="row">Pre-Primary Educator</th><td class="num">34</td><td>Diploma</td><td class="num">0</td></tr>
-<tr><th scope="row">Emergency Medical Technician</th><td class="num">22</td><td>Certificate</td><td class="num">0</td></tr>
+<tr><th scope="row">Public Health Officer</th><td class="num">23</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 </tbody>
 </table>
 </div>
@@ -467,14 +469,14 @@
 <tbody>
 <tr><th scope="row">Accountant</th><td class="num">40</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Business Administrator</th><td class="num">31</td><td>Diploma, Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Business Analyst</th><td class="num">15</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Finance Officer</th><td class="num">15</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Marketing Officer</th><td class="num">15</td><td>Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Business Analyst</th><td class="num">14</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Operations Officer</th><td class="num">13</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Procurement Assistant</th><td class="num">12</td><td>Certificate, Diploma</td><td class="num">0</td></tr>
 <tr><th scope="row">Hotel Manager</th><td class="num">11</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Logistics Officer</th><td class="num">11</td><td>Diploma, Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Operations Manager</th><td class="num">10</td><td>Diploma, Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Operations Manager</th><td class="num">11</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Procurement Officer</th><td class="num">10</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Supply Chain Analyst</th><td class="num">10</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 </tbody>
@@ -490,17 +492,17 @@
 <caption>Roles that the most The Tech Navigator courses lead to</caption>
 <thead><tr><th scope="col">Role</th><th scope="col" class="num">Courses</th><th scope="col">Levels</th><th scope="col" class="num">Open to an E</th></tr></thead>
 <tbody>
-<tr><th scope="row">Systems Analyst</th><td class="num">36</td><td>Diploma, Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Software Developer</th><td class="num">34</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Software Developer</th><td class="num">38</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Systems Analyst</th><td class="num">37</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">ICT Technician</th><td class="num">25</td><td>Certificate, Diploma</td><td class="num">0</td></tr>
+<tr><th scope="row">Systems Administrator</th><td class="num">20</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">IT Officer</th><td class="num">19</td><td>Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Systems Administrator</th><td class="num">19</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">IT Support Specialist</th><td class="num">15</td><td>Diploma, Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">IT Support Assistant</th><td class="num">13</td><td>Artisan, Certificate, Diploma</td><td class="num">2</td></tr>
 <tr><th scope="row">IT Support Technician</th><td class="num">13</td><td>Certificate, Diploma</td><td class="num">0</td></tr>
 <tr><th scope="row">Network Technician</th><td class="num">13</td><td>Certificate, Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Software Engineer</th><td class="num">13</td><td>Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">IT Support Assistant</th><td class="num">12</td><td>Artisan, Certificate, Diploma</td><td class="num">2</td></tr>
-<tr><th scope="row">Computer Operator</th><td class="num">11</td><td>Artisan, Certificate</td><td class="num">4</td></tr>
+<tr><th scope="row">Computer Operator</th><td class="num">12</td><td>Artisan, Certificate</td><td class="num">4</td></tr>
 <tr><th scope="row">Business Systems Analyst</th><td class="num">9</td><td>Degree</td><td class="num">0</td></tr>
 </tbody>
 </table>
@@ -515,7 +517,7 @@
 <caption>Roles that the most The People Leader courses lead to</caption>
 <thead><tr><th scope="col">Role</th><th scope="col" class="num">Courses</th><th scope="col">Levels</th><th scope="col" class="num">Open to an E</th></tr></thead>
 <tbody>
-<tr><th scope="row">Secondary School Teacher</th><td class="num">43</td><td>Diploma, Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Secondary School Teacher</th><td class="num">44</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Community Development Officer</th><td class="num">20</td><td>Diploma, Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">HR Assistant</th><td class="num">19</td><td>Certificate, Diploma</td><td class="num">1</td></tr>
 <tr><th scope="row">Community Health Officer</th><td class="num">13</td><td>Diploma</td><td class="num">0</td></tr>
@@ -540,18 +542,18 @@
 <caption>Roles that the most The Numbers Professional courses lead to</caption>
 <thead><tr><th scope="col">Role</th><th scope="col" class="num">Courses</th><th scope="col">Levels</th><th scope="col" class="num">Open to an E</th></tr></thead>
 <tbody>
-<tr><th scope="row">Economist</th><td class="num">22</td><td>Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Data Analyst</th><td class="num">19</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Economist</th><td class="num">23</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Data Analyst</th><td class="num">20</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Health Information Officer</th><td class="num">17</td><td>Certificate</td><td class="num">0</td></tr>
 <tr><th scope="row">Health Records Clerk</th><td class="num">17</td><td>Certificate</td><td class="num">0</td></tr>
 <tr><th scope="row">Medical Coding Assistant</th><td class="num">17</td><td>Certificate</td><td class="num">0</td></tr>
-<tr><th scope="row">Statistician</th><td class="num">16</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Statistician</th><td class="num">17</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Accounts Clerk</th><td class="num">15</td><td>Certificate, Diploma</td><td class="num">0</td></tr>
+<tr><th scope="row">Actuarial Analyst</th><td class="num">13</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Health Records Officer</th><td class="num">13</td><td>Certificate, Diploma, Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Actuarial Analyst</th><td class="num">12</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Policy Analyst</th><td class="num">13</td><td>Degree</td><td class="num">0</td></tr>
 <tr><th scope="row">Environmental Officer</th><td class="num">12</td><td>Diploma, Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Policy Analyst</th><td class="num">12</td><td>Degree</td><td class="num">0</td></tr>
-<tr><th scope="row">Risk Analyst</th><td class="num">11</td><td>Degree</td><td class="num">0</td></tr>
+<tr><th scope="row">Risk Analyst</th><td class="num">12</td><td>Degree</td><td class="num">0</td></tr>
 </tbody>
 </table>
 </div>

@@ -296,6 +296,7 @@ function decideNotesHtml() {
 
   return `
       <div class="decide-notes">
+        <div class="decide-notices-row">
         <div class="data-disclaimer">
           ${icon('alert')}
           <!-- This sentence used to end "no figure marked est. has been
@@ -356,6 +357,7 @@ function decideNotesHtml() {
           <span aria-hidden="true">↗</span>
           <span><strong>If you left school years ago, the door did not close.</strong> TVET placement takes <strong>any KCSE grade, A to E</strong>, from anyone who sat the exam <strong>from 2000 onward</strong> — not just this year's candidates. Intake runs continuously rather than in one annual window, across 251 public colleges, and you may hold up to 4 TVET choices alongside 6 degree choices in the same cycle. <span class="text-muted">KUCCPS 2026 placement cycle.</span></span>
         </div>
+        </div>
         ${/* ONLINE LEARNING, PLACED WHERE THE COMPARISON HAPPENS.
              A reader weighing a Ksh 67,189 diploma against "I could just learn
              it free on Coursera" is making a real comparison and deserves the
@@ -363,6 +365,7 @@ function decideNotesHtml() {
              and the free programme with the best brand says outright it will
              not get you a job. Put anywhere else this reads as a tip; here it
              reads as the caveat it is. */''}
+        <div class="decide-context-grid">
         ${typeof ONLINE_LEARNING !== 'undefined' ? `
         <details class="inline-detail mt-1">
           <summary>Could I just learn this free online instead? — Coursera, edX, Google, ALX</summary>
@@ -388,6 +391,7 @@ function decideNotesHtml() {
           <p class="text-sm mb-1"><strong>What to do instead.</strong> ${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.whatToDoInstead)}</p>
           <p class="text-muted text-sm">${escapeHtml(RESTRICTED_ENTRY_INSTITUTIONS.source)}</p>
         </details>` : ''}
+        </div>
       </div>
   `;
 }
@@ -1248,7 +1252,7 @@ function renderCourseMatcher(container) {
     </div>
     <div class="decide-search-wrap mb-1">
       <label class="sr-only" for="decide-search-input">Search courses, colleges, or counties</label>
-      <input type="search" id="decide-search-input" class="form-control" placeholder="Search course, college, or town…" value="${escapeHtml(AppState.decideFilters.query || '')}" oninput="setDecideQueryFilter(this.value)" style="width:100%">
+      <input type="search" id="decide-search-input" class="form-control" placeholder="Search courses, colleges…" value="${escapeHtml(AppState.decideFilters.query || '')}" oninput="setDecideQueryFilter(this.value)" style="width:100%">
     </div>
     <!-- Rendered unconditionally and hidden when empty, so saving your first
          course toggles an attribute instead of re-rendering the catalogue. -->

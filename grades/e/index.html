@@ -99,6 +99,8 @@
   .svg-plate-kicker { margin: 0 0 .2rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark, #6E1D00); }
   .svg-plate-title { margin: 0 0 .75rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #3D1C02); }
   .svg-plate svg { width: 100%; max-width: 680px; height: auto; display: block; }
+  .svg-plate a rect { transition: opacity .15s ease, stroke-width .15s ease; cursor: pointer; }
+  .svg-plate a:hover rect { opacity: .88; stroke-opacity: .65; stroke-width: 1.75; }
   .svg-plate a:focus-visible rect { stroke: var(--primary, #8B2500); stroke-width: 3; }
   .svg-plate-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin: .85rem 0 0; font-size: var(--fs-xs, .75rem); color: var(--text-secondary, #5C3410); }
   .svg-plate-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(61,28,2,.25); border-radius: 2px; }

@@ -1462,6 +1462,10 @@ function pathwaysPage() {
   const body = `
 <p class="lede">Two school routes are running side by side in Kenya at the moment, and they lead to the same places: artisan and craft training, diplomas, degrees and work. This page sets out how they fit together, and what Njia can and cannot tell you about each. It needs no account and tracks nothing.</p>
 
+<div class="wide">
+${kenyaEducationLadderSvg(LADDER)}
+</div>
+
 <section>
 <h2 id="kcse">The route most readers are on: KCSE</h2>
 <p>After KCSE, most places in universities and colleges are applied for through KUCCPS, the national placement service, using your mean grade and, for many courses, subject grades beside it. Njia's catalogue is built on this route. Every course card carries its entry grade, and the <a href="/grades/">grade pages</a> show what is open from C plain down to E. A learner with an E can still enter artisan training and some certificates, and the <a href="/counties/">county pages</a> show where.</p>
@@ -1484,7 +1488,6 @@ function pathwaysPage() {
 <section>
 <h2 id="ladder">The ladder in Njia's catalogue</h2>
 <p>Qualifications in Kenya sit on a ladder. The Kenya National Qualifications Framework has ten levels, from basic education at Level 1 to the doctorate at Level 10, aligned to the East African Community framework and regulated by the Kenya National Qualifications Authority under the KNQF Act (<a href="https://www.knqa.go.ke/?p=549">KNQA</a>). Technical and vocational colleges are described as awarding qualifications at roughly Levels 3 to 6. Njia does not publish a level-by-level table because the descriptor table could not be read from here; the KNQA classification standard has it.</p>
-${kenyaEducationLadderSvg(LADDER)}
 ${exhibit({ n: 1,
   title: `${LADDER.reduce((a, r) => a + r.places, 0).toLocaleString('en-KE')} places across ${LADDER.filter((r) => r.places > 0).length} levels, ${LADDER.reduce((a, r) => a + r.openToE, 0).toLocaleString('en-KE')} of them open to an E`,
   unit: 'Places to apply (one course at one institution), by level of qualification',

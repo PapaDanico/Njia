@@ -25,6 +25,13 @@ function renderDiscoverPage() {
 }
 
 function renderDiscoverIntro(el) {
+  const elements = (typeof QUESTIONNAIRE !== 'undefined' && Array.isArray(QUESTIONNAIRE))
+    ? QUESTIONNAIRE.map((s) => `
+      <div class="discover-element-item">
+        <p class="discover-element-title">${escapeHtml(s.title)}</p>
+        <p class="text-secondary text-sm">${escapeHtml(s.subtitle || '')}</p>
+      </div>`).join('')
+    : '';
   el.innerHTML = `
     <div class="module-hero">
       <p class="page-eyebrow">Module 01 · Discover</p>
@@ -32,11 +39,21 @@ function renderDiscoverIntro(el) {
       <p>A 20-minute diagnostic across four Elements of career clarity — <strong>Identity, Community, Necessity, Horizon</strong> — that turns your answers into a shortlist of directions to explore, matched against real Kenyan courses, fees and funding.</p>
       <p class="text-secondary text-sm">It is an exploration aid designed by Njia, not a validated psychological test, and it does not predict success or rank you. <a href="./diagnostic/">What it measures, and what it does not</a>.</p>
     </div>
-    <div class="card">
-      <h2 class="mb-1">What to expect</h2>
-      <p class="text-secondary text-sm">Answer honestly, not aspirationally. There are no wrong answers — some questions ask about constraints like budget and timeline so your recommendations are actually realistic for you.</p>
+    <div class="discover-intro-grid">
+      <div class="card discover-intro-main">
+        <span class="caption">Before you begin</span>
+        <h2 class="mt-1 mb-1">What to expect</h2>
+        <p class="text-secondary text-sm mb-2">Answer honestly, not aspirationally. There are no wrong answers — some questions ask about constraints like budget, KCSE grade, and timeline so your recommendations are actually realistic for you.</p>
+        <p class="text-muted text-sm mb-2">No account needed. Your answers stay on this device and can be edited or wiped any time.</p>
+        <button type="button" class="btn btn-primary" onclick="startDiscoverQuestionnaire()">Begin Discovery →</button>
+      </div>
+      ${elements ? `
+      <aside class="card discover-elements-card" aria-label="The Four Elements covered in Discover">
+        <span class="caption">Framework · Four Elements</span>
+        <h2 class="mt-1 mb-2">What the 20 minutes cover</h2>
+        <div class="discover-elements-list">${elements}</div>
+      </aside>` : ''}
     </div>
-    <button type="button" class="btn btn-primary" onclick="startDiscoverQuestionnaire()">Begin Discovery →</button>
   `;
 }
 

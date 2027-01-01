@@ -103,7 +103,7 @@ function renderSubjectReadinessPanel() {
 
   return `
     <details class="inline-detail mb-2 readiness-panel" id="subject-readiness-panel" ${isOpen ? 'open' : ''} ontoggle="setSubjectCheckerOpen(this.open)">
-      <summary>${icon('check')} <strong>KCSE Subject-Requirement &amp; KUCCPS Readiness Checker</strong>${enteredCount ? ` · <span class="num">${metCount}/${results.length}</span> families met` : ''}</summary>
+      <summary><strong>KCSE Subject-Requirement &amp; KUCCPS Readiness Checker</strong>${enteredCount ? ` · <span class="num">${metCount}/${results.length}</span> families met` : ''}</summary>
       <div class="readiness-body">
         <p class="text-secondary text-sm mb-2">Enter your KCSE subject grades below to check minimum subject gates across 12 Kenyan degree &amp; diploma families. <strong>Njia does not offer a cluster calculator</strong> and never guesses weighted cluster points — confirm your official cluster points on <a href="https://students.kuccps.net" target="_blank" rel="noopener noreferrer">students.kuccps.net ↗</a>.</p>
         <div class="readiness-inputs-grid">

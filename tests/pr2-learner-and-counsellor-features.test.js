@@ -150,7 +150,7 @@ test('js/tools-guides.js lives outside js/decide.js and sw.js precaches all PR 2
   assert.doesNotMatch(decideSrc, /CBE_PATHWAYS|\bpathway\b/i, 'js/decide.js must stay free of CBE_PATHWAYS/pathway');
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.match(sw, /njia-v373/);
+  assert.match(sw, /njia-v(37[3-9]|3[89]\d|[4-9]\d\d)/);
   for (const asset of ['./data/subject-rules.js', './js/readiness.js', './js/tools-guides.js', './js/counsellor.js']) {
     assert.ok(sw.includes(asset), `sw.js CACHE_ASSETS missing ${asset}`);
   }

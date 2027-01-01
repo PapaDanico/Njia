@@ -239,7 +239,14 @@ function navigateTo(pageId, opts = {}) {
   }
   // focusHeading: true only for user-triggered navigation, not the initial
   // render — stealing focus on first load would be surprising, not helpful.
-  renderRoute({ focusHeading: true });
+  const runRender = () => renderRoute({ focusHeading: true });
+  const reduceMotion = typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!opts.instant && typeof document.startViewTransition === 'function' && !reduceMotion) {
+    document.startViewTransition(runRender);
+  } else {
+    runRender();
+  }
 }
 
 const PAGE_LABELS = { home: '', discover: 'Discover', design: 'Design', decide: 'Decide', connect: 'Connect', track: 'Track', help: 'Help', counsellor: 'Counsellor' };
@@ -553,18 +560,25 @@ function renderPageModuleFailure(page) {
     </div>`;
 }
 
+function syncBottomNavActive() {
+  const activeKey = AppState.currentPage === 'decide' && AppState.decideFilters?.activeTab === 'funding'
+    ? 'funding'
+    : AppState.currentPage;
+  document.querySelectorAll('.nav-item').forEach((btn) => {
+    const isActive = btn.dataset.page === activeKey;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
 function renderRoute({ focusHeading = false } = {}) {
   PAGES.forEach((id) => {
     const el = document.getElementById(`page-${id}`);
     if (!el) return;
     el.classList.toggle('active', id === AppState.currentPage);
   });
-  document.querySelectorAll('.nav-item').forEach((btn) => {
-    const isActive = btn.dataset.page === AppState.currentPage;
-    btn.classList.toggle('active', isActive);
-    if (isActive) btn.setAttribute('aria-current', 'page');
-    else btn.removeAttribute('aria-current');
-  });
+  syncBottomNavActive();
   updateTrackBadge();
   updateHeaderCta();
   if (typeof syncSharedDeviceBanner === 'function') syncSharedDeviceBanner();
@@ -806,7 +820,7 @@ function replayFadeIn(el) {
  * data-theme is stamped pre-paint by the inline script in index.html;
  * this manager keeps the toggle button, meta theme-color and system-
  * preference changes in sync with it. */
-const THEME_COLORS = { light: '#FAF9F5', dark: '#241002' };
+const THEME_COLORS = { light: '#FAF9F5', dark: '#17120D' };
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -1479,8 +1493,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   document.querySelector('.bottom-nav')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.nav-item');
-    if (btn) navigateTo(btn.dataset.page);
+    if (!btn) return;
+    if (btn.dataset.page === 'funding') {
+      goToFundingTab();
+    } else if (btn.dataset.page === 'decide') {
+      AppState.decideFilters.activeTab = 'courses';
+      navigateTo('decide');
+    } else {
+      navigateTo(btn.dataset.page);
+    }
   });
+  document.addEventListener('njia-state-changed', syncBottomNavActive);
   document.getElementById('modal-overlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'modal-overlay') closeModal();
   });
@@ -1515,10 +1538,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!openMenu && e.key === 'ArrowDown' && document.activeElement?.classList?.contains('landing-nav-dropdown-btn')) {
       e.preventDefault();
-      if (typeof toggleModulesDropdown === 'function') {
-        toggleModulesDropdown();
-        document.querySelector('.landing-nav-dropdown-menu.open [role="menuitem"]')?.focus();
-      }
+      toggleNavDropdown(document.activeElement);
+      document.querySelector('.landing-nav-dropdown-menu.open [role="menuitem"]')?.focus();
       return;
     }
     if (e.key !== 'Escape') return;

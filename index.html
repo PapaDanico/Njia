@@ -6,6 +6,7 @@
   <title>Njia — Kenyan courses, fees and entry grades, free</title>
   <meta name="description" content="Njia helps Kenyan youth explore career pathways with a questionnaire built on established career-development ideas (an exploration aid, not a validated test), matched against sourced Kenyan course, fee and funding data.">
   <meta name="theme-color" content="#FAF9F5">
+  <meta name="color-scheme" content="light dark">
 
   <!-- This app is served on two hosts: the custom domain and the Netlify
        subdomain it deploys to. Identical content on two addresses with no
@@ -268,28 +269,21 @@
       <nav class="landing-nav" aria-label="Site sections">
         <div class="landing-nav-dropdown">
           <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
-            Find your path <span class="caret" aria-hidden="true">▾</span>
+            Start <span class="caret" aria-hidden="true">▾</span>
           </button>
           <div class="landing-nav-dropdown-menu" role="menu">
             <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('discover')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><span><strong>Discover</strong><small>20-minute diagnostic across the Four Elements</small></span></button>
             <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('design')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span><strong>Design</strong><small>Sketch three futures with the Odyssey Plan</small></span></button>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('connect')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>Connect</strong><small>Outreach messages &amp; conversation log</small></span></button>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('track')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span><strong>Track</strong><small>Checklists, deadlines &amp; quarterly OKRs</small></span></button>
           </div>
         </div>
         <div class="landing-nav-dropdown">
           <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
-            Make it happen <span class="caret" aria-hidden="true">▾</span>
+            Explore Courses <span class="caret" aria-hidden="true">▾</span>
           </button>
           <div class="landing-nav-dropdown-menu" role="menu">
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('decide')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span><strong>Decide</strong><small>Match courses and funding to your budget</small></span></button>
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('connect')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>Connect</strong><small>Outreach messages for real conversations</small></span></button>
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('track')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span><strong>Track</strong><small>Quarterly OKRs and an application tracker</small></span></button>
-          </div>
-        </div>
-                <div class="landing-nav-dropdown">
-          <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
-            Explore <span class="caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="landing-nav-dropdown-menu" role="menu">
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();AppState.decideFilters.activeTab='courses';navigateTo('decide')"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span><strong>Decide — Course Matcher</strong><small>Search &amp; compare Kenyan courses and fees</small></span></button>
             <a href="./after-kcse/" role="menuitem"><span><strong>After KCSE results</strong><small>What to do in the weeks after results</small></span></a>
             <a href="./grades/" role="menuitem"><span><strong>Courses by grade</strong><small>Every course open at your KCSE mean grade</small></span></a>
             <a href="./counties/" role="menuitem"><span><strong>Courses by county</strong><small>What is listed near home</small></span></a>
@@ -299,7 +293,20 @@
         </div>
         <div class="landing-nav-dropdown">
           <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
-            Evidence <span class="caret" aria-hidden="true">▾</span>
+            Funding &amp; Guides <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="landing-nav-dropdown-menu" role="menu">
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();goToFundingTab()"><span class="menu-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><span><strong>Funding &amp; HEF Bands</strong><small>HELB, TEFA, bursaries &amp; scholarships</small></span></button>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('help')"><span><strong>Help and glossary</strong><small>Tutorials, checklists and plain answers</small></span></button>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();goHomeAndScroll('landing-evidence')"><span><strong>Why Njia</strong><small>The evidence base behind the method</small></span></button>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();goHomeAndScroll('landing-process')"><span><strong>The Method</strong><small>Two tracks, five tools</small></span></button>
+            <a href="./counsellors/" role="menuitem"><span><strong>Counsellor kit</strong><small>Printable class session and three handouts</small></span></a>
+            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('counsellor')"><span><strong>Counsellor workspace</strong><small>Shared-lab mode &amp; county × grade handouts</small></span></button>
+          </div>
+        </div>
+        <div class="landing-nav-dropdown">
+          <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
+            Evidence &amp; Schools <span class="caret" aria-hidden="true">▾</span>
           </button>
           <div class="landing-nav-dropdown-menu" role="menu">
             <a href="./research/" role="menuitem"><span><strong>Catalogue evidence</strong><small>What is listed, and how well it is sourced</small></span></a>
@@ -310,18 +317,6 @@
             <a href="./insights/" role="menuitem"><span><strong>Insights</strong><small>National figures on KCSE, HELB and jobs</small></span></a>
           </div>
         </div>
-        <div class="landing-nav-dropdown">
-          <button type="button" class="landing-nav-link landing-nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDropdown(this)">
-            Learn <span class="caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="landing-nav-dropdown-menu" role="menu">
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();goHomeAndScroll('landing-evidence')"><span><strong>Why Njia</strong><small>The evidence base behind the method</small></span></button>
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();goHomeAndScroll('landing-process')"><span><strong>The Method</strong><small>Two tracks, five tools</small></span></button>
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('help')"><span><strong>Help and glossary</strong><small>Tutorials and plain answers</small></span></button>
-            <a href="./counsellors/" role="menuitem"><span><strong>Counsellor kit</strong><small>Printable class session and three handouts</small></span></a>
-            <button type="button" role="menuitem" onclick="closeNavDropdowns();navigateTo('counsellor')"><span><strong>Counsellor workspace</strong><small>Shared-lab mode &amp; county × grade handouts</small></span></button>
-          </div>
-        </div>
         <a href="#" id="desktop-saved-link" class="landing-nav-link" onclick="goToSavedCourses();return false">Saved</a>
       </nav>
 
@@ -329,29 +324,33 @@
         <button type="button" class="btn btn-primary btn-sm landing-cta-header" id="header-cta-btn" onclick="navigateTo('discover')">Start Discovery</button>
         <button type="button" class="header-btn" id="theme-btn" aria-label="Switch colour theme" onclick="toggleTheme()"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
         <button type="button" class="header-btn" id="privacy-btn" aria-label="Privacy and data" onclick="openPrivacyModal()"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
-        <button type="button" class="header-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()"><svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button type="button" class="header-btn nav-toggle" id="nav-toggle" aria-label="More menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()"><svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
     </header>
     <div class="brand-rule" aria-hidden="true"></div>
 
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile site menu">
-      <a href="#" onclick="scrollAndCloseMenu('landing-evidence');return false">Why Njia</a>
-      <a href="#" onclick="scrollAndCloseMenu('landing-process');return false">The Method</a>
+      <p class="mobile-menu-label">Career Tools</p>
+      <a href="#" onclick="navigateAndCloseMenu('discover');return false">Discover — 20-min diagnostic</a>
+      <a href="#" onclick="navigateAndCloseMenu('design');return false">Design — Odyssey Plan</a>
+      <a href="#" onclick="navigateAndCloseMenu('connect');return false">Connect — Outreach &amp; mentors</a>
+      <a href="#" id="mobile-saved-link" onclick="closeMobileMenu();goToSavedCourses();return false">Saved courses</a>
       <p class="mobile-menu-label">Explore</p>
       <a href="./after-kcse/">After KCSE results</a>
       <a href="./grades/">Courses by grade</a>
       <a href="./counties/">Courses by county</a>
       <a href="./careers/">Careers by direction</a>
       <a href="./pathways/">Education pathways</a>
-      <p class="mobile-menu-label">Evidence</p>
+      <p class="mobile-menu-label">Evidence &amp; Schools</p>
       <a href="./research/">Catalogue evidence</a>
       <a href="./methodology/">Methodology</a>
       <a href="./research/sources/">Official sources</a>
       <a href="./open-data/">Open data</a>
       <a href="./analysis/">County analysis</a>
       <a href="./insights/">Insights</a>
-      <p class="mobile-menu-label">Support</p>
-      <a href="#" id="mobile-saved-link" onclick="closeMobileMenu();goToSavedCourses();return false">Saved courses</a>
+      <p class="mobile-menu-label">Guides &amp; Support</p>
+      <a href="#" onclick="scrollAndCloseMenu('landing-evidence');return false">Why Njia</a>
+      <a href="#" onclick="scrollAndCloseMenu('landing-process');return false">The Method</a>
       <a href="#" onclick="navigateAndCloseMenu('help');return false">Help and glossary</a>
       <a href="./counsellors/">Counsellor kit</a>
       <a href="#" onclick="navigateAndCloseMenu('counsellor');return false">Counsellor workspace</a>
@@ -389,20 +388,14 @@
       <button type="button" class="nav-item" data-page="home" aria-label="Home">
         <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nav-label">Home</span>
       </button>
-      <button type="button" class="nav-item" data-page="discover" aria-label="Discover">
-        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="nav-label">Discover</span>
+      <button type="button" class="nav-item" data-page="decide" aria-label="Explore courses">
+        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="nav-label">Explore</span>
       </button>
-      <button type="button" class="nav-item" data-page="design" aria-label="Design">
-        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="nav-label">Design</span>
+      <button type="button" class="nav-item" data-page="funding" aria-label="Funding and aid">
+        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nav-label">Funding</span>
       </button>
-      <button type="button" class="nav-item" data-page="decide" aria-label="Decide">
-        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="nav-label">Decide</span>
-      </button>
-      <button type="button" class="nav-item" data-page="connect" aria-label="Connect">
-        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="nav-label">Connect</span>
-      </button>
-      <button type="button" class="nav-item" data-page="track" aria-label="Track">
-        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="nav-label">Track</span>
+      <button type="button" class="nav-item" data-page="track" aria-label="Plan and track">
+        <span class="nav-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="nav-label">Plan</span>
       </button>
     </nav>
   </div>

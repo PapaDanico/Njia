@@ -282,19 +282,22 @@ test('every listed university carries at least one degree', () => {
  * campus earns a row the same way every other institution here does: its own
  * background-and-programmes listing, and at least one course named by two
  * independently phrased searches. The named-missing list below is the honest
- * shape - a gap inside an aggregate is a gap nobody looks at. */
-const KMTC_CAMPUSES_CLAIMED_LOW = 71;
+ * As of 2026/2027, KMTC's own "At a Glance" page (kmtc.ac.ke/about/kmtc-at-a-glance)
+ * publishes 92 campuses nationwide and the KUCCPS March 2026 KMTC Full Advert PDF
+ * lists pre-service campus-to-programme mappings across 90+ campuses. */
+const KMTC_CAMPUSES_CLAIMED_LOW = 92;
 
 /* Campuses confirmed to exist by search and absent from the register. Add to
    this list whenever one surfaces; remove a name only when it is LISTED. */
 const KNOWN_MISSING_KMTC = [
   /* Maua and Miathene closed 13 Sep 2026; Imenti, with Mwingi, Gatundu,
-     Othaya, Sigowet, Molo, Kombewa, Loitokitok and Kangundo, 19 Nov 2026. */
+     Othaya, Sigowet, Molo, Kombewa, Loitokitok and Kangundo, 19 Nov 2026;
+     33 additional campuses from the KUCCPS March 2026 Full Advert closed 1 Jan 2027. */
 ];
 
 test('KMTC campus coverage never regresses, and the gap stays named', () => {
   const campuses = INSTITUTIONS.filter((i) => /^kmtc/.test(i.id));
-  const MIN_KMTC_LISTED = 58;
+  const MIN_KMTC_LISTED = 91;
 
   assert.ok(campuses.length >= MIN_KMTC_LISTED,
     `Njia lists ${campuses.length} KMTC campuses, down from ${MIN_KMTC_LISTED}. `

@@ -237,6 +237,75 @@ export const SITE_SHELL_CSS = `
   }
   .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border, #E4DCCB); border-radius: var(--radius-xs, 2px); background: var(--bg-elevated, #fff); }
   .table-wrapper:focus-visible { outline: 2px solid var(--primary, #8B2500); outline-offset: 2px; }
+  .svg-plate { margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border, #E4DCCB); border-top: 3px solid var(--primary, #8B2500); background: var(--bg-elevated, #fff); }
+  .svg-plate-kicker { margin: 0 0 .2rem; font-size: var(--fs-xs, .75rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark, #6E1D00); }
+  .svg-plate-title { margin: 0 0 .75rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #3D1C02); }
+  .svg-plate svg { width: 100%; max-width: 680px; height: auto; display: block; }
+  .svg-plate a:focus-visible rect { stroke: var(--primary, #8B2500); stroke-width: 3; }
+  .svg-plate-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin: .85rem 0 0; font-size: var(--fs-xs, .75rem); color: var(--text-secondary, #5C3410); }
+  .svg-plate-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(61,28,2,.25); border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { .site-nav a, .site-nav a::after { transition: none; } }
   @media print { .skip-link, .site-identity, .site-header, .site-footer { display: none !important; } }
+  @media print { .svg-plate { break-inside: avoid; } }
 `;
+
+const KENYA_COUNTY_TILES = [
+  ['Turkana', 1, 0, 'TUR'], ['Marsabit', 3, 0, 'MRS'], ['Wajir', 5, 0, 'WAJ'], ['Mandera', 6, 0, 'MND'],
+  ['West Pokot', 1, 1, 'WPK'], ['Samburu', 3, 1, 'SMB'], ['Isiolo', 4, 1, 'ISL'],
+  ['Trans Nzoia', 1, 2, 'TNZ'], ['Elgeyo-Marakwet', 2, 2, 'EMK'], ['Baringo', 3, 2, 'BAR'], ['Laikipia', 4, 2, 'LKP'], ['Meru', 5, 2, 'MRU'], ['Garissa', 6, 2, 'GRS'],
+  ['Bungoma', 0, 3, 'BNG'], ['Uasin Gishu', 1, 3, 'UGS'], ['Nandi', 2, 3, 'NND'], ['Nakuru', 3, 3, 'NKR'], ['Nyandarua', 4, 3, 'NYD'], ['Nyeri', 5, 3, 'NYR'], ['Tharaka-Nithi', 6, 3, 'THN'],
+  ['Busia', 0, 4, 'BSA'], ['Kakamega', 1, 4, 'KKG'], ['Vihiga', 2, 4, 'VHG'], ['Kericho', 3, 4, 'KRC'], ["Murang'a", 4, 4, 'MRG'], ['Kirinyaga', 5, 4, 'KRG'], ['Embu', 6, 4, 'EMB'], ['Tana River', 7, 4, 'TNR'],
+  ['Siaya', 0, 5, 'SYA'], ['Kisumu', 1, 5, 'KSM'], ['Nyamira', 2, 5, 'NYM'], ['Bomet', 3, 5, 'BMT'], ['Kiambu', 4, 5, 'KMB'], ['Machakos', 5, 5, 'MCK'], ['Kitui', 6, 5, 'KTI'], ['Lamu', 7, 5, 'LMU'],
+  ['Homa Bay', 0, 6, 'HBY'], ['Kisii', 1, 6, 'KSI'], ['Narok', 2, 6, 'NRK'], ['Nairobi', 4, 6, 'NBO'], ['Makueni', 5, 6, 'MKN'], ['Kilifi', 7, 6, 'KLF'],
+  ['Migori', 0, 7, 'MGR'], ['Kajiado', 4, 7, 'KJD'], ['Taita-Taveta', 5, 7, 'TTV'], ['Mombasa', 7, 7, 'MSA'],
+  ['Kwale', 6, 8, 'KWL']
+];
+
+const countySlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export function kenyaCountyMapSvg(countsByCounty, { kicker = 'Figure 1 · National Coverage', title = 'Verified courses listed across Kenya’s 47 counties' } = {}) {
+  const w = 70, h = 56, gap = 6;
+  const fillFor = (n) => (n <= 10 ? '#F2B896' : n <= 24 ? '#EED08E' : n <= 49 ? '#3B6E2A' : '#1E4612');
+  const inkFor = (n) => (n <= 24 ? '#23140A' : '#FAF9F5');
+  const tiles = KENYA_COUNTY_TILES.map(([name, col, row, code]) => {
+    const n = countsByCounty instanceof Map ? (countsByCounty.get(name) || 0) : (countsByCounty[name] || 0);
+    const x = 12 + col * (w + gap);
+    const y = 12 + row * (h + gap);
+    const fill = fillFor(n);
+    const ink = inkFor(n);
+    return `<a href="/counties/${countySlug(name)}/"><title>${esc(`${name} County: ${n} courses listed`)}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="#3D1C02" stroke-opacity="0.24" stroke-width="1"/><text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" fill="${ink}" font-size="12" font-weight="700" font-family="system-ui,sans-serif">${code}</text><text x="${x + w / 2}" y="${y + 42}" text-anchor="middle" fill="${ink}" font-size="12" font-family="ui-monospace,monospace">${n}c</text></a>`;
+  }).join('');
+  return `<figure class="svg-plate">
+<p class="svg-plate-kicker">${esc(kicker)}</p>
+<p class="svg-plate-title">${esc(title)}</p>
+<svg viewBox="0 0 626 576" role="group" aria-label="Interactive cartogram of all 47 Kenyan counties showing listed course depth">
+${tiles}
+</svg>
+<div class="svg-plate-legend" aria-label="Map legend">
+  <span><span class="svg-plate-swatch" style="background:#F2B896"></span>Thin (&le;10 courses)</span>
+  <span><span class="svg-plate-swatch" style="background:#EED08E"></span>Moderate (11&ndash;24)</span>
+  <span><span class="svg-plate-swatch" style="background:#3B6E2A"></span>Strong (25&ndash;49)</span>
+  <span><span class="svg-plate-swatch" style="background:#1E4612"></span>Major Hub (50+)</span>
+</div>
+</figure>`;
+}
+
+export function kenyaEducationLadderSvg(ladderRows) {
+  const byLvl = Object.fromEntries(ladderRows.map((r) => [r.level, r.places]));
+  const rungs = [
+    { y: 24, x: 240, w: 364, fill: '#8B2500', ink: '#FAF9F5', label: `KNQF 7 · DEGREE (C+ & above) — ${(byLvl.degree || 0).toLocaleString('en-KE')} places`, sub: '4–6 yrs · CUE · KUCCPS + HEF SCFM Bands 1–5' },
+    { y: 108, x: 185, w: 419, fill: '#3D1C02', ink: '#FAF9F5', label: `KNQF 6 · DIPLOMA & KMTC (C- / C) — ${(byLvl.diploma || 0).toLocaleString('en-KE')} places`, sub: '2–3 yrs · TVETA / KMTC / TTC · Credit bridge to Degree' },
+    { y: 192, x: 130, w: 474, fill: '#2D5A1B', ink: '#FAF9F5', label: `KNQF 5 · CRAFT CERTIFICATE (D plain) — ${(byLvl.certificate || 0).toLocaleString('en-KE')} places`, sub: '1–2 yrs · Public TVCs & KMTC · Bridges to Diploma' },
+    { y: 276, x: 76, w: 528, fill: '#F4EEE2', ink: '#3D1C02', label: `KNQF 3–4 · ARTISAN & NITA (E / D- / KJSEA) — ${(byLvl.artisan || 0).toLocaleString('en-KE')} places`, sub: '6–12 mo · Continuous KUCCPS TVET + County VTCs + HELB' }
+  ];
+  return `<figure class="svg-plate">
+<p class="svg-plate-kicker">Figure 1 · Kenya National Qualifications Framework (KNQF)</p>
+<p class="svg-plate-title">Every KCSE grade enters an accredited Kenyan rung with a legal upward bridge</p>
+<svg viewBox="0 0 620 364" role="img" aria-label="Kenya National Qualifications Framework vertical progression ladder from Artisan to Degree with live Njia catalogue counts">
+  <path d="M44 334 L44 36" stroke="var(--primary, #8B2500)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <path d="M35 48 L44 30 L53 48" fill="none" stroke="var(--primary, #8B2500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="190" fill="currentColor" font-size="12" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 18 190)" text-anchor="middle">UPWARD KNQF BRIDGE</text>
+  ${rungs.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="68" rx="3" fill="${r.fill}" stroke="#3D1C02" stroke-opacity="0.28" stroke-width="1"/><text x="${r.x + 14}" y="${r.y + 27}" fill="${r.ink}" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">${esc(r.label)}</text><text x="${r.x + 14}" y="${r.y + 49}" fill="${r.ink}" font-size="12" font-family="system-ui,sans-serif">${esc(r.sub)}</text>`).join('')}
+</svg>
+</figure>`;
+}

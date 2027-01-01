@@ -1292,6 +1292,45 @@ function resultNames() {
   return t.length ? t.map((id) => CLUSTERS[id].name).join(' and ') : CLUSTERS[r.primary].name;
 }
 
+function submitHeroFinder(event) {
+  event.preventDefault();
+  const grade = document.getElementById('hero-finder-grade')?.value || '';
+  const query = (document.getElementById('hero-finder-query')?.value || '').trim();
+  AppState.decideFilters.activeTab = 'courses';
+  AppState.decideFilters.grade = grade || null;
+  AppState.decideFilters.eligibleOnly = Boolean(grade);
+  AppState.decideFilters.query = query;
+  AppState.decideFilters.savedOnly = false;
+  AppState.decideFilters.visibleCount = null;
+  saveState();
+  navigateTo('decide');
+}
+
+function renderPersonalHubCard() {
+  const completed = AppState.questionnaire.completed;
+  const saved = AppState.savedCourses.length;
+  const apps = AppState.applications.length;
+  const grade = AppState.decideFilters?.grade || AppState.questionnaire?.answers?.q15_kcse_grade || null;
+  if (!completed && saved === 0 && apps === 0 && !grade) return '';
+  const totalSteps = AppState.applications.reduce((n, a) => n + (Array.isArray(a.steps) ? a.steps.length : 0), 0);
+  const doneSteps = AppState.applications.reduce((n, a) => n + (Array.isArray(a.steps) ? a.steps.filter((s) => s.done).length : 0), 0);
+  return `
+    <div class="personal-hub-card" aria-label="Your saved pathway hub">
+      <p class="landing-clock-title">Your Pathway Hub</p>
+      <div class="personal-hub-grid">
+        <div><span class="personal-hub-k">Cluster</span><strong class="personal-hub-v">${completed ? escapeHtml(resultNames()) : 'Not taken'}</strong></div>
+        <div><span class="personal-hub-k">KCSE Grade</span><strong class="personal-hub-v num">${grade ? escapeHtml(grade) : 'Not set'}</strong></div>
+        <div><span class="personal-hub-k">Shortlisted</span><strong class="personal-hub-v num">${saved} course${saved === 1 ? '' : 's'}</strong></div>
+        <div><span class="personal-hub-k">Applications</span><strong class="personal-hub-v num">${apps ? `${apps} (${doneSteps}/${totalSteps} steps)` : 'None yet'}</strong></div>
+      </div>
+      <div class="personal-hub-actions">
+        ${saved > 0 ? '<button type="button" class="btn btn-primary btn-sm" onclick="goToSavedCourses()">Resume shortlist →</button>' : ''}
+        ${apps > 0 ? '<button type="button" class="btn btn-secondary btn-sm" onclick="AppState.viewFilters.trackActiveTab=\'applications\';navigateTo(\'track\')">Open checklist →</button>' : ''}
+      </div>
+    </div>
+  `;
+}
+
 function renderHomePage() {
   const el = document.getElementById('page-home');
   if (!el) return;
@@ -1300,6 +1339,9 @@ function renderHomePage() {
   const inProgress = !completed && answeredCount > 0;
   const ctaLabel = completed ? 'Revisit Discovery' : inProgress ? 'Resume Discovery' : 'Start Discovery';
   const ctaNote = inProgress ? `${answeredCount} answered so far` : 'about 20 minutes';
+  const currentGrade = AppState.decideFilters?.grade || '';
+  const currentQuery = AppState.decideFilters?.query || '';
+  const heroGrades = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E'];
 
   el.innerHTML = `
     <div class="landing">
@@ -1309,13 +1351,32 @@ function renderHomePage() {
           <p class="landing-hero-eyebrow">For Kenyan school-leavers</p>
           <h1 class="landing-h1">What to study after KCSE, what it costs, <span class="hl-gold">and who helps pay.</span></h1>
           <p class="landing-sub">Find the courses your grade opens, the fees each institution publishes, and the funding you can apply for. Free, no sign-up, and your answers stay on this device.</p>
-          <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${ctaLabel} <span class="landing-cta-note">${ctaNote}</span> →</button>
-          <ul class="landing-secondary" aria-label="Other ways in">
-            <li><a href="./#decide" onclick="navigateTo('decide');return false">Browse courses and fees</a></li>
-          </ul>
+
+          <form class="hero-finder" onsubmit="submitHeroFinder(event)" aria-label="Quick course finder">
+            <div class="hero-finder-field">
+              <label for="hero-finder-grade">KCSE Grade</label>
+              <select id="hero-finder-grade" class="form-control">
+                <option value="">Any grade</option>
+                ${heroGrades.map((g) => `<option value="${g}" ${currentGrade === g ? 'selected' : ''}>${g}</option>`).join('')}
+              </select>
+            </div>
+            <div class="hero-finder-field hero-finder-search">
+              <label for="hero-finder-query">Course, trade or county</label>
+              <input id="hero-finder-query" type="search" class="form-control" value="${escapeHtml(currentQuery)}" placeholder="e.g. Nursing, Electrical, Kisumu, Plumbing…">
+            </div>
+            <button type="submit" class="btn btn-primary hero-finder-btn">Search courses →</button>
+          </form>
+
+          <div class="landing-hero-ctas">
+            <button type="button" class="btn btn-gold landing-cta" onclick="navigateTo('discover')">${ctaLabel} <span class="landing-cta-note">${ctaNote}</span> →</button>
+            <ul class="landing-secondary" aria-label="Other ways in">
+              <li><a href="./#decide" onclick="navigateTo('decide');return false">Browse all courses and fees</a></li>
+            </ul>
+          </div>
           ${completed ? `<p class="landing-result">${resultTie().length ? 'Your top result is a draw between' : "You're matched as"} <strong>${escapeHtml(resultNames())}</strong> · <a href="./#decide" onclick="navigateTo('decide');return false">See matched courses →</a></p>` : ''}
         </div>
         <div class="landing-hero-aside">
+          ${renderPersonalHubCard()}
           ${renderApplicationClock()}
           <nav class="landing-paths" aria-label="Start where you are">
             <p class="landing-paths-title">Start where you are</p>

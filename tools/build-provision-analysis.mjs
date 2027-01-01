@@ -63,7 +63,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis, kenyaCountyMapSvg } from './site-shell.mjs';
 import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -412,6 +412,8 @@ that better filtering would solve. It is one missing tier` : ''}.` : ''}</p>
 
 <p><a class="cta" href="/analysis/njia-county-provision.csv" download>Download this table as CSV</a>
 <a class="cta" href="/open-data/">The full catalogue</a></p>
+
+${kenyaCountyMapSvg(new Map(counties.map((r) => [r.county, r.courses])), { kicker: 'Figure 1 · County Provision Depth', title: 'Verified courses per county — thin counties (≤10) highlighted for priority expansion' })}
 
 <h2>Finding 1 — a county can be open and still be nearly empty</h2>
 

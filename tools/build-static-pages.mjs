@@ -57,7 +57,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { summariseCatalogue } from './catalogue-indicators.mjs';
-import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis } from './site-shell.mjs';
+import { siteHeader, siteFooter, SITE_SHELL_CSS, SITE, BUILD_DATE, BUILD_DATE_LABEL, OG_IMAGE, BRAND_MARK, esc, GRADE_ORDER, rank, loadFeeBasis, kenyaCountyMapSvg, kenyaEducationLadderSvg } from './site-shell.mjs';
 import { scfmCoverage } from './scfm-coverage.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -691,6 +691,7 @@ ${counties.length} counties, with the entry grade and fee on every one.</p>
 <p><a class="cta" href="/#decide">Filter by your grade and budget &rarr;</a></p>
 <p class="index-finding">${esc(finding)}</p>
 <p class="index-unit">Courses listed per county. Bars are scaled to the largest county. Source: Njia catalogue, ${esc(BUILD_DATE_LABEL)}. A small count describes what Njia has listed, not what exists in the county.</p>
+${kenyaCountyMapSvg(new Map(counts), { kicker: 'Exhibit 1 · 47-County Geographic Coverage', title: 'Click any county tile to inspect its verified institutions, entry grades and fees' })}
 <ul class="counties">
 ${counts.map(([c, v]) => `  <li><div class="row"><a href="/counties/${slug(c)}/">${esc(c)}</a><span class="n">${v}</span></div>${miniBar(v, maxN)}</li>`).join('\n')}
 </ul>
@@ -1483,6 +1484,7 @@ function pathwaysPage() {
 <section>
 <h2 id="ladder">The ladder in Njia's catalogue</h2>
 <p>Qualifications in Kenya sit on a ladder. The Kenya National Qualifications Framework has ten levels, from basic education at Level 1 to the doctorate at Level 10, aligned to the East African Community framework and regulated by the Kenya National Qualifications Authority under the KNQF Act (<a href="https://www.knqa.go.ke/?p=549">KNQA</a>). Technical and vocational colleges are described as awarding qualifications at roughly Levels 3 to 6. Njia does not publish a level-by-level table because the descriptor table could not be read from here; the KNQA classification standard has it.</p>
+${kenyaEducationLadderSvg(LADDER)}
 ${exhibit({ n: 1,
   title: `${LADDER.reduce((a, r) => a + r.places, 0).toLocaleString('en-KE')} places across ${LADDER.filter((r) => r.places > 0).length} levels, ${LADDER.reduce((a, r) => a + r.openToE, 0).toLocaleString('en-KE')} of them open to an E`,
   unit: 'Places to apply (one course at one institution), by level of qualification',

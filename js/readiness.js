@@ -57,6 +57,12 @@ function computeHefGapEstimate(input) {
     tuitionLoanKes = 40000;
     upkeepLoanKes = 0;
     policyNote = 'KMTC sits under the Ministry of Health and is eligible for the HELB loan only (no government scholarship). Apply through the KMTC Student Financing Scheme on helb.co.ke and stack county/NG-CDF bursaries.';
+  } else if (cfg.programmeType === 'private_uni') {
+    // Chartered private universities: HELB loan only, NO government scholarship
+    scholarshipKes = 0;
+    tuitionLoanKes = Math.round(annualTuition * (bandObj.loanPct / 100));
+    upkeepLoanKes = bandObj.upkeepKes || 0;
+    policyNote = `At a private university you qualify for the HELB loan only (${bandObj.loanPct}% tuition loan + up to ${formatKes(upkeepLoanKes)}/yr upkeep in Band ${bandObj.band}) — the ${bandObj.scholarshipPct}% government scholarship is reserved for public universities and the Open University of Kenya, so your household covers the remaining ${100 - bandObj.loanPct}% of tuition.`;
   } else {
     // Public university SCFM / TEFA 5-Band model
     scholarshipKes = Math.round(annualTuition * (bandObj.scholarshipPct / 100));
@@ -204,15 +210,16 @@ function renderHefFundingEstimator() {
             <label class="caption" for="hef-prog-type">Institution &amp; regime</label>
             <select id="hef-prog-type" class="form-control" onchange="updateHefEstimator('programmeType', this.value)">
               <option value="public_uni" ${cfg.programmeType === 'public_uni' ? 'selected' : ''}>Public University Degree (SCFM 5-Band)</option>
+              <option value="private_uni" ${cfg.programmeType === 'private_uni' ? 'selected' : ''}>Private University Degree (HELB Loan Only)</option>
               <option value="public_tvet" ${cfg.programmeType === 'public_tvet' ? 'selected' : ''}>Public TVET (Ksh 67,189 consolidated)</option>
               <option value="kmtc" ${cfg.programmeType === 'kmtc' ? 'selected' : ''}>KMTC Campus (Ksh 82,200 Yr 1 · Loan only)</option>
             </select>
           </div>
-          ${cfg.programmeType === 'public_uni' ? `
+          ${cfg.programmeType === 'public_uni' || cfg.programmeType === 'private_uni' ? `
           <div class="readiness-field">
             <label class="caption" for="hef-band-select">Assessed HEF Band</label>
             <select id="hef-band-select" class="form-control" onchange="updateHefEstimator('band', Number(this.value))">
-              ${HEF_BANDS.map((b) => `<option value="${b.band}" ${Number(cfg.band) === b.band ? 'selected' : ''}>Band ${b.band} (${b.scholarshipPct}% schol / ${b.loanPct}% loan / ${b.householdPct}% family)</option>`).join('')}
+              ${HEF_BANDS.map((b) => `<option value="${b.band}" ${Number(cfg.band) === b.band ? 'selected' : ''}>Band ${b.band} (${cfg.programmeType === 'private_uni' ? `0% schol / ${b.loanPct}% loan / ${100 - b.loanPct}% family` : `${b.scholarshipPct}% schol / ${b.loanPct}% loan / ${b.householdPct}% family`})</option>`).join('')}
             </select>
           </div>
           <div class="readiness-field">

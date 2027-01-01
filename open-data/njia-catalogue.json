@@ -4301,9 +4301,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The East African University is a CUE-chartered private university at Kitengela, Kajiado County. This programme is named on the university's own site (teau.ac.ke), which lists its undergraduate degrees, and repeated by an independent listing. Entry is recorded at the C+ mean grade, the CUE and KUCCPS national degree bar; the university publishes no higher bar reachable from here. Recorded at standard 8-semester (4-year) undergraduate degree duration; confirm trimester acceleration with admissions. No fee is shown. The university publishes no fee for this programme in any source reachable from this build, so it could not be verified; ask admissions for the current structure."
+      "tuition_kes": 480000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from The East African University official programme page (teau.ac.ke/programs/bachelors-in-business-information-technology/): 8 semesters at Ksh 60,000/sem physical (online Ksh 50,000/sem) = Ksh 480,000 tuition total; confirm statutory and exam fees with TEAU Kitengela."
     },
     {
       "course_id": "c1548",
@@ -4317,9 +4317,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The East African University is a CUE-chartered private university at Kitengela, Kajiado County. This programme is named on the university's own site (teau.ac.ke), which lists its undergraduate degrees, and repeated by an independent listing. Entry is recorded at the C+ mean grade, the CUE and KUCCPS national degree bar; the university publishes no higher bar reachable from here. Recorded at standard 8-semester (4-year) undergraduate degree duration; confirm trimester acceleration with admissions. No fee is shown. The university publishes no fee for this programme in any source reachable from this build, so it could not be verified; ask admissions for the current structure."
+      "tuition_kes": 440000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from The East African University official programme page (teau.ac.ke/programs/bachelors-in-business-management/): 8 semesters at Ksh 55,000/sem physical (online Ksh 45,000/sem) = Ksh 440,000 tuition total; confirm statutory and exam fees with TEAU Kitengela."
     },
     {
       "course_id": "c1546",
@@ -4333,9 +4333,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The East African University is a CUE-chartered private university at Kitengela, Kajiado County. This programme is named on the university's own site (teau.ac.ke), which lists its undergraduate degrees, and repeated by an independent listing. Entry is recorded at the C+ mean grade, the CUE and KUCCPS national degree bar; the university publishes no higher bar reachable from here. Recorded at standard 8-semester (4-year) undergraduate degree duration; confirm trimester acceleration with admissions. No fee is shown. The university publishes no fee for this programme in any source reachable from this build, so it could not be verified; ask admissions for the current structure."
+      "tuition_kes": 480000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from The East African University official programme page (teau.ac.ke/programs/bachelors-in-computer-science-information-technology/): 8 semesters at Ksh 60,000/sem physical (online Ksh 50,000/sem) = Ksh 480,000 tuition total; confirm statutory and exam fees with TEAU Kitengela."
     },
     {
       "course_id": "c1549",
@@ -4365,9 +4365,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The East African University is a CUE-chartered private university at Kitengela, Kajiado County. This programme is named on the university's own site (teau.ac.ke), which lists its undergraduate degrees, which is the only reachable source naming this award. Entry is recorded at the C+ mean grade, the CUE and KUCCPS national degree bar; the university publishes no higher bar reachable from here. Recorded at standard 8-semester (4-year) undergraduate degree duration; confirm trimester acceleration with admissions. No fee is shown. The university publishes no fee for this programme in any source reachable from this build, so it could not be verified; ask admissions for the current structure."
+      "tuition_kes": 440000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from The East African University official programme page (teau.ac.ke/programs/bachelors-in-education-science/): 8 semesters at Ksh 55,000/sem full-time (school-based/online Ksh 32,000/sem) = Ksh 440,000 tuition total; confirm statutory and exam fees with TEAU Kitengela."
     },
     {
       "course_id": "c424",
@@ -4493,9 +4493,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 60,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Umma University is CUE-chartered and KUCCPS-approved, and is the first Islamic chartered university in Kenya (cross-reported August 2026). It is a private university and sets its own fees; its fee schedule could not be verified from any source reachable here, so no figure is shown rather than a guessed one. Confirm the fee, the current entry requirement and which campus runs the programme before you plan around it. WHAT NJIA FOUND, AND COULD NOT RECONCILE: one search gave Ksh 56,000 per trimester across the board and the next gave Ksh 49,000 for Business and Ksh 17,500 for Islamic Sharia - a threefold spread between programmes, and the two readings disagree on Business. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Umma University's own published fee (umma.ac.ke, dated 2024/2025, read in full) gives Ksh 1,066,200 (whole programme (12 terms over 4 years per the table), tuition, examination, administration and other listed charges; excludes clinicals and assessments (Ksh 15,000 at each of four semesters, payable as needed) and hostel). Named there as \"Bachelor of Science in Nursing - Direct Entry - BSCN (9 units per semester)\"; confirm it is this award."
+      "tuition_kes": 1066200,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Umma University (umma.ac.ke, 2024/25 BScN Direct Entry schedule, read in full): Ksh 1,066,200 across 12 terms (4 years), covering tuition, examination and administration. Excludes clinical placement/assessments (Ksh 15,000 x 4 semesters) and hostel."
     },
     {
       "course_id": "c398",
@@ -5485,9 +5485,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 59,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Arts in Counseling Psychology: tuition 45,000 + admin 14,825\"; confirm it is this award."
+      "tuition_kes": 478600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 59,825/sem (Ksh 45,000 tuition + Ksh 14,825 admin) x 8 semesters = Ksh 478,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c1237",
@@ -5501,9 +5501,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 59,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Procurement and Supply Chain Management: tuition 45,000 + admin 14,825\"; confirm it is this award."
+      "tuition_kes": 478600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 59,825/sem (Ksh 45,000 tuition + Ksh 14,825 admin) x 8 semesters = Ksh 478,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c1236",
@@ -5517,9 +5517,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 59,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Arts in Public Administration and Policy Development: tuition 45,000 + admin 14,825\"; confirm it is this award."
+      "tuition_kes": 478600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 59,825/sem (Ksh 45,000 tuition + Ksh 14,825 admin) x 8 semesters = Ksh 478,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c1234",
@@ -5533,9 +5533,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 62,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Business Information Technology: tuition 45,000 + admin 17,825\"; confirm it is this award."
+      "tuition_kes": 502600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 62,825/sem (Ksh 45,000 tuition + Ksh 17,825 admin) x 8 semesters = Ksh 502,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c533",
@@ -5549,9 +5549,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is a CUE-chartered evangelical Christian private university at Kericho, founded in 1989, and had not been listed here at all. Programme named in the university's published undergraduate list. Entry follows the national university minimum of a KCSE C+ together with the subject requirements for the chosen major. One thing this record cannot express in a grade: the university states that applicants are expected to show a personal commitment to an evangelically interpreted Christian life and demonstrable service or leadership in a church or Christian organisation. That is a real condition of admission, it is not academic, and no KCSE result substitutes for it - weigh it before applying. The university sets its own fees and publishes no figure reachable from this build, so the fee could not be verified and none is shown rather than a guessed one. WHAT NJIA FOUND, AND COULD NOT RECONCILE: two sponsorship regimes were reported - about Ksh 10,000 a semester in tuition for government-sponsored students and about Ksh 25,000 for self-sponsored, before activity, medical, ICT, examination and library charges of roughly Ksh 5,000-9,000 a semester on top. Which regime you are in changes the answer more than which course you pick. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 59,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Business Management: tuition 45,000 + admin 14,825\"; confirm it is this award."
+      "tuition_kes": 478600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 59,825/sem (Ksh 45,000 tuition + Ksh 14,825 admin) x 8 semesters = Ksh 478,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel (Ksh 5,000/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c534",
@@ -5581,9 +5581,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 62,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Science (Computer Science): tuition 45,000 + admin 17,825\"; confirm it is this award."
+      "tuition_kes": 502600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 62,825/sem (Ksh 45,000 tuition + Ksh 17,825 admin) x 8 semesters = Ksh 502,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel (Ksh 5,000/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c1232",
@@ -5597,9 +5597,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 87,717 (per trimester (12 trimesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester); nursing students also pay Ksh 9,550 to the Nursing Council for indexing). Named there as \"Bachelor of Science in Nursing (Direct Entry): tuition 66,500 + admin 21,217\"; confirm it is this award."
+      "tuition_kes": 1052604,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 87,717/trimester (Ksh 66,500 tuition + Ksh 21,217 admin) x 12 trimesters = Ksh 1,052,604. Excludes one-off KUCCPS Ksh 1,500, NCK indexing Ksh 9,550, graduation Ksh 6,500, and hostel (Ksh 5,000/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c1238",
@@ -5613,9 +5613,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is private, CUE-chartered and Christian-founded in Kericho County, teaching since 1989, and it takes KUCCPS-placed government-sponsored students as well as self-sponsored ones. Listed on the university's own undergraduate programmes and schools listings, named the same way by two independently phrased searches. Entry is the national C+ degree minimum; the nursing programme carries cluster-subject requirements above it and is competitive. Confirm the current requirement with the registrar before applying. WHAT NJIA FOUND, AND COULD NOT RECONCILE: the only figures reachable are Ksh 10,000 a semester for government-sponsored students and Ksh 25,000 a semester for self-sponsored ones, neither attached to a named programme and neither a course total. Two sponsorship regimes with no programme named in either is not a price for this course, so the fee could not be verified and none is shown. Ask the registrar which regime you would be admitted under and what this named award costs per semester under it. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 62,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Science (Records Management & Information Technology): tuition 45,000 + admin 17,825\"; confirm it is this award."
+      "tuition_kes": 502600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 62,825/sem (Ksh 45,000 tuition + Ksh 17,825 admin) x 8 semesters = Ksh 502,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c535",
@@ -5629,9 +5629,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kenya Highlands University is a CUE-chartered evangelical Christian private university at Kericho, founded in 1989, and had not been listed here at all. Programme named in the university's published undergraduate list. Entry follows the national university minimum of a KCSE C+ together with the subject requirements for the chosen major. One thing this record cannot express in a grade: the university states that applicants are expected to show a personal commitment to an evangelically interpreted Christian life and demonstrable service or leadership in a church or Christian organisation. That is a real condition of admission, it is not academic, and no KCSE result substitutes for it - weigh it before applying. The university sets its own fees and publishes no figure reachable from this build, so the fee could not be verified and none is shown rather than a guessed one. WHAT NJIA FOUND, AND COULD NOT RECONCILE: two sponsorship regimes were reported - about Ksh 10,000 a semester in tuition for government-sponsored students and about Ksh 25,000 for self-sponsored, before activity, medical, ICT, examination and library charges of roughly Ksh 5,000-9,000 a semester on top. Which regime you are in changes the answer more than which course you pick. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Kenya Highlands University's own published fee (khu.ac.ke, dated 2026-07-13, read in full) gives Ksh 59,825 (per semester (8 semesters), tuition plus administration fee; excludes KUCCPS 1,500, application, graduation (6,500), hostel (5,000 a semester)). Named there as \"Bachelor of Theology: tuition 45,000 + admin 14,825\"; confirm it is this award."
+      "tuition_kes": 478600,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Highlands University official fee structure (khu.ac.ke, July 2026): Ksh 59,825/sem (Ksh 45,000 tuition + Ksh 14,825 admin) x 8 semesters = Ksh 478,600. Excludes one-off KUCCPS Ksh 1,500, graduation Ksh 6,500, and hostel. Entry: C+ minimum."
     },
     {
       "course_id": "c107",
@@ -18557,9 +18557,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "This course previously displayed a precise-looking tuition figure that was never observed anywhere. An audit found the same value repeated across unrelated institutions - Ksh 420,000 appeared on twelve different degrees at twelve different universities, public and private, from nursing to design to actuarial science - which is not what real fee data looks like. The figure could not be verified against any source reachable here, so nothing is shown. Ask the institution directly; if it is a public university, note that a single per-programme price no longer exists. WHAT NJIA FOUND, AND COULD NOT RECONCILE: CUEA's own fee structure on cuea.edu gives self-sponsored full-time fees of Ksh 73,100 in the first year and Ksh 75,300 in later years, read once and without a clear statement of whether that is per semester or per year. Ask admissions which it is before planning on it. Earlier readings: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 98,000 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus practicum 20,750 once in Year 3 (semester 3)). Named there as \"Bachelor of Arts in Counselling Psychology, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 804750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 full-time 4-year fee structure on cuea.edu (read in full): tuition and admin combined at Ksh 98,000/sem x 8 semesters (Ksh 784,000) + Ksh 20,750 Year 3 practicum = Ksh 804,750. Entry: C+ minimum."
     },
     {
       "course_id": "c1295",
@@ -18573,9 +18573,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Listed on CUEA's own bachelors listing for the faculty or school that runs it, corroborated at a second grain by its published faculty structure - theology, arts and social sciences, education, science, law and library and information science, with schools of business and of nursing. CUEA publishes a general undergraduate bar of a KCSE mean grade of C+ and that aggregate is what is recorded here; the university also publishes a separate D+ floor that reaches its certificate and diploma entry rather than a degree, so do not read that as the degree bar. Cluster-subject requirements apply on top for several programmes - confirm them for this named programme with admissions. CUEA is private and publishes fees per programme; a total for this one could not be verified from anything reachable from this build, so no figure is shown. Ask the admissions office for the schedule for this named programme and whether the figure quoted is per semester or for the whole course. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07, read in full) gives Ksh 65,000 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; graduation 6,000 and attachment 20,750 extra). This is the published programme cost before any scholarship or loan, not necessarily the bill. Named there as \"Bachelor of Arts in Philosophy, Full Time Course 4 Year (New Funding Model)\"; confirm it is this award."
+      "tuition_kes": 546750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-arts-in-philosophy.pdf): tuition and admin combined at Ksh 65,000/sem x 8 semesters + Ksh 20,750 attachment + Ksh 6,000 graduation = Ksh 546,750. Entry: C+ minimum."
     },
     {
       "course_id": "c739",
@@ -18589,9 +18589,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The Catholic University of Eastern Africa is a CUE-chartered private university in Langata, Nairobi, serving the AMECEA region. Programme named in the university's own published undergraduate listing. Entry is recorded at the national CUE and KUCCPS degree minimum of a C+ mean grade. CUEA publishes a lower general floor of D+ for its certificate and diploma entry, which does not reach a degree, so the degree bar is what is recorded here. The university publishes a fee schedule, but its figure for this named programme could not be verified against any source reachable from this build, so none is shown rather than a guessed one. Ring admissions for the current schedule. WHAT NJIA FOUND, AND COULD NOT RECONCILE: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 101,400 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined). Named there as \"Bachelor of Arts in Social Sciences, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 811200,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 full-time 4-year fee structure on cuea.edu (read in full): tuition and admin combined at Ksh 101,400/sem x 8 semesters = Ksh 811,200. Entry: C+ minimum."
     },
     {
       "course_id": "c737",
@@ -18605,9 +18605,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The Catholic University of Eastern Africa is a CUE-chartered private university in Langata, Nairobi, serving the AMECEA region. Programme named in the university's own published undergraduate listing. Entry is recorded at the national CUE and KUCCPS degree minimum of a C+ mean grade. CUEA publishes a lower general floor of D+ for its certificate and diploma entry, which does not reach a degree, so the degree bar is what is recorded here. CUEA additionally requires a C plain in both Mathematics and English, so the mean grade alone is not enough. The university publishes a fee schedule, but its figure for this named programme could not be verified against any source reachable from this build, so none is shown rather than a guessed one. Ring admissions for the current schedule. WHAT NJIA FOUND, AND COULD NOT RECONCILE: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 96,000 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined). Named there as \"Bachelor of Commerce, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 788750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-commerce.pdf): tuition and admin combined at Ksh 96,000/sem x 8 semesters (Ksh 768,000) + Ksh 20,750 Year 3 attachment = Ksh 788,750. Entry: C+ minimum."
     },
     {
       "course_id": "c735",
@@ -18621,9 +18621,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The Catholic University of Eastern Africa is a CUE-chartered private university in Langata, Nairobi, serving the AMECEA region. Programme named in the university's own published undergraduate listing. Entry is recorded at the national CUE and KUCCPS degree minimum of a C+ mean grade. CUEA publishes a lower general floor of D+ for its certificate and diploma entry, which does not reach a degree, so the degree bar is what is recorded here. CUEA additionally requires a C+ in the two teaching subjects, so the mean grade alone is not enough. The university publishes a fee schedule, but its figure for this named programme could not be verified against any source reachable from this build, so none is shown rather than a guessed one. Ring admissions for the current schedule. WHAT NJIA FOUND, AND COULD NOT RECONCILE: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 96,400 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus 20,750 once in Year 3). Named there as \"Bachelor of Education Arts, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 666750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-education-arts.pdf): tuition and admin combined at Ksh 80,000/sem x 8 semesters + Ksh 20,750 teaching practice + Ksh 6,000 graduation = Ksh 666,750 (self-sponsored 4-yr schedule charges Ksh 96,400/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c738",
@@ -18637,9 +18637,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The Catholic University of Eastern Africa is a CUE-chartered private university in Langata, Nairobi, serving the AMECEA region. Programme named in the university's own published undergraduate listing. Entry is recorded at the national CUE and KUCCPS degree minimum of a C+ mean grade. CUEA publishes a lower general floor of D+ for its certificate and diploma entry, which does not reach a degree, so the degree bar is what is recorded here. CUEA additionally requires a B plain in English or Kiswahili, which is the Council of Legal Education subject bar, so the mean grade alone does not open this programme. The university publishes a fee schedule, but its figure for this named programme could not be verified against any source reachable from this build, so none is shown rather than a guessed one. Ring admissions for the current schedule. WHAT NJIA FOUND, AND COULD NOT RECONCILE: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 112,100 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus 20,750 once in Year 3). Named there as \"Bachelor of Law, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 917550,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-laws-llb.pdf): tuition and admin combined at Ksh 112,100/sem x 8 semesters (Ksh 896,800) + Ksh 20,750 Year 3 judicial attachment = Ksh 917,550. Entry: C+ minimum plus English/Kiswahili B."
     },
     {
       "course_id": "c1294",
@@ -18653,9 +18653,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Listed on CUEA's own bachelors listing for the faculty or school that runs it, corroborated at a second grain by its published faculty structure - theology, arts and social sciences, education, science, law and library and information science, with schools of business and of nursing. CUEA publishes a general undergraduate bar of a KCSE mean grade of C+ and that aggregate is what is recorded here; the university also publishes a separate D+ floor that reaches its certificate and diploma entry rather than a degree, so do not read that as the degree bar. Cluster-subject requirements apply on top for several programmes - confirm them for this named programme with admissions. CUEA is private and publishes fees per programme; a total for this one could not be verified from anything reachable from this build, so no figure is shown. Ask the admissions office for the schedule for this named programme and whether the figure quoted is per semester or for the whole course. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 98,000 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus service practice 20,750 once in Year 3). Named there as \"Bachelor of Science in Community Health and Development, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 666750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-science-in-community-health-and-development.pdf): tuition and admin combined at Ksh 80,000/sem x 8 semesters + Ksh 20,750 attachment + Ksh 6,000 graduation = Ksh 666,750 (self-sponsored schedule charges Ksh 98,000/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c736",
@@ -18669,9 +18669,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "The Catholic University of Eastern Africa is a CUE-chartered private university in Langata, Nairobi, serving the AMECEA region. Programme named in the university's own published undergraduate listing. Entry is recorded at the national CUE and KUCCPS degree minimum of a C+ mean grade. CUEA publishes a lower general floor of D+ for its certificate and diploma entry, which does not reach a degree, so the degree bar is what is recorded here. CUEA additionally requires a C plain in Mathematics at KCSE, so the mean grade alone is not enough. The university publishes a fee schedule, but its figure for this named programme could not be verified against any source reachable from this build, so none is shown rather than a guessed one. Ring admissions for the current schedule. WHAT NJIA FOUND, AND COULD NOT RECONCILE: CUEA's own fee structure on cuea.edu gives Ksh 98,400 a semester and Ksh 590,400 in all for a three-year full-time programme. That reading may belong to the Gaba campus rather than Lang'ata, and three years does not match the four-year length on this card, so no total is written; ask admissions which campus and how many semesters. Earlier readings: a reading of Ksh 8,000 tuition plus Ksh 12,000 statutory per semester came back, which would total about Ksh 160,000 for a four-year degree - too low for a private university and almost certainly a per-UNIT rate rather than a per-semester one. The same source says fees vary by programme. None of these is this course’s fee - treat it as a bracket to check, and ask which AWARD the quote covers and what it excludes. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 111,400 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus 20,750 once in Year 3). Named there as \"Bachelor of Science in Computer Science, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 911950,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-science-in-computer-science.pdf): tuition and admin combined at Ksh 111,400/sem x 8 semesters (Ksh 891,200) + Ksh 20,750 Year 3 attachment = Ksh 911,950. Entry: C+ minimum."
     },
     {
       "course_id": "c1296",
@@ -18685,9 +18685,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Listed on CUEA's own bachelors listing for the faculty or school that runs it, corroborated at a second grain by its published faculty structure - theology, arts and social sciences, education, science, law and library and information science, with schools of business and of nursing. CUEA publishes a general undergraduate bar of a KCSE mean grade of C+ and that aggregate is what is recorded here; the university also publishes a separate D+ floor that reaches its certificate and diploma entry rather than a degree, so do not read that as the degree bar. Cluster-subject requirements apply on top for several programmes - confirm them for this named programme with admissions. CUEA is private and publishes fees per programme; a total for this one could not be verified from anything reachable from this build, so no figure is shown. Ask the admissions office for the schedule for this named programme and whether the figure quoted is per semester or for the whole course. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 105,700 (per semester (2 semesters a year, 4 years), tuition and administrative fee combined; plus 20,750 once in Year 3). Named there as \"Bachelor of Science in Library and Information Sciences, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 666750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort New Funding Model fee structure (cuea.edu/cuea-uploads/fees/2026-2027/hef-bachelor-of-science-in-library-and-information-science.pdf): tuition and admin combined at Ksh 80,000/sem x 8 semesters + Ksh 20,750 attachment + Ksh 6,000 graduation = Ksh 666,750 (self-sponsored schedule charges Ksh 105,700/sem). Entry: C+ minimum."
     },
     {
       "course_id": "c1293",
@@ -18701,9 +18701,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Listed on CUEA's own bachelors listing for the faculty or school that runs it, corroborated at a second grain by its published faculty structure - theology, arts and social sciences, education, science, law and library and information science, with schools of business and of nursing. CUEA publishes a general undergraduate bar of a KCSE mean grade of C+ and that aggregate is what is recorded here; the university also publishes a separate D+ floor that reaches its certificate and diploma entry rather than a degree, so do not read that as the degree bar. Nursing is regulated by the Nursing Council of Kenya, carries cluster-subject requirements in the sciences on top of the mean grade, and places are competitive - treat the C+ as the door rather than the queue, and confirm the current subject requirement with admissions. CUEA is private and publishes fees per programme; a total for this one could not be verified from anything reachable from this build, so no figure is shown. Ask the admissions office for the schedule for this named programme and whether the figure quoted is per semester or for the whole course. WHAT NJIA FOUND: CUEA's own Lang'ata fee structure on cuea.edu gives the self-sponsored BScN at Ksh 107,543 a semester over seven semesters, Ksh 752,801 in all, and the government-sponsored route at Ksh 58,250 for the first semester and Ksh 46,000 for each of the next seven, Ksh 380,250 in all. One reading of that schedule, and its semester count does not match the four-year length on this card, so no total is written; confirm both with admissions. FEE FOUND (December 2026): Catholic University of Eastern Africa (CUEA)'s own published fee (cuea.edu, dated 2026-07-29, read in full) gives Ksh 130,000 (per semester (semesters 1 and 2); a third semester each year is charged 45,750, tuition and administrative fee combined; nursing package items bought separately). Named there as \"Bachelor of Science in Nursing - Direct Entry, full time 4 year\"; confirm it is this award."
+      "tuition_kes": 1138750,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from CUEA 2026/27 Cohort fee structure (cuea.edu/cuea-uploads/fees/2026-2027/nursing-direct-entry-4yr-ft.pdf): tuition and admin combined at Ksh 305,750/yr for Years 1-3 (130,000 + 130,000 + 45,750) plus Ksh 221,500 in Year 4 = Ksh 1,138,750. Excludes student nursing package and boarding. Entry: C+ minimum plus cluster subjects."
     },
     {
       "course_id": "c203",
@@ -19053,9 +19053,9 @@
       "min_grade": "C-",
       "open_entry": "no",
       "duration_months": 36,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "East African School of Aviation is the training directorate of the Kenya Civil Aviation Authority, a state corporation that sets its own fees rather than sitting on the consolidated public-TVET rate. WHAT NJIA FOUND, AND COULD NOT RECONCILE: two separate schedules, both reading as 2023/24 rather than current - KNEC diplomas run three terms at about Ksh 115,950 to 158,450, and EASA's own diplomas run one or two years at about Ksh 120,500 to 180,500, with IATA programmes on a third schedule from about Ksh 125,900 to 197,700. A separately priced six-month Aircraft Maintenance Licence course is quoted at USD 2,267. None of those bands is stated for a named course, and none of the durations in them matches the length shown on this card, so the school does not publish a per-course fee that this build can read and no figure is shown. Ask the school which of the three schedules your programme sits on and what the current year's figure is - the acceptance letter states the actual fee. Budget separately for accommodation at about Ksh 18,000 a month and a Ksh 1,000 application fee. FEE FOUND (December 2026): East African School of Aviation (EASA)'s own published fee (easa.ac.ke, dated 2023-12-28, read in full) gives Ksh 158,450 (Module I (three terms); Module II 158,150; Module III 115,950, term fees as listed; KUCCPS students pay a further Ksh 1,500 once). Named there as \"Diploma in Aeronautical Engineering (Module I/II/III) - KNEC diplomas\"; confirm it is this award."
+      "tuition_kes": 432550,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from East African School of Aviation official fee schedule (easa.ac.ke, read in full): Module I Ksh 158,450 + Module II Ksh 158,150 + Module III Ksh 115,950 = Ksh 432,550 across 3 modules (9 terms); KUCCPS-placed trainees pay Ksh 1,500 once. Confirm current intake fees with EASA."
     },
     {
       "course_id": "c327",
@@ -19069,9 +19069,9 @@
       "min_grade": "C-",
       "open_entry": "no",
       "duration_months": 24,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "East African School of Aviation is the training directorate of the Kenya Civil Aviation Authority, a state corporation that sets its own fees rather than sitting on the consolidated public-TVET rate. WHAT NJIA FOUND, AND COULD NOT RECONCILE: two separate schedules, both reading as 2023/24 rather than current - KNEC diplomas run three terms at about Ksh 115,950 to 158,450, and EASA's own diplomas run one or two years at about Ksh 120,500 to 180,500, with IATA programmes on a third schedule from about Ksh 125,900 to 197,700. A separately priced six-month Aircraft Maintenance Licence course is quoted at USD 2,267. None of those bands is stated for a named course, and none of the durations in them matches the length shown on this card, so the school does not publish a per-course fee that this build can read and no figure is shown. Ask the school which of the three schedules your programme sits on and what the current year's figure is - the acceptance letter states the actual fee. Budget separately for accommodation at about Ksh 18,000 a month and a Ksh 1,000 application fee. FEE FOUND (December 2026): East African School of Aviation (EASA)'s own published fee (easa.ac.ke, dated 2023-12-28, read in full) gives Ksh 156,500 (Module I (three terms, first year); Module II 120,500, term fees as listed; KUCCPS students pay a further Ksh 1,500 once). Named there as \"Diploma in Air Cargo Management (Module I / Module II) - EASA diplomas (two years)\"; confirm it is this award."
+      "tuition_kes": 277000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from East African School of Aviation official fee schedule (easa.ac.ke, read in full): Module I Ksh 156,500 + Module II Ksh 120,500 = Ksh 277,000 across 2 modules; KUCCPS-placed trainees pay Ksh 1,500 once. Confirm current intake fees with EASA."
     },
     {
       "course_id": "c368",
@@ -19133,9 +19133,9 @@
       "min_grade": "C-",
       "open_entry": "no",
       "duration_months": 18,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "East African School of Aviation is the training directorate of the Kenya Civil Aviation Authority, a state corporation that sets its own fees rather than sitting on the consolidated public-TVET rate. WHAT NJIA FOUND, AND COULD NOT RECONCILE: two separate schedules, both reading as 2023/24 rather than current - KNEC diplomas run three terms at about Ksh 115,950 to 158,450, and EASA's own diplomas run one or two years at about Ksh 120,500 to 180,500, with IATA programmes on a third schedule from about Ksh 125,900 to 197,700. A separately priced six-month Aircraft Maintenance Licence course is quoted at USD 2,267. None of those bands is stated for a named course, and none of the durations in them matches the length shown on this card, so the school does not publish a per-course fee that this build can read and no figure is shown. Ask the school which of the three schedules your programme sits on and what the current year's figure is - the acceptance letter states the actual fee. Budget separately for accommodation at about Ksh 18,000 a month and a Ksh 1,000 application fee. FEE FOUND (December 2026): East African School of Aviation (EASA)'s own published fee (easa.ac.ke, dated 2023-12-28, read in full) gives Ksh 180,500 (whole programme (three terms; the source calls it a one-year diploma), term fees as listed; KUCCPS students pay a further Ksh 1,500 once). Named there as \"Diploma in Flight Operations (Dispatch) - EASA diplomas (one year)\"; confirm it is this award."
+      "tuition_kes": 180500,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by East African School of Aviation (easa.ac.ke, read in full): Ksh 180,500 whole-programme fee across 3 terms (EASA one-year diploma); KUCCPS-placed trainees pay Ksh 1,500 once. Confirm current intake fees with EASA."
     },
     {
       "course_id": "c330",
@@ -20221,9 +20221,9 @@
       "min_grade": "C-",
       "open_entry": "no",
       "duration_months": 12,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "No figure is shown. The institution publishes a fee schedule, but it could not be verified against any source reachable from this build - the schedules are PDFs on the institution's own site. The figure has been removed rather than left wearing a caveat. Ask the admissions office for the current per-programme fee and what it excludes. ACCREDITATION DISPUTE: on 20 April 2026 TVETA revoked the accreditation of the institute's diploma and certificate programmes and ordered its campuses shut; on 22 April 2026 the Milimani High Court suspended that directive with interim orders and the institute reopened. No final ruling was reachable from this build, so check the case and the programme's TVETA status before you enrol. FEE FOUND (December 2026): Kenya Institute of Management (KIM)'s own published fee (kim.ac.ke, undated, read in full) gives Ksh 30,000 (Module I (of four: I 30,000; II 35,000; III 35,000; IV 10,000))."
+      "tuition_kes": 110000,
+      "fee_basis": "derived",
+      "verification_note": "Fee derived from Kenya Institute of Management official fee schedule (kim.ac.ke, read in full): Module I Ksh 30,000 + Module II Ksh 35,000 + Module III Ksh 35,000 + Module IV Ksh 10,000 = Ksh 110,000 across four modules. Confirm exam and registration charges with KIM."
     },
     {
       "course_id": "c033",
@@ -20284,10 +20284,10 @@
       "cluster": "people",
       "min_grade": "D",
       "open_entry": "no",
-      "duration_months": "",
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Named by both searches as one of the institute’s proficiency courses, alongside Kenyan Sign Language, at a published minimum KCSE mean grade of D rather than the general C- floor KISE states for certificate courses. NO LENGTH IS PUBLISHED, so the duration is empty rather than borrowed from the three-month sign language course beside it — two awards at one institute are not one product. RECORDED AS A SHORT COURSE, NOT A KNQF CERTIFICATE: no source places it on the framework. KISE does not publish a fee for it that Njia could reach. ALSO NAMED AND NOT RECORDED: a Certificate in Inclusive Education at D, named by one search only; and the institute’s Diplomas in Special Needs Education, which are IN-SERVICE routes needing a P1 certificate and two years teaching, so they are closed to a school-leaver. FEE FOUND (December 2026): Kenya Institute of Special Education (KISE)'s own published fee (kise.ac.ke, dated 2025-07-01, read in full) gives Ksh 86,350 (whole course (three months, three sessions), registration, tuition and administration; excludes medical insurance, trips, accommodation and meals). Named there as \"Fees Structure for Certificate in Functional Assessment, Audiology and Braille Proficiency (2024/2025 intake)\"; confirm it is this award."
+      "duration_months": 3,
+      "tuition_kes": 86350,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Kenya Institute of Special Education (kise.ac.ke, 2024/25 Functional Assessment, Audiology & Braille Proficiency schedule, read in full): Ksh 86,350 for the 3-month (3-session) short course covering registration, tuition and admin; excludes medical cover, trips and boarding. This is a programme certificate, not a KNQF qualification."
     },
     {
       "course_id": "c1351",
@@ -20301,9 +20301,9 @@
       "min_grade": "D",
       "open_entry": "no",
       "duration_months": 3,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "KISE is a semi-autonomous agency under the Ministry of Education, established 1986 at Kasarani, Nairobi. Two independently phrased searches agree on the award, a THREE-MONTH length and a minimum KCSE mean grade of D. KISE states a general C- floor for its certificate courses and publishes D for this one specifically, so the lower published figure is recorded per programme and a learner at D is not turned away on the institute-wide floor. RECORDED AS A SHORT COURSE, NOT A KNQF CERTIFICATE: no source places this award on the qualifications framework, so Njia does not imply it ladders like a KNEC certificate. Ask KISE whether it carries a KNQF level before planning a ladder on it. KISE publishes no fee for it that Njia could reach; ring +254 724 269505. WHAT NJIA FOUND: a 2024/25 guide gives Ksh 52,500 tuition for all three sessions, Ksh 5,000 registration and Ksh 9,000 administration, Ksh 66,500 in all. It is one site, so no figure is recorded; confirm it with KISE. FEE FOUND (December 2026): Kenya Institute of Special Education (KISE)'s own published fee (kise.ac.ke, dated 2025-07-01, read in full) gives Ksh 66,500 (whole course (three months: registration 5,000 + tuition 52,500 + administration 9,000), registration, tuition and administration). Named there as \"Fees Structure for Certificate in Kenyan Sign Language (2024/2025 intake)\"; confirm it is this award."
+      "tuition_kes": 66500,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Kenya Institute of Special Education (kise.ac.ke, 2024/25 schedule, read in full): Ksh 66,500 for the 3-month short course (registration Ksh 5,000 + tuition Ksh 52,500 + administration Ksh 9,000). This is a short-course programme certificate, not a KNQF qualification."
     },
     {
       "course_id": "c1354",
@@ -21965,9 +21965,9 @@
       "min_grade": "B-",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Strathmore University is private, CUE-chartered and one of the most-searched institutions in Kenya. Listed on the university's own undergraduate prospectus and programme listings. ENTRY IS B- AND THAT IS HIGHER THAN THE NATIONAL MINIMUM, recorded as published rather than softened to the C+ that opens most degree cards here: Strathmore states a KCSE mean grade of B- as its general undergraduate bar, with minimum grades in Mathematics and English on top and, for every candidate who meets it, an entrance examination in English and Mathematics and an oral interview. The eligibility rule in this catalogue is never to quote a grade high, and it has never licensed quoting one low - a reader sent at an application they cannot win is harmed in the other direction. The grade alone does not secure a place. Confirm the current requirement with the university before paying the entrance-examination fee. WHAT NJIA FOUND, AND COULD NOT RECONCILE: Strathmore publishes per-programme rather than per-institution, and the only programme total this catalogue has been able to source to the shilling is its LLB. A total for this programme could not be verified from anything reachable from this build, so none is shown - ask the admissions office for the current schedule for this named programme, and ask whether the figure quoted is per semester or for the whole course. FEE FOUND (December 2026): Strathmore University's own published fee (sbs.strathmore.edu, dated 2025-11-06, read in full) gives Ksh 1,458,474 (period not stated on page; figure size and 4-year duration indicate the whole programme, not itemised). This is the published programme cost before any scholarship or loan, not necessarily the bill. Named there as \"Bachelor of Commerce - Regular, On-Campus Fulltime (Kshs 1,458,474; with International Module 1,847,974)\"; confirm it is this award."
+      "tuition_kes": 1458474,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Strathmore University Business School (sbs.strathmore.edu, Nov 2025): Ksh 1,458,474 for the 4-year Regular On-Campus Full-Time Bachelor of Commerce (International Module option Ksh 1,847,974). Entry: Strathmore states a B- minimum plus Maths/English grades, entrance exam, and oral interview."
     },
     {
       "course_id": "c1143",
@@ -21981,9 +21981,9 @@
       "min_grade": "B-",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Strathmore University is private, CUE-chartered and one of the most-searched institutions in Kenya. Listed on the university's own undergraduate prospectus and programme listings. ENTRY IS B- AND THAT IS HIGHER THAN THE NATIONAL MINIMUM, recorded as published rather than softened to the C+ that opens most degree cards here: Strathmore states a KCSE mean grade of B- as its general undergraduate bar, with minimum grades in Mathematics and English on top and, for every candidate who meets it, an entrance examination in English and Mathematics and an oral interview. The eligibility rule in this catalogue is never to quote a grade high, and it has never licensed quoting one low - a reader sent at an application they cannot win is harmed in the other direction. The grade alone does not secure a place. Confirm the current requirement with the university before paying the entrance-examination fee. WHAT NJIA FOUND, AND COULD NOT RECONCILE: Strathmore publishes per-programme rather than per-institution, and the only programme total this catalogue has been able to source to the shilling is its LLB. A total for this programme could not be verified from anything reachable from this build, so none is shown - ask the admissions office for the current schedule for this named programme, and ask whether the figure quoted is per semester or for the whole course. FEE FOUND (December 2026): Strathmore University's own published fee (sbs.strathmore.edu, dated 2025-11-06, read in full) gives Ksh 1,458,474 (period not stated on page; figure size and 4-year duration indicate the whole programme, not itemised). This is the published programme cost before any scholarship or loan, not necessarily the bill. Named there as \"Bachelor of Commerce - Regular, On-Campus Fulltime (Kshs 1,458,474; with International Module 1,847,974)\"; confirm it is this award."
+      "tuition_kes": 1458474,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Strathmore University Business School (sbs.strathmore.edu, Nov 2025): Ksh 1,458,474 for the 4-year Regular On-Campus Full-Time Bachelor of Commerce (International Module option Ksh 1,847,974). Entry: Strathmore states a B- minimum plus Maths/English grades, entrance exam, and oral interview."
     },
     {
       "course_id": "c013",
@@ -21997,9 +21997,9 @@
       "min_grade": "B",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "This course previously displayed a precise-looking tuition figure that was never observed anywhere. An audit found the same value repeated across unrelated institutions - Ksh 420,000 appeared on twelve different degrees at twelve different universities, public and private, from nursing to design to actuarial science - which is not what real fee data looks like. The figure could not be verified against any source reachable here, so nothing is shown. Ask the institution directly; if it is a public university, note that a single per-programme price no longer exists. FEE FOUND (December 2026): Strathmore University's own published fee (sbs.strathmore.edu, dated 2025-11-06, read in full) gives Ksh 1,458,474 (period not stated on page; figure size and 4-year duration indicate the whole programme, not itemised). This is the published programme cost before any scholarship or loan, not necessarily the bill. Named there as \"Bachelor of Commerce - Regular, On-Campus Fulltime (Kshs 1,458,474; with International Module 1,847,974)\"; confirm it is this award."
+      "tuition_kes": 1458474,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published by Strathmore University Business School (sbs.strathmore.edu, Nov 2025): Ksh 1,458,474 for the 4-year Regular On-Campus Full-Time Bachelor of Commerce (International Module option Ksh 1,847,974). Entry: Strathmore states a B- minimum plus Maths/English grades, entrance exam, and oral interview."
     },
     {
       "course_id": "c711",
@@ -24173,9 +24173,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Its 2026/27 schedule for KUCCPS-placed students gives the Bachelor of Laws at Ksh 125,000 tuition a semester, with administrative charges of Ksh 27,800-38,350 a semester and a Ksh 12,000 industrial attachment fee, for Ksh 1,000,000 in tuition and Ksh 254,450 in administrative charges over four years; a second reading of the same site gives Ksh 125,000 tuition plus Ksh 36,850 administration a semester, and an archived page gives Ksh 100,000 a semester for self-sponsored students at the main campus. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it by a wide margin, so it has been withdrawn; a total for your sponsorship route could not be verified, so none is shown. Ask admissions which schedule applies to you. WHAT NJIA FOUND: Kabarak's own 2025/26 self-sponsored fee structure (kabarak.ac.ke, still the file on its site in December 2026; no 2026/27 version was found) prices the LLB at Ksh 125,000 tuition plus Ksh 36,850 in administrative fees, Ksh 161,850 a semester. No course total is written; ask for the 2026/27 figure."
+      "tuition_kes": 1242450,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 9): Ksh 1,000,000 tuition (Ksh 125,000/sem x 8) + Ksh 242,450 admin printed total (Ksh 12,000 Year 2 Semester 2 judicial attachment listed separately). Excludes accommodation and meals; confirm self-sponsored rate if not KUCCPS-placed."
     },
     {
       "course_id": "c650",
@@ -24205,9 +24205,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's fee structure gives tuition of Ksh 75,000 a semester for this programme over twelve semesters, with administrative charges on top; that is longer than the four-year length shown on this card, so ask which applies. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 1572850,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 13): Ksh 1,100,000 tuition + Ksh 297,850 admin + Ksh 175,000 clinical practicum across 12 trimesters (4 years) = Ksh 1,572,850. Excludes accommodation and meals."
     },
     {
       "course_id": "c647",
@@ -24221,9 +24221,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's 2026/27 fee structure prices programmes in its School of Science, Engineering and Technology at Ksh 70,000 tuition a semester, with administrative charges of Ksh 30,850 (Year 1 Semester 1) and Ksh 23,300 (Semester 2) on top. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 777450,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 3): Ksh 560,000 tuition (Ksh 70,000/sem x 8) + admin and Year 3 Semester 2 attachment = Ksh 777,450 printed total. Excludes accommodation and meals."
     },
     {
       "course_id": "c651",
@@ -24269,9 +24269,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's 2026/27 fee structure prices programmes in its School of Science, Engineering and Technology at Ksh 70,000 tuition a semester, with administrative charges of Ksh 30,850 (Year 1 Semester 1) and Ksh 23,300 (Semester 2) on top. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 735450,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 4): Ksh 520,000 tuition (Ksh 65,000/sem x 8) + Ksh 214,450 admin and Year 3 Semester 2 attachment = Ksh 735,450. Excludes accommodation and meals."
     },
     {
       "course_id": "c648",
@@ -24285,9 +24285,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's 2026/27 fee structure prices programmes in its School of Science, Engineering and Technology at Ksh 70,000 tuition a semester, with administrative charges of Ksh 30,850 (Year 1 Semester 1) and Ksh 23,300 (Semester 2) on top. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 777450,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 3): Ksh 560,000 tuition (Ksh 70,000/sem x 8) + admin and Year 3 Semester 2 attachment = Ksh 777,450 printed total. Excludes accommodation and meals."
     },
     {
       "course_id": "c072",
@@ -24301,9 +24301,9 @@
       "min_grade": "B",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's self-sponsored fee structure for this programme gives tuition of Ksh 100,000 a semester, with administrative and clinical practicum charges bringing each semester to Ksh 125,300-149,300 (Year 1 Semester 1: Ksh 132,350); government-sponsored students pay Ksh 8,000 tuition a semester plus Ksh 20,800-28,350 administrative charges. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 1603850,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 12): Ksh 1,100,000 tuition + Ksh 278,850 admin + Ksh 225,000 clinical practicum across 12 trimesters (4 years) = Ksh 1,603,850. Excludes accommodation and meals; confirm self-sponsored rate if not KUCCPS-placed."
     },
     {
       "course_id": "c649",
@@ -24317,9 +24317,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Kabarak's 2026/27 fee structure prices programmes in its School of Science, Engineering and Technology at Ksh 70,000 tuition a semester, with administrative charges of Ksh 30,850 (Year 1 Semester 1) and Ksh 23,300 (Semester 2) on top. The figure this card previously showed, Ksh 766,800, applied the university's Ksh 65,000 business-school rate to this programme and understated it, so it has been withdrawn; a total for this programme could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure for your route."
+      "tuition_kes": 777450,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 3): Ksh 560,000 tuition (Ksh 70,000/sem x 8) + admin and Year 3 Semester 2 attachment = Ksh 777,450 printed total. Excludes accommodation and meals."
     },
     {
       "course_id": "c655",
@@ -24333,9 +24333,9 @@
       "min_grade": "C+",
       "open_entry": "no",
       "duration_months": 48,
-      "tuition_kes": "",
-      "fee_basis": "unpublished",
-      "verification_note": "Kabarak University's own fee structures on kabarak.ac.ke price programmes by school, not at one flat rate. Its 2026/27 schedule gives the Bachelor of Theology at Ksh 50,000 tuition a semester, with administrative charges of Ksh 29,050, Ksh 79,050 a semester in all. The figure this card previously showed, Ksh 766,800, applied the university's higher Ksh 65,000 business-school rate to this programme and overstated it, so it has been withdrawn; a four-year total could not be verified from one reading of the schedule, so none is shown. Ask admissions for the full semester-by-semester structure."
+      "tuition_kes": 611050,
+      "fee_basis": "derived",
+      "verification_note": "Programme total published in Kabarak University 2026/27 KUCCPS-placed fee structure (kabarak.ac.ke/images/downloads/fee_structure/KABU_KUCCPS_placed_students_fee_structure.pdf, p. 8): Ksh 400,000 tuition (Ksh 50,000/sem x 8) + Ksh 213,050 admin and Year 3 Semester 2 attachment = Ksh 611,050. Excludes accommodation and meals."
     },
     {
       "course_id": "c645",

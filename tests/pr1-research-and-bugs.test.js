@@ -41,9 +41,12 @@ function loadScripts(relPaths, extraGlobals = {}) {
   return ctx;
 }
 
-test('HEF_BANDS exposes all 5 official bands summing to 100% each', () => {
-  const ctx = loadScripts(['data/funding.js']);
-  const bands = vm.runInContext('HEF_BANDS', ctx);
+test('HEF_BANDS exposes all 5 official bands summing to 100% each and aligns with SCFM_HOUSEHOLD_SHARE and private_uni estimator', () => {
+  const ctx = loadScripts(['data/funding.js', 'js/readiness.js'], {
+    AppState: { decideFilters: {} },
+    formatKes: (n) => 'Ksh ' + Number(n).toLocaleString('en-KE')
+  });
+  const { HEF_BANDS: bands, SCFM_HOUSEHOLD_SHARE: scfm, computeHefGapEstimate } = vm.runInContext('({ HEF_BANDS, SCFM_HOUSEHOLD_SHARE, computeHefGapEstimate })', ctx);
   assert.ok(Array.isArray(bands), 'HEF_BANDS should be an array');
   assert.equal(bands.length, 5, 'HEF_BANDS should list Bands 1 through 5');
   bands.forEach((b, idx) => {
@@ -51,6 +54,13 @@ test('HEF_BANDS exposes all 5 official bands summing to 100% each', () => {
     assert.equal(b.scholarshipPct + b.loanPct + b.householdPct, 100, `Band ${b.band} shares must sum to 100%`);
     assert.ok(b.upkeepKes > 0, `Band ${b.band} should carry a positive upkeep loan figure`);
   });
+  assert.equal(scfm.householdSharePctMin, bands[0].householdPct, 'SCFM household floor must match Band 1 (5%)');
+  const pub = computeHefGapEstimate({ programmeType: 'public_uni', band: 2, annualTuitionKes: 200000, accommodation: 'home', extraBursaryKes: 0 });
+  const priv = computeHefGapEstimate({ programmeType: 'private_uni', band: 2, annualTuitionKes: 200000, accommodation: 'home', extraBursaryKes: 0 });
+  assert.equal(pub.scholarshipKes, 120000, 'Public Band 2 gets 60% scholarship');
+  assert.equal(priv.scholarshipKes, 0, 'Private university gets 0% government scholarship');
+  assert.equal(priv.tuitionLoanKes, pub.tuitionLoanKes, 'Private university keeps Band 2 HELB tuition loan share');
+  assert.ok(priv.netHouseholdAnnual > pub.netHouseholdAnnual, 'Private university leaves larger household gap than public at same tuition and band');
 });
 
 test('data/regulators.js covers key Kenyan statutory licensing bodies and matches accurately', () => {

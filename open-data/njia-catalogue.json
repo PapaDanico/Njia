@@ -1,8 +1,8 @@
 {
   "source": "Njia — njiacareerpathways.work",
   "generated_from": "data/courses.js + data/institutions.js",
-  "course_count": 2010,
-  "institution_count": 336,
+  "course_count": 2030,
+  "institution_count": 337,
   "county_count": 47,
   "column_notes": {
     "min_grade": "Empty means the course states no minimum grade — open entry, the most permissive value, not a missing one.",
@@ -3552,6 +3552,38 @@
       "tuition_kes": "",
       "fee_basis": "unpublished",
       "verification_note": "Tom Mboya University is in Homa Bay and was elevated from a constituent college of Maseno University to a full chartered university in 2022. Only programmes named on its own listing are recorded here. It publishes a general minimum of an aggregate C+ at KCSE with a C plain in Mathematics, or two principal passes at A-level, or a recognised diploma in a related area, which admits with exemptions. Individual programmes ask for more: the Bachelor of Science in Mathematical Sciences requires a B- in Mathematics. Subject requirements are stated here rather than in the mean-grade field, because a learner who clears the mean grade still has to read what else is asked. This is a competitive programme: the published mean grade is the bar for being CONSIDERED, and places are awarded on KUCCPS cluster points, which run well above the minimum in most years. Treat C+ as the floor for applying rather than as a likely offer, and check the previous year's cut-off for this programme on the KUCCPS portal before choosing it. The university does not publish a per-programme price for this course. /help/ sets out the five bands."
+    },
+    {
+      "course_id": "c2058",
+      "course_name": "Craft Certificate in Building Technology",
+      "institution": "Bishop Locati Technical Training Institute",
+      "institution_id": "bishop_locati_tti",
+      "county": "Isiolo",
+      "ownership": "private",
+      "level": "certificate",
+      "cluster": "maker",
+      "min_grade": "D",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on the official TVETA accredited institutions register (tveta.go.ke/accredited-institutions/tveta-private-tvc-0027-2022, Bishop Locati Technical Training Institute - Isiolo, course code KNC147, KNEC, licensed to 19 April 2027), January 2027. The institution does not publish a fee schedule online; confirm current termly tuition and KNEC exam fees directly with the institute."
+    },
+    {
+      "course_id": "c2059",
+      "course_name": "Diploma in Secretarial Studies",
+      "institution": "Bishop Locati Technical Training Institute",
+      "institution_id": "bishop_locati_tti",
+      "county": "Isiolo",
+      "ownership": "private",
+      "level": "diploma",
+      "cluster": "business",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on the official TVETA accredited institutions register (tveta.go.ke/accredited-institutions/tveta-private-tvc-0027-2022, Bishop Locati Technical Training Institute - Isiolo, course code KNC307, KNEC, licensed to 19 April 2027), January 2027. The institution does not publish a fee schedule online; confirm current termly tuition and KNEC exam fees directly with the institute."
     },
     {
       "course_id": "c1901",
@@ -12578,6 +12610,22 @@
       "verification_note": "KMTC Lamu Campus serves Lamu County, where it is the main provider of health training. Named on this campus’s own course list, not inferred from KMTC’s national one. KMTC publishes a minimum KCSE mean grade of C- for every certificate programme, with the cluster-subject requirement on top, so the C- is needed overall AND the subject grades. Certificate courses run two years, except nursing which runs two and a half. KMTC publishes one national fee structure for every campus: Ksh 82,200 in Year 1 and Ksh 78,000 each subsequent year, 2025/26 (kmtc.ac.ke, August 2026). Total here is that schedule multiplied out by course length. Tuition only - accommodation and meals are extra, and some programmes add a published Year 1 skills-lab fee. A non-refundable Ksh 1,500 application fee applies. Confirm with the campus before paying."
     },
     {
+      "course_id": "c2060",
+      "course_name": "Certificate in Kenya Enrolled Community Health Nursing",
+      "institution": "Kenya Medical Training College (KMTC) — Lamu Campus",
+      "institution_id": "kmtc_lamu",
+      "county": "Lamu",
+      "ownership": "public",
+      "level": "certificate",
+      "cluster": "carer",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": 160200,
+      "fee_basis": "derived",
+      "verification_note": "Listed for KMTC Lamu Campus in the official KUCCPS KMTC September 2025 pre-service placement advert (kuccps.net, item 4). Fee derived from KMTC 2025/26 national schedule (Ksh 82,200 Year 1 + Ksh 78,000/yr thereafter). Confirm current intake campus availability and subject requirements on students.kuccps.ac.ke."
+    },
+    {
       "course_id": "c877",
       "course_name": "Certificate in Orthopaedic Plaster Technology",
       "institution": "Kenya Medical Training College (KMTC) — Lamu Campus",
@@ -12736,6 +12784,22 @@
       "tuition_kes": "",
       "fee_basis": "unpublished",
       "verification_note": "Listed on the KUCCPS student portal as a Level 5 programme at Lamu East Technical and Vocational College with a minimum KCSE mean grade of D. No programme length is published anywhere reachable, so the consolidated Ksh 67,189 annual rate cannot be scaled and no total is shown: the fee could not be verified. Confirm the programme code and intake on the KUCCPS portal."
+    },
+    {
+      "course_id": "c2061",
+      "course_name": "Craft Certificate in Electrical and Electronics Technology",
+      "institution": "Lamu East Technical and Vocational College",
+      "institution_id": "lamu_east_tvc",
+      "county": "Lamu",
+      "ownership": "public",
+      "level": "certificate",
+      "cluster": "maker",
+      "min_grade": "D",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": 134378,
+      "fee_basis": "derived",
+      "verification_note": "Listed in TVETA/KUCCPS approved electrical engineering department offerings for Lamu East TVC (Kizingitini, Pate Island, Lamu County). Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
     },
     {
       "course_id": "c1972",
@@ -15186,6 +15250,22 @@
       "verification_note": "Fee derived from the government's consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026, as announced by government and reported by Eastleigh Voice/sector coverage, August 2026), scaled to course duration. Institutes bill per term/year and per-course amounts can differ - confirm with the registrar. Laisamis Technical and Vocational College is a public institution established and registered under the TVET Act, on the Isiolo-Marsabit highway, with departments in applied sciences, automotive, electrical and electronics, ICT, business and mechanical, building and civil engineering (laisamistech.ac.ke and Kenyan education-sector coverage, cross-checked August 2026). Published entry: C- and above for diplomas, D+ and above for certificates, and artisan courses open-ended."
     },
     {
+      "course_id": "c2055",
+      "course_name": "Diploma in Accountancy",
+      "institution": "Laisamis Technical and Vocational College",
+      "institution_id": "laisamis_tvc",
+      "county": "Marsabit",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "numbers",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Laisamis Technical and Vocational College official Business department page (laisamistech.ac.ke/business.html, Accountancy Diploma, KNEC), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
       "course_id": "c453",
       "course_name": "Diploma in Building Technology",
       "institution": "Laisamis Technical and Vocational College",
@@ -15216,6 +15296,22 @@
       "tuition_kes": 201567,
       "fee_basis": "derived",
       "verification_note": "Listed in KUCCPS TVET placement records for Laisamis TVC (Marsabit County). Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
+      "course_id": "c2054",
+      "course_name": "Diploma in Information Technology Technician (Level 6)",
+      "institution": "Laisamis Technical and Vocational College",
+      "institution_id": "laisamis_tvc",
+      "county": "Marsabit",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "tech",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Laisamis Technical and Vocational College official ICT department page (laisamistech.ac.ke/ict.html, Information Technology Technician Level 6, 3-year TVET-CDACC), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
     },
     {
       "course_id": "c1916",
@@ -27458,6 +27554,38 @@
       "verification_note": "Qualification is a TVET CDACC national curriculum at Level 5, so the same competencies and external assessment apply wherever it is taught. Entry at Level 4/5 is a KCSE mean grade of D plain. Fee derived from the government's consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026, announced by Education CS Julius Migos Ogamba on 6 March 2026 and reported across Kenyan sector coverage), scaled to course duration. Institutes bill per term and per-course amounts differ — confirm with the registrar, and confirm the college is currently accredited to assess this qualification."
     },
     {
+      "course_id": "c2045",
+      "course_name": "Certificate in Plumbing (Level 5)",
+      "institution": "Samburu Technical and Vocational College",
+      "institution_id": "samburutvc",
+      "county": "Samburu",
+      "ownership": "public",
+      "level": "certificate",
+      "cluster": "maker",
+      "min_grade": "D",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": 134378,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Samburu Technical and Vocational College official course portal (samburutechnical.ac.ke/application?page=8, Plumbing Level 5, 2 years CBET, KCSE D), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
+      "course_id": "c2046",
+      "course_name": "Certificate in Refrigeration and Air Conditioning (Level 5)",
+      "institution": "Samburu Technical and Vocational College",
+      "institution_id": "samburutvc",
+      "county": "Samburu",
+      "ownership": "public",
+      "level": "certificate",
+      "cluster": "maker",
+      "min_grade": "D",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": 134378,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Samburu Technical and Vocational College official course portal (samburutechnical.ac.ke/application?page=5, Refrigeration & Air Conditioning Level 5, 2 years, KCSE D), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
       "course_id": "c288",
       "course_name": "Certificate in Store Keeping (CDACC Level 5)",
       "institution": "Samburu Technical and Vocational College",
@@ -27490,6 +27618,38 @@
       "verification_note": "Fee derived from the government's consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026, as announced by government and reported by Eastleigh Voice/sector coverage, August 2026), scaled to course duration. Institutes bill per term/year and per-course amounts can differ - confirm with the registrar."
     },
     {
+      "course_id": "c2042",
+      "course_name": "Diploma in Business Management (Level 6)",
+      "institution": "Samburu Technical and Vocational College",
+      "institution_id": "samburutvc",
+      "county": "Samburu",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "business",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Samburu Technical and Vocational College official course portal (samburutechnical.ac.ke/application, Business Studies, Computing & Informatics, Level 6, 3 years, KCSE C-), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
+      "course_id": "c2043",
+      "course_name": "Diploma in Civil Engineering (Level 6)",
+      "institution": "Samburu Technical and Vocational College",
+      "institution_id": "samburutvc",
+      "county": "Samburu",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "maker",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Samburu Technical and Vocational College official course portal (samburutechnical.ac.ke/application?page=5, Building & Civil Engineering, Level 6, 3 years, KCSE C-), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
+    },
+    {
       "course_id": "c176",
       "course_name": "Diploma in Electrical Engineering",
       "institution": "Samburu Technical and Vocational College",
@@ -27520,6 +27680,22 @@
       "tuition_kes": 134378,
       "fee_basis": "derived",
       "verification_note": "Fee derived from the government's consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026, as announced by government and reported by Eastleigh Voice/sector coverage, August 2026), scaled to course duration. Institutes bill per term/year and per-course amounts can differ - confirm with the registrar."
+    },
+    {
+      "course_id": "c2044",
+      "course_name": "Diploma in Social Work (Level 6)",
+      "institution": "Samburu Technical and Vocational College",
+      "institution_id": "samburutvc",
+      "county": "Samburu",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "people",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 24,
+      "tuition_kes": 134378,
+      "fee_basis": "derived",
+      "verification_note": "Verified on Samburu Technical and Vocational College official course portal (samburutechnical.ac.ke/application?page=9, Liberal Studies, Level 6, 2 years, KCSE C-), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the college registrar."
     },
     {
       "course_id": "c177",
@@ -28338,6 +28514,22 @@
       "verification_note": "Taita Taveta University is public and CUE-chartered at Voi, and it is Kenya's mining university - a declared Centre of Excellence in Mining, Environmental Engineering and Resource Management, with a School of Mines and Engineering that has no real equivalent in this catalogue. Its four schools are Mines and Engineering, Business Economics and Social Sciences, Science and Informatics, and Agriculture Earth and Environmental Sciences. Listed on the university's own academic programmes listing. Entry is the national KUCCPS degree minimum of C+, the door rather than the queue; engineering carries mathematics and physics requirements above it. No per-programme price exists to quote: Kenya retired the Differentiated Unit Cost in May 2023 for the Student-Centred Funding Model, under which what a student pays is set by an assessed means band, so the fee could not be verified as a course total."
     },
     {
+      "course_id": "c2057",
+      "course_name": "Bachelor of Economics",
+      "institution": "Taita Taveta University",
+      "institution_id": "ttu",
+      "county": "Taita-Taveta",
+      "ownership": "public",
+      "level": "degree",
+      "cluster": "numbers",
+      "min_grade": "C+",
+      "open_entry": "no",
+      "duration_months": 48,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on Taita Taveta University official programmes portal (ttu.ac.ke/programmes/ and TTU Course Brochure 2024/2025), January 2027. Public university degree: the institution does not publish a single flat out-of-pocket fee because what you pay depends on your assessed HEF/TEFA household band."
+    },
+    {
       "course_id": "c1216",
       "course_name": "Bachelor of Science in Computer Science",
       "institution": "Taita Taveta University",
@@ -28384,6 +28576,22 @@
       "tuition_kes": "",
       "fee_basis": "unpublished",
       "verification_note": "Taita Taveta University is CUE-chartered and places through KUCCPS as institution 1091 (cross-reported August 2026). A published fee structure exists but the per-programme figure could not be verified from any reachable source, so none is shown rather than a guessed one. The C+ shown is Kenya's statutory university entry floor, not this programme's cut-off, which KUCCPS sets each cycle. Confirm both with the university."
+    },
+    {
+      "course_id": "c2056",
+      "course_name": "Bachelor of Science in Information Technology",
+      "institution": "Taita Taveta University",
+      "institution_id": "ttu",
+      "county": "Taita-Taveta",
+      "ownership": "public",
+      "level": "degree",
+      "cluster": "tech",
+      "min_grade": "C+",
+      "open_entry": "no",
+      "duration_months": 48,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on Taita Taveta University official programmes portal (ttu.ac.ke/programmes/bachelor-of-science-in-information-technology and TTU Course Brochure 2024/2025), January 2027. Public university degree: the institution does not publish a single flat out-of-pocket fee because what you pay depends on your assessed HEF/TEFA household band."
     },
     {
       "course_id": "c1215",
@@ -29410,6 +29618,38 @@
       "verification_note": "The polytechnic was established in 1980 with Swedish International Development Agency support and constituted by Legal Notice 95 of 2016; TVETA registration TVETA/PUBLIC/NP/0001/2017. Its agriculture department publishes this ladder itself: diplomas at a KCSE C- over three years, craft certificates at D+ over two, and artisan courses at D- and below over one year, with January, May and September intakes. Fee derived from the government’s consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026), scaled to course duration. Institutes bill per term and per-course amounts can differ — confirm with the registrar."
     },
     {
+      "course_id": "c2048",
+      "course_name": "Diploma in Building Technology",
+      "institution": "Kitale National Polytechnic",
+      "institution_id": "kitale_poly",
+      "county": "Trans Nzoia",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "maker",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on The Kitale National Polytechnic official website (kitalenationalpolytechnic.ac.ke/department-details/building-and-civil-engineering), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the polytechnic registrar."
+    },
+    {
+      "course_id": "c2047",
+      "course_name": "Diploma in Civil Engineering",
+      "institution": "Kitale National Polytechnic",
+      "institution_id": "kitale_poly",
+      "county": "Trans Nzoia",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "maker",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on The Kitale National Polytechnic official website (kitalenationalpolytechnic.ac.ke/department-details/building-and-civil-engineering and courses-details/diploma-in-civil-engineering), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the polytechnic registrar."
+    },
+    {
       "course_id": "c1363",
       "course_name": "Diploma in Entrepreneurial Agriculture",
       "institution": "Kitale National Polytechnic",
@@ -29440,6 +29680,38 @@
       "tuition_kes": 201567,
       "fee_basis": "derived",
       "verification_note": "The polytechnic was established in 1980 with Swedish International Development Agency support and constituted by Legal Notice 95 of 2016; TVETA registration TVETA/PUBLIC/NP/0001/2017. Its agriculture department publishes this ladder itself: diplomas at a KCSE C- over three years, craft certificates at D+ over two, and artisan courses at D- and below over one year, with January, May and September intakes. Fee derived from the government’s consolidated annual public-TVET fee of Ksh 67,189 (inclusive of assessment fees, effective May 2026), scaled to course duration. Institutes bill per term and per-course amounts can differ — confirm with the registrar. The department also runs an artisan tier in agriculture at that published D- and below bar, so an E clears it, but no reachable source names the artisan award itself — ring the polytechnic for the title before applying to it."
+    },
+    {
+      "course_id": "c2049",
+      "course_name": "Diploma in Quantity Surveying",
+      "institution": "Kitale National Polytechnic",
+      "institution_id": "kitale_poly",
+      "county": "Trans Nzoia",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "numbers",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on The Kitale National Polytechnic official website (kitalenationalpolytechnic.ac.ke/department-details/building-and-civil-engineering), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the polytechnic registrar."
+    },
+    {
+      "course_id": "c2050",
+      "course_name": "Diploma in Water Technology",
+      "institution": "Kitale National Polytechnic",
+      "institution_id": "kitale_poly",
+      "county": "Trans Nzoia",
+      "ownership": "public",
+      "level": "diploma",
+      "cluster": "maker",
+      "min_grade": "C-",
+      "open_entry": "no",
+      "duration_months": 36,
+      "tuition_kes": 201567,
+      "fee_basis": "derived",
+      "verification_note": "Verified on The Kitale National Polytechnic official website (kitalenationalpolytechnic.ac.ke/department-details/building-and-civil-engineering), January 2027. Fee derived from the government consolidated public-TVET rate of Ksh 67,189/yr scaled to programme length. Confirm termly charges and modular duration with the polytechnic registrar."
     },
     {
       "course_id": "c298",
@@ -29826,6 +30098,38 @@
       "verification_note": "Verified on the KUCCPS student portal (Turkana University College, code 1570 series) and tuc.ac.ke, December 2026. Public university degree: the institution does not publish a single flat programme fee because what you pay depends on your assessed HEF/TEFA household band."
     },
     {
+      "course_id": "c2051",
+      "course_name": "Bachelor of Science in Computer Science",
+      "institution": "Turkana University College",
+      "institution_id": "tuc",
+      "county": "Turkana",
+      "ownership": "public",
+      "level": "degree",
+      "cluster": "tech",
+      "min_grade": "C+",
+      "open_entry": "no",
+      "duration_months": 48,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on Turkana University College official programmes table (tuc.ac.ke/all-programmes/, School of Science & Technology, published annual full programme cost Ksh 306,000/yr), January 2027. Public university degree: the institution does not publish a single flat out-of-pocket fee because what you pay depends on your assessed HEF/TEFA household band."
+    },
+    {
+      "course_id": "c2053",
+      "course_name": "Bachelor of Science in Economics",
+      "institution": "Turkana University College",
+      "institution_id": "tuc",
+      "county": "Turkana",
+      "ownership": "public",
+      "level": "degree",
+      "cluster": "numbers",
+      "min_grade": "C+",
+      "open_entry": "no",
+      "duration_months": 48,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on Turkana University College official programmes table (tuc.ac.ke/all-programmes/, School of Business & Economics, published annual full programme cost Ksh 183,000/yr), January 2027. Public university degree: the institution does not publish a single flat out-of-pocket fee because what you pay depends on your assessed HEF/TEFA household band."
+    },
+    {
       "course_id": "c1591",
       "course_name": "Bachelor of Science in Environmental Science",
       "institution": "Turkana University College",
@@ -29840,6 +30144,22 @@
       "tuition_kes": "",
       "fee_basis": "unpublished",
       "verification_note": "Verified on the KUCCPS student portal (Turkana University College, code 1570 series) and tuc.ac.ke, December 2026. Public university degree: the institution does not publish a single flat programme fee because what you pay depends on your assessed HEF/TEFA household band."
+    },
+    {
+      "course_id": "c2052",
+      "course_name": "Bachelor of Science in Natural Resources Management",
+      "institution": "Turkana University College",
+      "institution_id": "tuc",
+      "county": "Turkana",
+      "ownership": "public",
+      "level": "degree",
+      "cluster": "maker",
+      "min_grade": "C+",
+      "open_entry": "no",
+      "duration_months": 48,
+      "tuition_kes": "",
+      "fee_basis": "unpublished",
+      "verification_note": "Verified on Turkana University College official programmes table (tuc.ac.ke/all-programmes/, School of Science & Technology, published annual full programme cost Ksh 275,000/yr), January 2027. Public university degree: the institution does not publish a single flat out-of-pocket fee because what you pay depends on your assessed HEF/TEFA household band."
     },
     {
       "course_id": "c1593",

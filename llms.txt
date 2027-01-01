@@ -1,7 +1,7 @@
 # Njia — data-driven career pathways for Kenyan youth
 
 > Free, offline-capable guidance for Kenyan school leavers deciding what to do
-> after KCSE. 1982 courses at 336 institutions across all
+> after KCSE. 2010 courses at 336 institutions across all
 > 47 counties, with entry grades, tuition and — unusually — a statement of where
 > every fee figure came from. Independent of KUCCPS, HELB and every institution listed.
 > No account, no cost, and nothing a user enters leaves their device.
@@ -12,7 +12,7 @@
   tier that takes an E, which most course listings omit entirely.
 - Tuition figures WITH PROVENANCE. Every fee is classified: published by the
   institution for that course, derived from a published rate, illustrative, or
-  not published at all. 1982 courses carry this. Almost no other
+  not published at all. 2010 courses carry this. Almost no other
   Kenyan source states which of its numbers it can stand behind.
 - County-level provision gaps — which counties list nothing a learner with an E
   can enter, and which qualification tier is missing.
@@ -27,7 +27,7 @@
   means-tested Student-Centred Funding Model what a student pays depends on an
   assessed band. Where a degree can be placed in a group of the national fee
   schedule in force from 1 September 2025, Njia shows that group's per-semester
-  range (376 of 551 public-university degrees), and
+  range (399 of 576 public-university degrees), and
   never writes it into the fee field as a course total.
 - **No figure without a citation.** Where research failed, the number was removed
   and the record says which kind of absence it is — the institution publishes

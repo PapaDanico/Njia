@@ -229,7 +229,9 @@ test('the thin tail of shallow universities only shrinks', () => {
      (3 KUCCPS degrees — newly established constituent of UoE), and Hekima UC
      (3 undergraduate awards; primarily a postgraduate school of theology and
      peace studies). */
-  const THIN_EXEMPT = new Set(['ilu', 'aku', 'nyandarua_uc', 'kerio_valley_uc', 'hekima']);
+  /* ILU removed from THIN_EXEMPT on 1 Jan 2027 after verifying diploma and
+     certificate entry bars on erpkenya.ilu.edu/application (6 programmes). */
+  const THIN_EXEMPT = new Set(['aku', 'nyandarua_uc', 'kerio_valley_uc', 'hekima']);
   const thin = INSTITUTIONS
     .filter((i) => i.type === 'university' && !THIN_EXEMPT.has(i.id) && count(i.id) < 5)
     .map((i) => `${i.name} (${count(i.id)})`);

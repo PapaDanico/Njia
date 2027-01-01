@@ -1,5 +1,5 @@
 county,institutions,courses,artisan,certificate,diploma,degree,lowest_entry,reachable_at_E,reachable_at_D,reachable_at_C_minus,fee_published_by_institution,fee_sourced_any,fee_absent
-Baringo,6,20,6,4,5,5,Open entry,6,6,11,0,15,5
+Baringo,6,22,6,4,5,7,Open entry,6,6,11,0,15,7
 Bomet,4,22,2,3,7,10,Open entry,2,3,8,0,10,12
 Bungoma,8,45,3,12,14,16,Open entry,3,5,22,0,24,21
 Busia,5,21,2,3,7,8,Open entry,3,4,9,0,11,10
@@ -8,10 +8,10 @@ Embu,4,29,2,4,6,17,Open entry,2,5,7,0,6,23
 Garissa,4,24,2,4,7,11,E,2,4,7,0,13,11
 Homa Bay,6,32,2,6,11,13,Open entry,2,2,10,0,19,13
 Isiolo,3,18,3,8,7,0,Open entry,3,7,14,0,17,1
-Kajiado,8,41,2,6,7,26,Open entry,5,5,12,0,17,24
+Kajiado,8,41,2,6,7,26,Open entry,5,5,12,0,18,23
 Kakamega,9,51,3,11,23,14,E,3,6,22,1,29,22
-Kericho,7,36,1,6,14,15,E,1,4,13,0,15,21
-Kiambu,24,166,5,5,33,123,Open entry,7,8,27,0,23,143
+Kericho,7,45,1,6,14,24,E,1,4,13,0,15,30
+Kiambu,24,173,5,5,33,130,Open entry,7,8,27,0,23,150
 Kilifi,5,24,2,3,13,6,Open entry,2,2,7,0,13,11
 Kirinyaga,4,28,5,8,6,9,E,5,9,13,2,6,22
 Kisii,5,30,2,5,8,15,E,2,2,8,0,14,16
@@ -21,14 +21,14 @@ Kwale,5,24,4,14,6,0,Open entry,4,11,19,0,23,1
 Laikipia,5,28,4,7,5,12,E,4,9,14,1,9,19
 Lamu,3,18,4,11,3,0,Open entry,4,12,16,0,12,6
 Machakos,10,79,8,17,10,44,Open entry,6,19,27,5,41,38
-Makueni,7,31,2,11,7,11,E,2,2,13,0,18,13
+Makueni,7,38,2,11,7,18,E,2,2,13,0,18,20
 Mandera,4,20,4,7,9,0,Open entry,4,9,16,0,20,0
 Marsabit,3,18,6,3,9,0,Open entry,6,7,16,0,18,0
 Meru,10,49,3,9,16,21,Open entry,3,6,16,0,25,24
 Migori,6,40,3,8,20,9,E,3,5,26,0,11,29
-Mombasa,8,59,7,11,23,18,Open entry,7,14,27,1,28,31
+Mombasa,8,59,7,11,23,18,Open entry,7,14,27,1,32,27
 Murang'a,5,24,5,5,5,9,E,5,5,11,0,14,10
-Nairobi,50,344,25,53,96,164,Open entry,29,40,141,8,73,271
+Nairobi,50,347,25,54,98,164,Open entry,29,40,144,8,73,274
 Nakuru,9,75,2,17,24,32,Open entry,2,6,36,0,27,48
 Nandi,7,29,1,5,8,15,Open entry,1,1,7,0,13,16
 Narok,5,28,1,5,7,15,E,1,1,8,0,13,15
